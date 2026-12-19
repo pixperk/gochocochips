@@ -1131,6 +1131,406 @@
     "The last column is the human readable age. tabwriter buffers everything until you call Flush on it."
    ],
    "expected": "NAME           READY   STATUS             RESTARTS   AGE\nchocodb-0      1/1     Running            0          5d\nchocodb-1      1/1     Running            2          3h\nchocodb-2      0/1     CrashLoopBackOff   14         12m\nmigrate-x7k2   0/1     Completed          0          45s\n"
+  },
+  {
+   "id": "055",
+   "slug": "055_goroutines_waitgroup",
+   "dir": "exercises/055_goroutines_waitgroup",
+   "title": "Goroutines and WaitGroup",
+   "chapter": "07",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Without waiting, main prints before the goroutines write anything. You need three WaitGroup calls.",
+    "wg.Add(1) before go, defer wg.Done() first thing inside the goroutine, wg.Wait() after the loop."
+   ],
+   "expected": "10.0.0.1:2379 healthy\n10.0.0.22:2379 healthy\n10.0.0.3:2379 healthy\n10.0.0.144:2379 healthy\nparallel: true\n"
+  },
+  {
+   "id": "056",
+   "slug": "056_mutex_race",
+   "dir": "exercises/056_mutex_race",
+   "title": "Data races and sync.Mutex",
+   "chapter": "07",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "snapshot already uses s.mu, but the struct has no mu field yet. Add one of type sync.Mutex.",
+    "In record, Lock at the top and defer the Unlock, exactly like snapshot does."
+   ],
+   "expected": "bytes: 300000 messages: 100000\n"
+  },
+  {
+   "id": "057",
+   "slug": "057_rwmutex_copy",
+   "dir": "exercises/057_rwmutex_copy",
+   "title": "RWMutex and the copied-lock bug",
+   "chapter": "07",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "With value receivers each call locks a copy of the mutex. go vet ./exercises/057_rwmutex_copy would tell you.",
+    "Give Set and Get pointer receivers. Readers take the read lock with RLock."
+   ],
+   "expected": "[n0 n1 n2 n3 n4]\n10.0.0.3:2380\n"
+  },
+  {
+   "id": "058",
+   "slug": "058_once",
+   "dir": "exercises/058_once",
+   "title": "sync.Once and OnceValues",
+   "chapter": "07",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "dial returns two values, so you want the Once helper that wraps a func returning (T, error).",
+    "sync.Once has a single method that takes a func."
+   ],
+   "expected": "dials: 1\ntrue false\n"
+  },
+  {
+   "id": "059",
+   "slug": "059_atomics",
+   "dir": "exercises/059_atomics",
+   "title": "Atomics and CompareAndSwap",
+   "chapter": "07",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Read the current value atomically with Load().",
+    "CompareAndSwap(old, new): old is what you read (cur), new is the higher term t."
+   ],
+   "expected": "final term: 1000\nbumps between 1 and 8000: true\nlower term ignored: true\ntrue\n"
+  },
+  {
+   "id": "060",
+   "slug": "060_raft_cond_applier",
+   "dir": "exercises/060_raft_cond_applier",
+   "title": "The applier loop with sync.Cond",
+   "chapter": "07",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Inside the inner for loop the applier must sleep until someone signals. That is a method on r.cond.",
+    "When commitIndex moves forward, wake every waiter: r.cond.Broadcast()."
+   ],
+   "expected": "[1:set a 1 2:set b 2 3:incr a 4:del b 5:set c 3]\nlastApplied: 5\n"
+  },
+  {
+   "id": "061",
+   "slug": "061_sync_pool",
+   "dir": "exercises/061_sync_pool",
+   "title": "sync.Pool and the leaky buffer",
+   "chapter": "07",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "New must return a fresh object: a pointer to a new bytes.Buffer.",
+    "A recycled buffer still contains the previous request's bytes. Clear it before writing."
+   ],
+   "expected": "$token=s3cr3t-abc\n$user=aswi\n$k=v\nall clean: true\n"
+  },
+  {
+   "id": "062",
+   "slug": "062_raft_lock_across_call",
+   "dir": "exercises/062_raft_lock_across_call",
+   "title": "Never hold a lock across a call",
+   "chapter": "07",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "broadcastHeartbeat holds l.mu for the whole function because of the defer, and handleReply tries to lock it again.",
+    "Lock, copy term, id and the peers slice into locals, then Unlock explicitly before the loop. Remove the defer."
+   ],
+   "expected": "leader 3 acks: 2\nfollower 5 acks: 4\n"
+  },
+  {
+   "id": "063",
+   "slug": "063_build_sharded_map",
+   "dir": "exercises/063_build_sharded_map",
+   "title": "Build: a sharded concurrent map",
+   "chapter": "07",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Define type shard[V any] struct { mu sync.RWMutex; m map[string]V } and keep []*shard[V] in Map. New must create every shard's map.",
+    "ShardOf: fnv.New32a(), Write the key bytes, Sum32() % uint32(len(shards)). Every method finds the shard first and locks only that one.",
+    "Update holds the write lock while calling fn(old, ok), so no other goroutine can sneak in between the read and the write."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "064",
+   "slug": "064_channels_unbuffered",
+   "dir": "exercises/064_channels_unbuffered",
+   "title": "Unbuffered channels: ping pong",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Receiving from a channel is written <-ch, sending is ch <- v.",
+    "done is a channel of bool: make(chan bool)."
+   ],
+   "expected": "pong 1\nping 2\npong 3\nping 4\npong 5\nping 6\ngame over\n"
+  },
+  {
+   "id": "065",
+   "slug": "065_channels_buffered",
+   "dir": "exercises/065_channels_buffered",
+   "title": "Buffered channels as semaphores",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The semaphore's capacity is the number of uploads allowed at once.",
+    "Acquire by sending struct{}{} into sem, release by receiving from it."
+   ],
+   "expected": "2 3\ne1 1\nmax concurrent uploads: 2\n"
+  },
+  {
+   "id": "066",
+   "slug": "066_close_range",
+   "dir": "exercises/066_close_range",
+   "title": "close, range and comma-ok",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The range loop never ends because nobody closes the channel. The sender should, after the last word.",
+    "for w := range ch receives until close. The last blank receives again from ch."
+   ],
+   "expected": "RAFT TERM 7 LEADER N3 ELECTED | 6 words\n42 true\n0 false\n"
+  },
+  {
+   "id": "067",
+   "slug": "067_directional",
+   "dir": "exercises/067_directional",
+   "title": "Directional channels",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The producer only sends, so its parameter is a send-only channel: chan<- Event.",
+    "watcher hands out a receive-only view: <-chan Event."
+   ],
+   "expected": "PUT a\nPUT b\nPUT c\nDELETE b\n"
+  },
+  {
+   "id": "068",
+   "slug": "068_select",
+   "dir": "exercises/068_select",
+   "title": "select: the event loop",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The keyword that waits on several channel operations is select.",
+    "The second case receives from recvc. At the end, main must wait until the node closes done before reading log."
+   ],
+   "expected": "propose set a 1\nrecv heartbeat from n2\npropose set b 2\nstopped\n"
+  },
+  {
+   "id": "069",
+   "slug": "069_select_default",
+   "dir": "exercises/069_select_default",
+   "title": "Non-blocking ops with select default",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Without a default case the fourth Propose blocks forever. Add the case that runs when the send cannot proceed.",
+    "TryRecv reports whether it got something. In the default branch it did not."
+   ],
+   "expected": "set a 1 -> <nil>\nset b 2 -> <nil>\nset c 3 -> proposal dropped: queue full\nset d 4 -> proposal dropped: queue full\ndropped: 2\ndrained set a 1\ndrained set b 2\n"
+  },
+  {
+   "id": "070",
+   "slug": "070_timeouts_timers",
+   "dir": "exercises/070_timeouts_timers",
+   "title": "Timeouts and reusable timers",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Give the result channel room for one value so the worker can always finish.",
+    "time.After(d) returns a channel that fires once. In the loop, restart the idle timer with idle.Reset(60 * time.Millisecond) after every event."
+   ],
+   "expected": "done in 5ms <nil>\n request timed out\nevent after 10ms\nevent after 10ms\nidle for 60ms!\nevent after 120ms\nevent after 10ms\nstream closed\n"
+  },
+  {
+   "id": "071",
+   "slug": "071_ticker_heartbeat",
+   "dir": "exercises/071_ticker_heartbeat",
+   "title": "Heartbeats with time.Ticker",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "time.NewTicker(d) creates the ticker. Stop it when the function returns.",
+    "The ticks arrive on the ticker's channel field, C."
+   ],
+   "expected": "about 10 heartbeats: true\nstopped ticking: true\n"
+  },
+  {
+   "id": "072",
+   "slug": "072_nil_channels",
+   "dir": "exercises/072_nil_channels",
+   "title": "nil channels disable select cases",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "When a is closed, set it to nil so select stops choosing that case.",
+    "Mirror the logic for b: a receive with ok == false means closed."
+   ],
+   "expected": "[1 2 3 4 5 7] 6\nnil channel case skipped\n"
+  },
+  {
+   "id": "073",
+   "slug": "073_close_broadcast",
+   "dir": "exercises/073_close_broadcast",
+   "title": "close as a broadcast",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The worker only receives from stopCh, so its type is receive-only.",
+    "A single send wakes only one worker and the others run forever. What wakes everyone at once?"
+   ],
+   "expected": "worker 1 stopping\nworker 2 stopping\nworker 3 stopping\nworker 4 stopping\n"
+  },
+  {
+   "id": "074",
+   "slug": "074_raft_election_timer",
+   "dir": "exercises/074_raft_election_timer",
+   "title": "The election timer loop",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 20,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "A valid heartbeat must push the deadline back: Reset the timer with the full timeout.",
+    "The timer delivers its expiry on its channel field: receive from timer.C."
+   ],
+   "expected": "heartbeat term 1: timer reset\nheartbeat term 1: timer reset\nheartbeat term 1: timer reset\nelection timeout: candidate for term 2\nstopped\n"
+  },
+  {
+   "id": "075",
+   "slug": "075_raft_apply_ch",
+   "dir": "exercises/075_raft_apply_ch",
+   "title": "applyCh: Raft talks to the service",
+   "chapter": "08",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "The KV loop ranges over applyCh and only ends when the channel is closed. Who owns the channel?",
+    "run only receives, so its parameter is <-chan ApplyMsg. main must wait for the KV loop to finish: receive from s.done."
+   ],
+   "expected": "applied #1 set a 1\napplied #2 set b 2\napplied #3 del a\napplied #4 set c 3\nmap[b:2 c:3]\n"
   }
  ]
 }
