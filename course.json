@@ -2624,6 +2624,101 @@
     "Clerk: ck.seq++ ONCE per call, then for { call server ck.leader via ck.net.Call; return on OK (or ErrNoKey for Get); else ck.leader = (ck.leader+1) % ck.n }."
    ],
    "expected": ""
+  },
+  {
+   "id": "133",
+   "slug": "133_grpc_unary",
+   "dir": "exercises/eco/133_grpc_unary",
+   "title": "gRPC: a unary service with status codes",
+   "chapter": "16",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Bad input is codes.InvalidArgument. A missing key is codes.NotFound, built with status.Errorf.",
+    "The generated package has RegisterKVServer(server, impl). On the client, status.Code(err) extracts the code."
+   ],
+   "expected": "put version 1 <nil>\nput version 2\nget chips 2 <nil>\nmissing: NotFound key \"zzz\" not found\nempty key: InvalidArgument\n"
+  },
+  {
+   "id": "134",
+   "slug": "134_grpc_deadlines",
+   "dir": "exercises/eco/134_grpc_deadlines",
+   "title": "gRPC deadlines propagate",
+   "chapter": "16",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "The server must notice the caller's deadline: wait on ctx.Done() in the select.",
+    "The client sets the budget with context.WithTimeout(context.Background(), 100*time.Millisecond), and checks status.Code(err) == codes.DeadlineExceeded."
+   ],
+   "expected": "fast: value of fast <nil>\nslow: deadline exceeded after ~100ms: true\nserver stopped work it no longer needed: 1\n"
+  },
+  {
+   "id": "135",
+   "slug": "135_grpc_interceptors",
+   "dir": "exercises/eco/135_grpc_interceptors",
+   "title": "gRPC interceptors and metadata",
+   "chapter": "16",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Incoming headers are read with metadata.FromIncomingContext(ctx). A wrong token is still codes.Unauthenticated (PermissionDenied means a known caller lacking rights).",
+    "When auth succeeds, continue the chain by calling handler(ctx, req). To install several interceptors, use grpc.ChainUnaryInterceptor(first, second)."
+   ],
+   "expected": "  server log: /chocodb.v1.KV/Get code=Unauthenticated\nno token: Unauthenticated\n  server log: /chocodb.v1.KV/Get code=Unauthenticated\nwrong token: Unauthenticated\n  server log: /chocodb.v1.KV/Get code=OK\ngood token: v-a OK\n"
+  },
+  {
+   "id": "136",
+   "slug": "136_grpc_streaming",
+   "dir": "exercises/eco/136_grpc_streaming",
+   "title": "gRPC server streaming (etcd Watch)",
+   "chapter": "16",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Push one event to the client with stream.Send(ev). Returning nil ends the stream cleanly.",
+    "The end of a stream shows up on the client as io.EOF from Recv."
+   ],
+   "expected": "v1 PUT    /pods/web Pending\nv3 PUT    /pods/web Running\nv4 DELETE /pods/web \nstream ended\nclient side: true\nserver noticed the client left\n"
+  },
+  {
+   "id": "137",
+   "slug": "137_raft_grpc_transport",
+   "dir": "exercises/eco/137_raft_grpc_transport",
+   "title": "Raft RPCs over gRPC",
+   "chapter": "16",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": true,
+   "hints": [
+    "Protobuf int64 fields need int64 values: convert with int64(term). Register the adapter with kvpb.RegisterRaftServer.",
+    "A peer RPC must not wait an hour. Give each call a deadline shorter than an election timeout, like 50ms."
+   ],
+   "expected": "peer 2: term=5 granted=true\npeer 3: DeadlineExceeded\npeer 4: term=9 granted=false\ndid not wait on the slow peer: true\n"
   }
  ]
 }
