@@ -711,6 +711,426 @@
     "Inbox must return the slice AND reset the map entry to nil. Send should check four things before appending: both ends known, neither end disconnected."
    ],
    "expected": ""
+  },
+  {
+   "id": "033",
+   "slug": "033_errors_values",
+   "dir": "exercises/033_errors_values",
+   "title": "Errors are values",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The function returns a number and an error, in that order.",
+    "Build a plain error with errors.New(\"...\"). On success the error is nil. Check err != nil before using n."
+   ],
+   "expected": "3     ok: 3\nfour  error: strconv.Atoi: parsing \"four\": invalid syntax\n0     error: replicas must be positive\n4     error: replicas must be odd, got 4\n5     ok: 5\n"
+  },
+  {
+   "id": "034",
+   "slug": "034_sentinel_errors",
+   "dir": "exercises/034_sentinel_errors",
+   "title": "Sentinel errors (etcd style)",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Define the sentinel with errors.New and the exact message etcd uses: raft proposal dropped",
+    "The second case checks for the dropped proposal sentinel."
+   ],
+   "expected": "accepted\ndropped, retry after an election\nnode is shutting down, give up\nraft proposal dropped\n"
+  },
+  {
+   "id": "035",
+   "slug": "035_wrapping",
+   "dir": "exercises/035_wrapping",
+   "title": "Wrapping errors with %w",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "errors.Is reports false, so the chain is broken somewhere. Which verb flattens an error into plain text?",
+    "Use %w in restore. To walk the chain, errors.Unwrap(e) returns the next inner error or nil."
+   ],
+   "expected": "start node: restore: load snapshot 0007.snap: unexpected EOF\ntruncated snapshot? true\nlayers: 4\n"
+  },
+  {
+   "id": "036",
+   "slug": "036_error_types_as",
+   "dir": "exercises/036_error_types_as",
+   "title": "Error types and errors.As",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "For errors.Is to find ErrQuota inside a StatusError, the type needs a method named Unwrap that returns the inner error.",
+    "Declare se as the pointer type *StatusError and pass errors.As its address: &se."
+   ],
+   "expected": "/keys/a -> ok\n/keys/big -> code=413 quota=true | PUT /keys/big: 413 too large\n/keys/zzz -> code=404 quota=false | GET /keys/zzz: 404 not found\n"
+  },
+  {
+   "id": "037",
+   "slug": "037_errdefs_behavior",
+   "dir": "exercises/037_errdefs_behavior",
+   "title": "Behavioral errors (Docker errdefs)",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "nameInUse needs a marker method so it satisfies conflictError.",
+    "errors.As can target an interface. Declare e with the interface type conflictError."
+   ],
+   "expected": "200 <nil>\n404 create container: no such image: nginx:9\n409 create container: name already in use: db\n500 disk on fire\n"
+  },
+  {
+   "id": "038",
+   "slug": "038_errors_join",
+   "dir": "exercises/038_errors_join",
+   "title": "Collecting errors with errors.Join",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "errors.Join takes a variadic list of errors. Spread the slice with ...",
+    "errors.Is searches every joined branch. Which sentinel marks a missing required field?"
+   ],
+   "expected": "good: <nil>\nbad:\nspec.name: required\nspec.replicas: must be odd, got 4\nspec.image: must include a tag\nmissing required field? true\nfirst field error: spec.name\n"
+  },
+  {
+   "id": "039",
+   "slug": "039_panic_recover",
+   "dir": "exercises/039_panic_recover",
+   "title": "panic, recover and survival",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The deferred func assigns to err, so err must be a named result of type error.",
+    "The built-in that catches a panic is recover(). It returns nil when there is no panic."
+   ],
+   "expected": "200 /ok\n500: handler panicked on /crash: assignment to entry in nil map\n500: handler panicked on /index: runtime error: index out of range [6] with length 3\n200 /still-alive\n"
+  },
+  {
+   "id": "040",
+   "slug": "040_defer_close_errors",
+   "dir": "exercises/040_defer_close_errors",
+   "title": "Never lose a Close error",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The deferred closure assigns to err, which only works if err is a NAMED result: (err error).",
+    "Only report the Close error when there is no earlier error, so the write failure is not hidden."
+   ],
+   "expected": "<nil>\nsave entry: close: input/output error\nsave entry: write: no space left on device\nsave entry: write: no space left on device\n"
+  },
+  {
+   "id": "041",
+   "slug": "041_build_errdefs",
+   "dir": "exercises/041_build_errdefs",
+   "title": "Build: Docker-style errdefs",
+   "chapter": "04",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Start with the three interfaces, then one struct per category that embeds error: type errNotFound struct{ error }. Embedding gives you Error() for free.",
+    "Give each struct its marker method and an Unwrap() error that returns the embedded error (e.error). Constructors return nil for a nil input.",
+    "IsNotFound: declare var e ErrNotFound and return errors.As(err, &e). HTTPStatus is a switch with no expression."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "042",
+   "slug": "042_raft_not_leader",
+   "dir": "exercises/042_raft_not_leader",
+   "title": "NotLeaderError and redirects",
+   "chapter": "04",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "When the leader is unknown, Unwrap should expose the ErrNoLeader sentinel.",
+    "Use errors.As(err, &nle) to pull the *NotLeaderError (and its Leader field) out of the wrapped chain."
+   ],
+   "expected": "  redirect: server n1: put a: not leader, try n3\nstored via n3\nstored via n3\nno leader yet, back off: server n1: put a: not leader\n"
+  },
+  {
+   "id": "043",
+   "slug": "043_generic_funcs",
+   "dir": "exercises/043_generic_funcs",
+   "title": "Generic functions",
+   "chapter": "05",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Filter needs a type parameter list in square brackets after its name, like Map has.",
+    "Reduce folds: each step replaces acc with f(acc, x). Explicit type args go in square brackets: Reduce[string, string](...)"
+   ],
+   "expected": "[2379 2380 6443 10250]\n[2379 2380]\n21452\n[ETCD KUBE-APISERVER KUBELET] [4 14 7]\nekk\n"
+  },
+  {
+   "id": "044",
+   "slug": "044_constraints",
+   "dir": "exercises/044_constraints",
+   "title": "Constraints, ~, comparable, cmp.Ordered",
+   "chapter": "05",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Millis has underlying type int64 but is not int64 itself. A tilde in the constraint fixes that.",
+    "Max uses >, which any does not allow: use cmp.Ordered. Dedup uses values as map keys: they must be comparable."
+   ],
+   "expected": "59\n0.75\n9 etcd 2.5\n[n1 n2 n3]\n"
+  },
+  {
+   "id": "045",
+   "slug": "045_generic_set",
+   "dir": "exercises/045_generic_set",
+   "title": "A generic Set like Kubernetes",
+   "chapter": "05",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Methods on a generic type must name the type parameter in the receiver: (s Set[T]).",
+    "Intersection keeps items present in both sets. Nodes to delete are the ones that exist but are not desired."
+   ],
+   "expected": "keep:   [n2 n3]\ncreate: [n1 n4]\ndelete: [n5]\ntrue false\n"
+  },
+  {
+   "id": "046",
+   "slug": "046_generic_heap",
+   "dir": "exercises/046_generic_heap",
+   "title": "A generic priority queue",
+   "chapter": "05",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "heap.Interface's Pop removes the LAST element: shrink the slice by one.",
+    "heap.Pop returns any; assert it back to T. Higher priority should come out first, so Less uses >."
+   ],
+   "expected": "2000 coredns\n2000 etcd\n100 web\n0 batch-job\n0 cron\n"
+  },
+  {
+   "id": "047",
+   "slug": "047_build_lru",
+   "dir": "exercises/047_build_lru",
+   "title": "Build: a generic LRU cache",
+   "chapter": "05",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Fields: capacity int, ll *list.List, items map[K]*list.Element, onEvict func(K, V). Store *entry[K, V] in each list element so you can update the value in place.",
+    "Get: look up the element, MoveToFront, return e.Value.(*entry[K, V]).value. Put: if present update and MoveToFront, else PushFront and store the element in the map.",
+    "After inserting, if ll.Len() > capacity, take ll.Back(), remove it from both the list and the map, then call onEvict if it is not nil. Keys walks from ll.Front() using e.Next()."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "048",
+   "slug": "048_raft_commit_index",
+   "dir": "exercises/048_raft_commit_index",
+   "title": "Commit index by quorum (generic)",
+   "chapter": "05",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "SortFunc wants a comparison returning negative, zero or positive. cmp.Compare(a, b) sorts ascending, so swap the arguments for descending.",
+    "With the slice sorted high to low, the value at position len/2 is on a majority. Only commit if that entry's term equals the current term."
+   ],
+   "expected": "7\n3\n1\n4\ncommit: 5\ncaller slice untouched: true\ncommit: 1\n"
+  },
+  {
+   "id": "049",
+   "slug": "049_iterators",
+   "dir": "exercises/049_iterators",
+   "title": "range-over-func iterators",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "yield returns false when the loop body broke out. Stop iterating in that case.",
+    "Two values per step means iter.Seq2[T, T]. The loop in main has to stop itself once total passes 3000."
+   ],
+   "expected": "100 200 400 800 1000 1000 | total 3500\n[1 2 4 8 16]\n+2 +4 +1 \n"
+  },
+  {
+   "id": "050",
+   "slug": "050_paginated_iterator",
+   "dir": "exercises/050_paginated_iterator",
+   "title": "Hiding pagination behind an iterator",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Yield each item with a nil error, and stop if yield says the caller is done.",
+    "The last page has an empty continue token."
+   ],
+   "expected": "api-1 api-2 db-0 db-1 cache-0 worker-1 worker-2 \napi-1 api-2 db-0 db-1 \nerror after 4 pods: etcdserver: request timed out\nfound db-0\n"
+  },
+  {
+   "id": "051",
+   "slug": "051_sorting",
+   "dir": "exercises/051_sorting",
+   "title": "Multi-key sorting and binary search",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The middle key is restarts, descending. For descending, compare b with a instead of a with b.",
+    "The slices function for O(log n) lookup returns (position, found)."
+   ],
+   "expected": "dev          api-1    7\ndev          cache-0  7\nkube-system  coredns  1\nprod         db-0     12\nprod         api-1    3\nprod         api-2    0\n3 true\n4 false\n"
+  },
+  {
+   "id": "052",
+   "slug": "052_time",
+   "dir": "exercises/052_time",
+   "title": "Time, durations and layouts",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The dates are in RFC 3339 format and the time package has a constant for that layout.",
+    "The difference between two times is a.Sub(b). Layouts are written with the reference date 2006-01-02."
+   ],
+   "expected": "apiserver    2027-03-01   71d ok\netcd-peer    2026-12-25    5d renew soon\nfront-proxy  2026-12-01  -18d EXPIRED\n2h17m31s 2h0m0s 2h17m0s\nMonday\n"
+  },
+  {
+   "id": "053",
+   "slug": "053_json",
+   "dir": "exercises/053_json",
+   "title": "encoding/json the careful way",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The ports never show up in the JSON. Is the field exported?",
+    "The Decoder method that rejects unknown keys is DisallowUnknownFields. Unmarshal needs a pointer to write into."
+   ],
+   "expected": "{\"name\":\"chocodb\",\"image\":\"chocodb:v1\",\"ports\":[2379,2380]} <nil>\n{\"name\":\"envoy\",\"image\":\"envoy:1.30\"}\nstrict: json: unknown field \"imgae\"\nContainer -> {Name:web Image:nginx:1.27 Ports:[80]}\n{\n  \"ready\": true,\n  \"replicas\": 3\n}\n"
+  },
+  {
+   "id": "054",
+   "slug": "054_tabwriter",
+   "dir": "exercises/054_tabwriter",
+   "title": "kubectl-style tables with tabwriter",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Ages of 48 hours or more are shown in whole days.",
+    "The last column is the human readable age. tabwriter buffers everything until you call Flush on it."
+   ],
+   "expected": "NAME           READY   STATUS             RESTARTS   AGE\nchocodb-0      1/1     Running            0          5d\nchocodb-1      1/1     Running            2          3h\nchocodb-2      0/1     CrashLoopBackOff   14         12m\nmigrate-x7k2   0/1     Completed          0          45s\n"
   }
  ]
 }
