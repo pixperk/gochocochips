@@ -72,7 +72,7 @@ own `matchIndex`, kick off replication, and return
 
 ## Running
 
-`go test -race ./exercises/130_build_raft_cluster/` (about 30 seconds).
+`go test -race ./exercises/142_build_raft_cluster/` (about 30 seconds).
 `go test -run TestInitialElection ...` to focus on one test. Tests are
 listed roughly in the order you will make them pass: elections first,
 then agreement, then failures.

@@ -94,6 +94,8 @@ func TestStatefulSet(t *testing.T) {
 	t.Run("security and shutdown", func(t *testing.T) {
 		ss := need(t, d, "StatefulSet")
 		has(t, ss, "runAsNonRoot: true", `runAsNonRoot:\s*true`)
+		has(t, ss, "numeric runAsUser", `runAsUser:\s*[1-9]\d*`)
+		has(t, ss, "fsGroup so the volume is writable", `fsGroup:\s*\d+`)
 		has(t, ss, "terminationGracePeriodSeconds", `terminationGracePeriodSeconds:\s*\d+`)
 	})
 	t.Run("persistent volume per member", func(t *testing.T) {

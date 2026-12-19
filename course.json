@@ -1265,7 +1265,7 @@
    "module": "root",
    "raft": false,
    "hints": [
-    "With value receivers each call locks a copy of the mutex. go vet ./exercises/057_rwmutex_copy would tell you.",
+    "With value receivers each call locks a copy of the mutex. go vet ./exercises/061_rwmutex_copy would tell you.",
     "Give Set and Get pointer receivers. Readers take the read lock with RLock."
    ],
    "expected": "[n0 n1 n2 n3 n4]\n10.0.0.3:2380\n"
@@ -3248,8 +3248,8 @@
    "raft": false,
    "hints": [
     "Two stages: FROM golang:1.24-alpine AS build ... then FROM gcr.io/distroless/static-debian12:nonroot. In the first stage: WORKDIR, COPY go.mod ./, RUN go mod download, COPY . ., then the go build.",
-    "RUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/chocod ./exercises/149_build_dockerfile",
-    "Final stage: COPY --from=build /out/chocod /chocod, USER nonroot:nonroot, EXPOSE 2379 2380, ENTRYPOINT [\"/chocod\"]."
+    "RUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/chocod ./exercises/164_build_dockerfile",
+    "Final stage: COPY --from=build /out/chocod /chocod, USER 65532:65532, EXPOSE 2379 2380, ENTRYPOINT [\"/chocod\"]."
    ],
    "expected": ""
   },
@@ -3269,7 +3269,7 @@
    "hints": [
     "Three documents separated by ---: a Service, a StatefulSet (apps/v1) and a PodDisruptionBudget (policy/v1). Each needs apiVersion, kind, metadata.name and spec.",
     "Service spec: clusterIP: None, publishNotReadyAddresses: true, selector app: chocodb, ports 2379 and 2380. StatefulSet spec: serviceName, replicas: 3, podManagementPolicy: Parallel, selector.matchLabels and template.metadata.labels app: chocodb.",
-    "Container: pinned image, env POD_NAME via valueFrom.fieldRef.fieldPath: metadata.name, httpGet probes on /readyz and /livez, resources requests and limits, plus pod securityContext runAsNonRoot, terminationGracePeriodSeconds and volumeClaimTemplates."
+    "Container: pinned image, env POD_NAME via valueFrom.fieldRef.fieldPath: metadata.name, httpGet probes on /readyz and /livez, resources requests and limits, plus pod securityContext runAsNonRoot, runAsUser 65532 and fsGroup 65532, terminationGracePeriodSeconds and volumeClaimTemplates."
    ],
    "expected": ""
   }

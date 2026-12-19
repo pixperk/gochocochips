@@ -10,9 +10,9 @@ Try it for real with kind or minikube once the tests pass:
 
 ```sh
 kind create cluster
-docker build -f exercises/149_build_dockerfile/Dockerfile -t chocodb:0.1.0 .
+docker build -f exercises/164_build_dockerfile/Dockerfile -t chocodb:0.1.0 .
 kind load docker-image chocodb:0.1.0
-kubectl apply -f exercises/150_build_k8s_manifests/chocodb.yaml
+kubectl apply -f exercises/165_build_k8s_manifests/chocodb.yaml
 kubectl get pods -w
 ```
 
@@ -46,8 +46,10 @@ kubectl get pods -w
 - `readinessProbe` on `/readyz` and `livenessProbe` on `/livez`
   (exercise 162), both `httpGet` on port 2379
 - `resources` with both `requests` and `limits`
-- `securityContext` with `runAsNonRoot: true` (exercise 164's image
-  runs as nonroot)
+- pod `securityContext` with `runAsNonRoot: true`, `runAsUser: 65532`
+  (matching exercise 164's numeric USER) and `fsGroup: 65532`, so the
+  non-root process can write to its persistent volume (a freshly
+  provisioned volume is owned by root otherwise)
 - `terminationGracePeriodSeconds` set explicitly (time to drain and to
   hand off leadership)
 - `volumeClaimTemplates` so each member keeps its Raft log on its own

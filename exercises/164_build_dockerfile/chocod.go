@@ -1,5 +1,5 @@
 // This file is GIVEN: a tiny chocodb server to package into an image.
-// Build it locally with: go run ./exercises/149_build_dockerfile
+// Build it locally with: go run ./exercises/164_build_dockerfile
 package main
 
 import (

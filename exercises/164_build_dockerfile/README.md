@@ -9,7 +9,7 @@ raises your score.
 Build context is the **repository root** (the Go module lives there):
 
 ```sh
-docker build -f exercises/149_build_dockerfile/Dockerfile -t chocodb:dev .
+docker build -f exercises/164_build_dockerfile/Dockerfile -t chocodb:dev .
 docker run --rm -p 2379:2379 chocodb:dev
 curl localhost:2379/livez
 ```
@@ -21,13 +21,17 @@ curl localhost:2379/livez
    like `1.24` or `1.24-alpine`; never `latest`).
 2. **Static binary.** Build with `CGO_ENABLED=0` so the binary needs no
    libc, and use `-trimpath` plus `-ldflags="-s -w"` for a smaller,
-   reproducible binary. (`go build ... -o /out/chocod ./exercises/149_build_dockerfile`)
+   reproducible binary. (`go build ... -o /out/chocod ./exercises/164_build_dockerfile`)
 3. **Tiny final image.** The last stage is `FROM scratch` or
    `FROM gcr.io/distroless/static...` (distroless includes CA certificates
    and a nonroot user, and is what Kubernetes components themselves use).
 4. **Copy only the binary** from the build stage: `COPY --from=build ...`.
-5. **Do not run as root.** A `USER` line in the final stage that is not
-   root: `USER nonroot:nonroot` (distroless) or a numeric id like `65532`.
+5. **Do not run as root, and use a NUMERIC user.** A `USER` line in the
+   final stage with a non-zero numeric id, like `USER 65532:65532` (the
+   `nonroot` user that distroless images ship). Why numeric? Kubernetes'
+   `runAsNonRoot: true` can only verify a number. With `USER nonroot` the
+   pod fails to start with "image has non-numeric user (nonroot), cannot
+   verify user is non-root". Exercise 165 deploys this image, so it matters.
 6. **Document ports.** `EXPOSE 2379` (client) and `EXPOSE 2380` (peers),
    on one line or two.
 7. **Exec-form entrypoint.** `ENTRYPOINT ["/chocod"]` in JSON form, not

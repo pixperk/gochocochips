@@ -110,6 +110,9 @@ func TestDockerfile(t *testing.T) {
 		if u == "root" || u == "0" {
 			t.Fatalf("USER %s is root", u)
 		}
+		if !regexp.MustCompile(`^[1-9][0-9]*$`).MatchString(u) {
+			t.Fatalf("USER %s is not numeric; Kubernetes runAsNonRoot cannot verify a user name", u)
+		}
 	})
 	t.Run("exposes client and peer ports", func(t *testing.T) {
 		ports := ""

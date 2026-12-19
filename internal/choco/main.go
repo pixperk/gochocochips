@@ -66,6 +66,8 @@ func Main(args []string) int {
 		return a.status(true)
 	case "verify":
 		return a.verify(rest)
+	case "materialize": // maintainers and CI: write an exercise with its solution applied
+		return a.materialize(rest)
 	case "help", "-h", "--help":
 		fmt.Print(banner() + helpText)
 		return 0
@@ -674,4 +676,42 @@ func (a *app) verifyOne(e Exercise) string {
 		return "solution does not pass (score " + fmt.Sprint(r.Score) + ")\n" + indent(clip(detail, 40), "    ")
 	}
 	return ""
+}
+
+// materialize copies exercise n into dir with the reference solution applied.
+func (a *app) materialize(rest []string) int {
+	if len(rest) != 2 {
+		fmt.Fprintln(os.Stderr, "usage: choco materialize <n> <dir>")
+		return 2
+	}
+	i, ok := a.course.find(rest[0])
+	if !ok {
+		fmt.Fprintln(os.Stderr, red("no exercise"), rest[0])
+		return 2
+	}
+	e := a.course.Exercises[i]
+	sealed, err := loadSealed(a.root, e.ID)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, red("sealed:"), err)
+		return 1
+	}
+	if err := os.MkdirAll(rest[1], 0o755); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return 1
+	}
+	files := map[string]string{}
+	for n, c := range sealed.Starter {
+		files[n] = c
+	}
+	for n, c := range sealed.Solution {
+		files[n] = c
+	}
+	for n, c := range files {
+		if err := os.WriteFile(filepath.Join(rest[1], n), []byte(c), 0o644); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return 1
+		}
+	}
+	fmt.Printf("wrote %s with its solution to %s\n", e.Slug, rest[1])
+	return 0
 }

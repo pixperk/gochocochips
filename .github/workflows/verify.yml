@@ -31,3 +31,40 @@ jobs:
         env:
           CHOCO_VERIFY_SERVICES: "1"
         run: go run ./cmd/choco verify
+
+  # The Docker and Kubernetes exercises are graded by reading files. This job
+  # checks the reference solutions for real: build the image, deploy the
+  # manifests to a kind cluster, and wait for all three pods to become ready.
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: write reference solutions
+        run: |
+          go run ./cmd/choco materialize 164 /tmp/docker
+          go run ./cmd/choco materialize 165 /tmp/k8s
+          mkdir -p exercises/164_build_dockerfile && cp /tmp/docker/Dockerfile exercises/164_build_dockerfile/Dockerfile
+      - name: build image
+        run: docker build -f exercises/164_build_dockerfile/Dockerfile -t chocodb:0.1.0 .
+      - name: smoke test the container
+        run: |
+          docker run -d --name chocod -p 2379:2379 chocodb:0.1.0
+          for i in $(seq 1 20); do curl -fs localhost:2379/livez && break; sleep 1; done
+          curl -fs localhost:2379/readyz
+          docker stop -t 10 chocod   # exec-form ENTRYPOINT: SIGTERM reaches chocod and it exits cleanly
+          test "$(docker inspect -f '{{.State.ExitCode}}' chocod)" = "0"
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: choco
+      - name: deploy to kind
+        run: |
+          kind load docker-image chocodb:0.1.0 --name choco
+          kubectl apply -f /tmp/k8s/chocodb.yaml
+          kubectl rollout status statefulset/chocodb --timeout=180s
+          kubectl get pods -l app=chocodb -o wide
+          test "$(kubectl get pods -l app=chocodb -o jsonpath='{range .items[*]}{.status.containerStatuses[0].ready}{"\n"}{end}' | grep -c true)" = "3"
+      - name: disruption budget blocks a second eviction
+        run: kubectl get pdb chocodb -o jsonpath='{.status.disruptionsAllowed}' | grep -qx 1
