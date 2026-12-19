@@ -2545,6 +2545,85 @@
     "Guard the bucket map with one sync.Mutex. For key lookup loop over every configured key and compare with subtle.ConstantTimeCompare, remembering the match."
    ],
    "expected": ""
+  },
+  {
+   "id": "129",
+   "slug": "129_build_raft_handlers",
+   "dir": "exercises/129_build_raft_handlers",
+   "title": "Raft capstone 1: Figure 2 receiver rules",
+   "chapter": "15",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Write a helper observe(term) that bumps CurrentTerm, clears VotedFor and becomes Follower when term is newer. Call it first in both handlers.",
+    "RequestVote: grant iff (VotedFor == -1 || VotedFor == CandidateID) && upToDate, where upToDate compares last terms first and last indexes second.",
+    "AppendEntries: conflict term t = Log[PrevLogIndex].Term; walk i down while Log[i-1].Term == t. For merging, use the loop from exercise 020. Commit with min(LeaderCommit, PrevLogIndex+len(Entries))."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "130",
+   "slug": "130_build_raft_cluster",
+   "dir": "exercises/130_build_raft_cluster",
+   "title": "Raft capstone 2: elections and replication",
+   "chapter": "15",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 240,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Start with startElection and becomeLeader only, and get TestInitialElection and TestReElection green. In each vote goroutine: send without the lock, then lock and check rf.role == Candidate && rf.currentTerm == term before counting.",
+    "replicateTo: build args while holding the lock (copy the entries with append([]Entry(nil), rf.log[prev+1:]...)), then go func(){ send; lock; check term and role; update matchIndex/nextIndex or back off to ConflictIndex }().",
+    "advanceCommitIndex: for n from lastIndex down to commitIndex+1, stop at the first entry not from currentTerm, count servers with matchIndex >= n (yourself always counts), commit if count > n/2. Start appends, persists, sets matchIndex[me] and calls broadcastAppendEntries."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "131",
+   "slug": "131_build_raft_persist",
+   "dir": "exercises/131_build_raft_persist",
+   "title": "Raft capstone 3: persistence",
+   "chapter": "15",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 240,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "persist: var buf bytes.Buffer; e := gob.NewEncoder(&buf); e.Encode(rf.currentTerm); e.Encode(rf.votedFor); e.Encode(rf.log); rf.persister.Save(buf.Bytes()).",
+    "readPersist: return early on empty data. Decode into local variables first and only assign all three if every Decode succeeded; otherwise panic."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "132",
+   "slug": "132_build_kv_service",
+   "dir": "exercises/132_build_kv_service",
+   "title": "Raft capstone 4: linearizable KV",
+   "chapter": "15",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 240,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Server state: mu, rf, dead atomic.Bool, data map[string]string, lastSeq map[int64]int64, waiters map[int]chan result. The apply loop applies, then hands the result to waiters[msg.CommandIndex] if present (buffered chan of size 1).",
+    "submit(op): idx, _, ok := rf.Start(op); if !ok return ErrWrongLeader. Register waiters[idx], then select on the channel or time.After(600ms). If the delivered (clientID, seq) is not op's, return ErrWrongLeader.",
+    "Clerk: ck.seq++ ONCE per call, then for { call server ck.leader via ck.net.Call; return on OK (or ErrNoKey for Get); else ck.leader = (ck.leader+1) % ck.n }."
+   ],
+   "expected": ""
   }
  ]
 }
