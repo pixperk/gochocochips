@@ -2719,6 +2719,102 @@
     "A peer RPC must not wait an hour. Give each call a deadline shorter than an election timeout, like 50ms."
    ],
    "expected": "peer 2: term=5 granted=true\npeer 3: DeadlineExceeded\npeer 4: term=9 granted=false\ndid not wait on the slow peer: true\n"
+  },
+  {
+   "id": "138",
+   "slug": "138_redis_basics",
+   "dir": "exercises/eco/138_redis_basics",
+   "title": "Redis basics with go-redis",
+   "chapter": "17",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "The last argument of Set is the expiration, a time.Duration.",
+    "A missing key is the redis.Nil error, check it with errors.Is. To add 10 at once there is IncrBy(ctx, key, n)."
+   ],
+   "expected": "PONG\nset: <nil>\nget: user=aswi <nil>\nttl: 30m0s\nexpired: session gone\npageviews: 13\n10.0.0.1:2380 leader\n"
+  },
+  {
+   "id": "139",
+   "slug": "139_redis_cache_aside",
+   "dir": "exercises/eco/139_redis_cache_aside",
+   "title": "Cache-aside with singleflight",
+   "chapter": "17",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "singleflight.Group has a Do(key, fn) method returning (value, err, shared).",
+    "Store the JSON bytes b, not the struct: go-redis cannot encode an arbitrary struct (try it and read the error)."
+   ],
+   "expected": "db loads for 50 concurrent misses: 1\ncached: user-42 loads: 1\nstored as: {\"id\":42,\"name\":\"user-42\"}\nafter expiry, loads: 2\n"
+  },
+  {
+   "id": "140",
+   "slug": "140_redis_pipeline_limiter",
+   "dir": "exercises/eco/140_redis_pipeline_limiter",
+   "title": "Atomic pipelines: a fixed-window limiter",
+   "chapter": "17",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "A MULTI/EXEC pipeline is created with rdb.TxPipeline(), and sent with Exec(ctx).",
+    "Remaining requests is limit minus the count, but never below zero."
+   ],
+   "expected": "req 1 allowed=true remaining=2 err=<nil>\nreq 2 allowed=true remaining=1 err=<nil>\nreq 3 allowed=true remaining=0 err=<nil>\nreq 4 allowed=false remaining=0 err=<nil>\nreq 5 allowed=false remaining=0 err=<nil>\nother client allowed: true\nnext minute: true 2\nkey expires on its own: true\n"
+  },
+  {
+   "id": "141",
+   "slug": "141_redis_lock",
+   "dir": "exercises/eco/141_redis_lock",
+   "title": "Distributed locks without foot-guns",
+   "chapter": "17",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "A plain Set overwrites the holder's lock. Use the only-if-not-exists variant, SetNX, which returns whether it worked.",
+    "The script compares the stored value with ARGV[1], so pass this lock's token as the argument."
+   ],
+   "expected": "A acquired: true\nB acquired while A holds it: false\nB acquired after expiry: true\nA release: lock not held\nB still holds it: true\nB release: <nil>\n"
+  },
+  {
+   "id": "142",
+   "slug": "142_build_redis_sliding_window",
+   "dir": "exercises/eco/142_build_redis_sliding_window",
+   "title": "Build: sliding-window limiter on sorted sets",
+   "chapter": "17",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Fields: rdb, limit, window, now, and an atomic counter for unique members. Score = now().UnixMilli().",
+    "First pipeline: ZRemRangeByScore(ctx, k, \"-inf\", strconv.FormatInt(now-window, 10)) and ZCard. Exec, then read card.Val().",
+    "If count < limit: second pipeline with ZAdd(ctx, k, redis.Z{Score: float64(now), Member: unique}) and PExpire(ctx, k, window)."
+   ],
+   "expected": ""
   }
  ]
 }
