@@ -12,6 +12,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -132,6 +133,9 @@ func check(root string, e Exercise, dirOverride string) Result {
 func runMain(ctx context.Context, root string, e Exercise, dir string, race bool) Result {
 	// Build first so compile errors and runtime output are clearly separated.
 	bin := filepath.Join(os.TempDir(), "choco-"+e.ID+"-"+fmt.Sprint(os.Getpid()))
+	if runtime.GOOS == "windows" {
+		bin += ".exe"
+	}
 	defer os.Remove(bin)
 	args := []string{"build", "-o", bin}
 	if race {

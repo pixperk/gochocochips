@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"time"
 )
 
@@ -99,7 +100,14 @@ func hashDir(dir string) (string, error) {
 		if err != nil {
 			return err
 		}
-		if d.Type().IsRegular() {
+		name := d.Name()
+		if d.IsDir() && path != dir && strings.HasPrefix(name, ".") {
+			return filepath.SkipDir
+		}
+		// Ignore editor droppings (vim swap files, backups, macOS metadata),
+		// so opening a file is never counted as an attempt.
+		if d.Type().IsRegular() && !strings.HasPrefix(name, ".") && !strings.HasSuffix(name, "~") &&
+			!strings.HasSuffix(name, ".swp") && !strings.HasPrefix(name, "#") {
 			files = append(files, path)
 		}
 		return nil
