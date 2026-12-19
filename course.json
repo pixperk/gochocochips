@@ -2238,6 +2238,140 @@
     "Only when the draft was rejected somewhere do we append the target's own token for that position."
    ],
    "expected": "round 1: accepted 4/4 -> raft keeps a replicated\nround 2: accepted 2/4 -> log consistent across\nround 3: accepted 0/4 -> a\nround 4: accepted 3/3 -> cluster of servers\nraft keeps a replicated log consistent across a cluster of servers\n11 tokens in 4 target passes (plain decoding needs 11)\n"
+  },
+  {
+   "id": "113",
+   "slug": "113_http_mux",
+   "dir": "exercises/113_http_mux",
+   "title": "Routing with the Go 1.22 ServeMux",
+   "chapter": "13",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Path wildcards are read with r.PathValue(name).",
+    "The route pattern is METHOD, space, path with {key}. 204 is http.StatusNoContent."
+   ],
+   "expected": "GET    /healthz         -> 200 \"ok\" allow=\"\"\nGET    /v1/keys/a       -> 404 \"key not found\" allow=\"\"\nPUT    /v1/keys/a       -> 204 \"\" allow=\"\"\nGET    /v1/keys/a       -> 200 \"chocolate\" allow=\"\"\nDELETE /v1/keys/a       -> 405 \"Method Not Allowed\" allow=\"GET, HEAD, PUT\"\nGET    /v1/nope         -> 404 \"404 page not found\" allow=\"\"\n"
+  },
+  {
+   "id": "114",
+   "slug": "114_json_api",
+   "dir": "exercises/114_json_api",
+   "title": "A careful JSON endpoint",
+   "chapter": "13",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Headers are set with w.Header().Set(name, value), before WriteHeader.",
+    "http.MaxBytesReader(w, r.Body, limit) wraps the body. Validation failures use 422, http.StatusUnprocessableEntity."
+   ],
+   "expected": "201 application/json {\"learner\":true,\"member\":{\"id\":\"n4\",\"addr\":\"10.0.0.4:2380\"}}\n400 application/json {\"code\":400,\"message\":\"invalid body: json: unknown field \\\"adr\\\"\"}\n422 application/json {\"code\":422,\"message\":\"id is required and addr must be host:port\"}\n400 application/json {\"code\":400,\"message\":\"invalid body: http: request body too large\"}\n"
+  },
+  {
+   "id": "115",
+   "slug": "115_middleware",
+   "dir": "exercises/115_middleware",
+   "title": "Middleware chains",
+   "chapter": "13",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The recorder must still pass the status to the real ResponseWriter it embeds.",
+    "logging must hand the wrapped recorder to the next handler, or it never sees the status. chain wraps h with each middleware: h = mws[i](h)."
+   ],
+   "expected": "log: GET /ok -> 200 (req req-1)\nclient got 200\nlog: GET /boom -> 500 (req req-2)\nclient got 500\nlog: GET /missing -> 404 (req req-3)\nclient got 404\n"
+  },
+  {
+   "id": "116",
+   "slug": "116_http_client",
+   "dir": "exercises/116_http_client",
+   "title": "HTTP clients that do not hang",
+   "chapter": "13",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The request must carry the context, otherwise the 100ms deadline is ignored and you wait for the 5s client timeout. Use http.NewRequestWithContext.",
+    "Every successful Do must be followed by closing resp.Body. defer it right after the error check."
+   ],
+   "expected": "leader=n3 <nil>\nget /missing: unexpected status 404 Not Found\ndeadline hit: true fast: true\n"
+  },
+  {
+   "id": "117",
+   "slug": "117_graceful_shutdown",
+   "dir": "exercises/117_graceful_shutdown",
+   "title": "Graceful shutdown",
+   "chapter": "13",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Close() kills active connections immediately. There is a method that waits for in-flight requests and takes a context.",
+    "After Shutdown, Serve returns a specific sentinel error from the http package."
+   ],
+   "expected": "SIGTERM received, shutting down...\nin-flight request got: snapshot complete\nServe returned ErrServerClosed: true\nnew connections refused: true\n"
+  },
+  {
+   "id": "118",
+   "slug": "118_build_kv_http",
+   "dir": "exercises/118_build_kv_http",
+   "title": "Build: versioned KV over HTTP",
+   "chapter": "13",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Store Item{Key, Value, Version} values in a map guarded by one mutex. Register four mux patterns: PUT, GET and DELETE on /v1/keys/{key}, and GET /v1/keys.",
+    "Write two helpers, writeJSON(w, code, v) and writeErr(w, code, msg), and use them everywhere so Content-Type is always set.",
+    "In PUT, parse If-Match before locking, then under ONE lock: compare the current version (0 if missing), reject with 412 on mismatch, else store version+1."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "119",
+   "slug": "119_raft_http_redirect",
+   "dir": "exercises/119_raft_http_redirect",
+   "title": "Redirect writes to the leader (307!)",
+   "chapter": "13",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "The body is a reader over the string chocolate.",
+    "With 302 the Go client follows the redirect as a GET with no body. You need the status that preserves method and body."
+   ],
+   "expected": "200 stored a=chocolate on leader\n200 chocolate\n"
   }
  ]
 }
