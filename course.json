@@ -1531,6 +1531,350 @@
     "run only receives, so its parameter is <-chan ApplyMsg. main must wait for the KV loop to finish: receive from s.done."
    ],
    "expected": "applied #1 set a 1\napplied #2 set b 2\napplied #3 del a\napplied #4 set c 3\nmap[b:2 c:3]\n"
+  },
+  {
+   "id": "076",
+   "slug": "076_generator",
+   "dir": "exercises/076_generator",
+   "title": "Generators (Pike, 2012)",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Without a goroutine, the unbuffered sends block before indexes can even return the channel.",
+    "Start the inner function with go, and return the channel."
+   ],
+   "expected": "100 101 102 103 \n1 10\n2 11\n3 12\n"
+  },
+  {
+   "id": "077",
+   "slug": "077_pipeline",
+   "dir": "exercises/077_pipeline",
+   "title": "Pipelines (Go blog, 2014)",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A stage must close its outbound channel when it is done, or the next stage's range never ends.",
+    "Chain all three stages: lines feeds onlyErrors, which feeds component."
+   ],
+   "expected": "error in wal\nerror in raft\nerror in mvcc\n"
+  },
+  {
+   "id": "078",
+   "slug": "078_fan_in",
+   "dir": "exercises/078_fan_in",
+   "title": "Fan-out and fan-in",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The WaitGroup counter must equal the number of input channels before any goroutine can call Done.",
+    "Close out only after every forwarding goroutine is finished: wait on the group first."
+   ],
+   "expected": "wal-0001:f2c90fdd\nwal-0002:6bc05e67\nwal-0003:1cc76ef1\nwal-0004:82a3fb52\nwal-0005:f5a4cbc4\n"
+  },
+  {
+   "id": "079",
+   "slug": "079_cancellation_leaks",
+   "dir": "exercises/079_cancellation_leaks",
+   "title": "Explicit cancellation, no leaks",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Every stage must also be able to give up: one select case receives from done.",
+    "squares needs the same select around its send, and main must close done after breaking out."
+   ],
+   "expected": "first square over 50: 64\nleaked goroutines: 0\n"
+  },
+  {
+   "id": "080",
+   "slug": "080_bounded_parallelism",
+   "dir": "exercises/080_bounded_parallelism",
+   "title": "Bounded parallelism",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Start exactly `workers` goroutines, not one per path.",
+    "The range over results only ends when results is closed, after all workers finish."
+   ],
+   "expected": "layer-01.tar a47a91bc\nlayer-02.tar 3f70013c\nlayer-03.tar 70d23a59\nlayer-04.tar e8bc5f19\nlayer-05.tar 8c1d92f5\nlayer-06.tar 42d89ac7\nlayer-07.tar 92524efe\nlayer-08.tar c9c4f121\nlayer-09.tar 05073e67\nlayer-10.tar 313a6ced\nlayer-11.tar 9bc5c2b7\nlayer-12.tar e0cc7e73\nnever more than 3 at once: true\n"
+  },
+  {
+   "id": "081",
+   "slug": "081_errgroup",
+   "dir": "exercises/081_errgroup",
+   "title": "Build errgroup's core yourself",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "sync.Once has one method, Do, which takes a func().",
+    "Wait must block until every goroutine started by Go has finished, then return the recorded error."
+   ],
+   "expected": "err: replicate to n3: connection refused\ncanceled the slow peers early: true\nall good: <nil>\n"
+  },
+  {
+   "id": "082",
+   "slug": "082_rate_limit",
+   "dir": "exercises/082_rate_limit",
+   "title": "A token bucket rate limiter",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The bucket's capacity is the burst size.",
+    "When the bucket is full, the refill must not block: that is the default case. Allow takes a token by receiving from l.tokens."
+   ],
+   "expected": "burst allowed: 3\nafter 50ms, 1 to 3 more allowed: true\n"
+  },
+  {
+   "id": "083",
+   "slug": "083_pubsub",
+   "dir": "exercises/083_pubsub",
+   "title": "A pub/sub broker that owns its state",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The second case receives a subscriber to remove from b.unsubscribe.",
+    "On stop, close every remaining subscriber channel so their range loops end."
+   ],
+   "expected": "fast: [PUT /a PUT /b DELETE /a]\nslow: [PUT /a]\nquitter: [PUT /a]\ndrops: 2\n"
+  },
+  {
+   "id": "084",
+   "slug": "084_first_response",
+   "dir": "exercises/084_first_response",
+   "title": "First response wins (hedged requests)",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The losing replicas still send their answer. Make room for every one of them so none blocks forever.",
+    "Return the first value received from c."
+   ],
+   "expected": "n2 answered get /keys/a true\ntimed out: true\nleaked: 0\n"
+  },
+  {
+   "id": "085",
+   "slug": "085_raft_request_votes",
+   "dir": "exercises/085_raft_request_votes",
+   "title": "Parallel RequestVote, decide early",
+   "chapter": "09",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Peers that answer after we already returned still send. A buffer as large as the number of peers keeps them from blocking forever.",
+    "Report how many votes we collected."
+   ],
+   "expected": "leader for term 5 with 3 votes\ndid not wait for dead peers: true\nstep down: n2 is in term 9\nlost election, will retry\n"
+  },
+  {
+   "id": "086",
+   "slug": "086_build_batcher",
+   "dir": "exercises/086_build_batcher",
+   "title": "Build: a size-or-time batcher",
+   "chapter": "09",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 60,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Batcher needs two channels: items (for Add) and done (closed when the goroutine exits). Close closes items and then waits on done.",
+    "In the goroutine: for { select { case it, ok := <-items: ...; case <-timer.C: ... } }. Start the timer when an item arrives into an empty batch.",
+    "After each flush set batch = nil so the next append allocates a new array, and Stop the timer. On !ok flush the remainder and return."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "087",
+   "slug": "087_context_cancel",
+   "dir": "exercises/087_context_cancel",
+   "title": "Cancellation trees with context",
+   "chapter": "10",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "By convention the first parameter is ctx context.Context. Inside the select, wait on ctx.Done().",
+    "leader-election runs on root, so it only stops when the root is canceled."
+   ],
+   "expected": "leader election still running: true\nleader-election stopped: context canceled\nnode-informer stopped: context canceled\npod-informer stopped: context canceled\ntrue\n"
+  },
+  {
+   "id": "088",
+   "slug": "088_context_timeout",
+   "dir": "exercises/088_context_timeout",
+   "title": "Deadlines and ctx.Err",
+   "chapter": "10",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Wrap the context's own error so callers can tell timeouts from cancellations.",
+    "context.WithTimeout(parent, d) returns a ctx and a cancel func. Always defer cancel()."
+   ],
+   "expected": "ok\ntimeout: query: context deadline exceeded\nhas deadline: true in the past now: true\ncanceled: query: context canceled\n"
+  },
+  {
+   "id": "089",
+   "slug": "089_context_values",
+   "dir": "exercises/089_context_values",
+   "title": "Context values, the safe way",
+   "chapter": "10",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The key is a value of the private key type: requestIDKey{}.",
+    "Read the user back with the same key type you stored it with."
+   ],
+   "expected": "[req=7f3a user=anonymous] GET /v1/keys/a\n[req=7f3a user=aswi] authorized\n[req=- user=anonymous] background job\ntrue\n"
+  },
+  {
+   "id": "090",
+   "slug": "090_context_cause",
+   "dir": "exercises/090_context_cause",
+   "title": "Cancellation causes",
+   "chapter": "10",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "cancel(ErrLostLease) does not compile with a plain WithCancel: its cancel func takes no arguments. Which constructor takes a cause?",
+    "reconcile should report the reason, not just Canceled: context.Cause(ctx)."
+   ],
+   "expected": "reconcile stopped: lost leader lease\nlost lease? true | ctx.Err(): context canceled\nreconcile stopped: fsync exceeded 100ms budget\ntrue\n"
+  },
+  {
+   "id": "091",
+   "slug": "091_context_afterfunc",
+   "dir": "exercises/091_context_afterfunc",
+   "title": "context.AfterFunc to unblock the unblockable",
+   "chapter": "10",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "context.AfterFunc(ctx, f) arranges for f to run when ctx is done. Here f should close the connection.",
+    "Call stop() before cancel2() so the callback is unregistered and never runs."
+   ],
+   "expected": "read: context deadline exceeded\ntimed out: true quickly: true\ncallback ran: false\n"
+  },
+  {
+   "id": "092",
+   "slug": "092_raft_rpc_context",
+   "dir": "exercises/092_raft_rpc_context",
+   "title": "RPC deadlines and node shutdown",
+   "chapter": "10",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Stop must cancel the node's lifetime context, otherwise Wait blocks on in-flight calls.",
+    "The per-call deadline must be a CHILD of the node context, so stopping the node also cancels in-flight RPCs."
+   ],
+   "expected": "[n2: ok n3: timeout n4: context canceled]\nstopped quickly: true\n"
+  },
+  {
+   "id": "093",
+   "slug": "093_build_parallel_map",
+   "dir": "exercises/093_build_parallel_map",
+   "title": "Build: ParallelMap with context",
+   "chapter": "10",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 60,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Derive ctx, cancel := context.WithCancel(ctx) and defer cancel(). Preallocate results and pass indexes, not items, through a channel.",
+    "A feeder goroutine sends 0..n-1 with select { case idx <- i: case <-ctx.Done(): return } and closes the channel. Workers range over it and skip work once ctx.Err() != nil.",
+    "Record the first error with sync.Once and call cancel inside it. After wg.Wait(): if firstErr != nil return it; else if ctx.Err() != nil return that."
+   ],
+   "expected": ""
   }
  ]
 }
