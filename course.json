@@ -1,0 +1,716 @@
+{
+ "version": 1,
+ "chapters": [
+  {
+   "id": "01",
+   "title": "Warm-up: the basics",
+   "blurb": "Variables, types, loops, functions, defer.\nYou are joining the team behind chocodb, a replicated key-value store.\nUnder the hood it runs Raft, and by the end of this course you will have built it."
+  },
+  {
+   "id": "02",
+   "title": "Collections: arrays, slices, maps, strings",
+   "blurb": "The data structures you will use every single day,\nand the traps that bite even seasoned Go programmers (slice aliasing!)."
+  },
+  {
+   "id": "03",
+   "title": "Structs, methods and interfaces",
+   "blurb": "Go's answer to objects: small interfaces, satisfied implicitly.\nThe way etcd, Kubernetes and Docker glue their pieces together."
+  },
+  {
+   "id": "04",
+   "title": "Errors done right",
+   "blurb": "Errors are values. Wrap them, classify them, never lose them.\nPatterns lifted from etcd, Docker's errdefs and the standard library."
+  },
+  {
+   "id": "05",
+   "title": "Generics",
+   "blurb": "Type parameters, constraints, and generic containers like the\nsets.Set[T] Kubernetes uses everywhere."
+  },
+  {
+   "id": "06",
+   "title": "Iterators and the standard library",
+   "blurb": "range-over-func iterators, slices and maps packages, time, JSON,\nand the tabwriter that powers kubectl get."
+  },
+  {
+   "id": "07",
+   "title": "Goroutines and the sync package",
+   "blurb": "WaitGroup, Mutex, RWMutex, Once, Cond, Pool, atomics.\nShare memory carefully, or better, read the next chapter."
+  },
+  {
+   "id": "08",
+   "title": "Channels",
+   "blurb": "Don't communicate by sharing memory; share memory by communicating.\nBuffered, unbuffered, closed, nil, select, timers."
+  },
+  {
+   "id": "09",
+   "title": "Concurrency patterns from the classics",
+   "blurb": "Pipelines, fan-out/fan-in, bounded parallelism, worker pools, errgroup,\nrate limiting, pub/sub. Straight from the Go blog and the best talks."
+  },
+  {
+   "id": "10",
+   "title": "Context, cancellation and deadlines",
+   "blurb": "How every serious Go server says stop. Cancellation trees,\ntimeouts, causes, AfterFunc, and values (sparingly)."
+  },
+  {
+   "id": "11",
+   "title": "Advanced concurrency in real systems",
+   "blurb": "Deadlocks, leaks, races, singleflight, the Kubernetes workqueue,\netcd's wait registry, atomic config reloads, the memory model."
+  },
+  {
+   "id": "12",
+   "title": "AI systems in Go",
+   "blurb": "Ideas from the papers, written in plain Go: attention, online softmax\n(FlashAttention), PagedAttention's KV block tables, continuous batching\n(vLLM), BPE, sampling, mixture-of-experts routing, speculative decoding."
+  },
+  {
+   "id": "13",
+   "title": "HTTP services",
+   "blurb": "net/http routing with patterns, middleware, JSON APIs, httptest,\ntimeouts and graceful shutdown. chocodb gets a front door."
+  },
+  {
+   "id": "14",
+   "title": "Security and authentication",
+   "blurb": "Constant-time compares, HMAC tokens, path traversal, SQL injection,\nsecure cookies, secret redaction, rate limiting, TLS settings."
+  },
+  {
+   "id": "15",
+   "title": "Raft: the capstone",
+   "blurb": "Everything comes together. Leader election, log replication,\ncommitment, persistence and a linearizable KV store, tested against\nan unreliable simulated network."
+  },
+  {
+   "id": "16",
+   "title": "gRPC",
+   "blurb": "Protobuf services, deadlines, status codes, interceptors, streaming.\nRaft RPCs over the wire, the way etcd does it. (ecosystem module)"
+  },
+  {
+   "id": "17",
+   "title": "Redis",
+   "blurb": "go-redis against an in-memory Redis: caching, TTLs, pipelines,\nrate limiters, distributed locks done carefully. (ecosystem module)"
+  },
+  {
+   "id": "18",
+   "title": "Postgres",
+   "blurb": "pgx, connection pools, transactions, and a SKIP LOCKED job queue.\nNeeds `docker compose up -d postgres`. (ecosystem module)"
+  },
+  {
+   "id": "19",
+   "title": "Shipping it: Docker and Kubernetes",
+   "blurb": "Twelve-factor config, health probes, graceful SIGTERM, peer discovery\nin a StatefulSet, a multi-stage Dockerfile and k8s manifests for chocodb."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "001",
+   "slug": "001_hello",
+   "dir": "exercises/001_hello",
+   "title": "Hello, gopher",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The program uses fmt.Println. What does Go need before you can use fmt?",
+    "Imports are strings: import \"name\". The package you want is called fmt."
+   ],
+   "expected": "Hello, gopher!\n"
+  },
+  {
+   "id": "002",
+   "slug": "002_variables",
+   "dir": "exercises/002_variables",
+   "title": "Variables and zero values",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Inside a function, the short declaration operator is := (colon equals).",
+    "var ready bool declares a bool without a value. Its zero value is false.",
+    "Three blanks: replicas := 3, var ready bool, leader, term := \"node-1\", 7"
+   ],
+   "expected": "chocodb with 3 replicas, ready: false\nlistening on port 2379 version 0.1.0\nleader is node-1 in term 7\n"
+  },
+  {
+   "id": "003",
+   "slug": "003_constants_iota",
+   "dir": "exercises/003_constants_iota",
+   "title": "Constants and iota",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Inside a const block, a line with only a name repeats the previous expression with the next iota value.",
+    "The missing size after MB is GB. For the log levels, the first one should start counting at 0."
+   ],
+   "expected": "KB = 1024 MB = 1048576 GB = 1073741824\netcd max request bytes: 1572864\netcd backend quota bytes: 2147483648\nlevels: 0 1 2 3\n"
+  },
+  {
+   "id": "004",
+   "slug": "004_types_conversion",
+   "dir": "exercises/004_types_conversion",
+   "title": "Types and conversions",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Go will not divide a float64 by an int64. Both sides of an operator need the same type.",
+    "Wrap values with float64(...) to convert. For number to text, strconv.Itoa(n)."
+   ],
+   "expected": "total: 80.2 MB\naverage layer: 28024024 bytes\nlayers:3\n43 <nil>\n"
+  },
+  {
+   "id": "005",
+   "slug": "005_if_else",
+   "dir": "exercises/005_if_else",
+   "title": "if with a short statement",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The short statement and the condition are separated by a semicolon.",
+    "Chains continue with else if."
+   ],
+   "expected": "2379: ok\n80: privileged, needs root\n70000: out of range\nhttp: not a number\n"
+  },
+  {
+   "id": "006",
+   "slug": "006_for_loops",
+   "dir": "exercises/006_for_loops",
+   "title": "One loop to rule them all",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "for i := range n loops n times with i from 0 to n-1.",
+    "A while-style loop is just for followed by a condition. Keep halving while d is still 300ms or more.",
+    "Odd numbers only: when i is even, skip to the next iteration with continue."
+   ],
+   "expected": "retry 1 after 100ms\nretry 2 after 200ms\nretry 3 after 400ms\nretry 4 after 800ms\nretry 5 after 1.6s\nretry 6 after 2s\nretry 7 after 2s\nfirst delay under 300ms: 250ms\n1 3 5 7 \n"
+  },
+  {
+   "id": "007",
+   "slug": "007_switch",
+   "dir": "exercises/007_switch",
+   "title": "switch without surprises",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A switch with no expression after it behaves like if/else-if. Remove what does not belong.",
+    "Cases can be comma separated. 503 Service Unavailable also means retry later. The fallback branch is called default:."
+   ],
+   "expected": "200 ok\n204 ok\n429 retry later\n500 retry now\n503 retry later\n404 give up\nsafe idempotent neither\n"
+  },
+  {
+   "id": "008",
+   "slug": "008_functions_closures",
+   "dir": "exercises/008_functions_closures",
+   "title": "Functions, variadics, closures",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The closure must change the captured counter before formatting it.",
+    "Multiple return types go in parentheses: (int, int). Variadic params use three dots before the type: xs ...int.",
+    "To pass a slice to a variadic function, add three dots after it: sum(nums...)."
+   ],
+   "expected": "req-1 req-2 req-3\n3 2\n0 6\n60\ntry 1\ntry 2\nerr: <nil>\n"
+  },
+  {
+   "id": "009",
+   "slug": "009_defer",
+   "dir": "exercises/009_defer",
+   "title": "defer and its two rules",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "handle() is already correct, LIFO order means close file runs before unlock. The bug is in counter().",
+    "defer fmt.Println(..., n) captures n = 1 right away. Wrap the print in a func literal: defer func() { ... }()"
+   ],
+   "expected": "lock get /keys/a\nopen file for get /keys/a\nworking on get /keys/a\nclose file for get /keys/a\nunlock get /keys/a\nn at return: 3\n"
+  },
+  {
+   "id": "010",
+   "slug": "010_raft_roles",
+   "dir": "exercises/010_raft_roles",
+   "title": "Raft roles and quorums",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "The three roles in order are Follower, Candidate, Leader. iota repeats down the block.",
+    "More than half of n, with integer division: n/2 + 1.",
+    "If q servers must agree, the other n - q may be down."
+   ],
+   "expected": "follower candidate leader Role(7)\nservers=1 quorum=1 tolerates=0 failures\nservers=2 quorum=2 tolerates=0 failures\nservers=3 quorum=2 tolerates=1 failures\nservers=4 quorum=3 tolerates=1 failures\nservers=5 quorum=3 tolerates=2 failures\nservers=6 quorum=4 tolerates=2 failures\nservers=7 quorum=4 tolerates=3 failures\n"
+  },
+  {
+   "id": "011",
+   "slug": "011_raft_timeouts",
+   "dir": "exercises/011_raft_timeouts",
+   "title": "Randomized timeouts with bit tricks",
+   "chapter": "01",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "The middle step of xorshift is the same kind of operation as the other two: XOR-assign.",
+    "To squeeze a big random number into [0, base) use the remainder operator. To clear a bit, Go has a special operator made of two characters: &^"
+   ],
+   "expected": "node-1 election timeout 263ms\nnode-2 election timeout 225ms\nnode-3 election timeout 253ms\nnode-4 election timeout 150ms\nnode-5 election timeout 164ms\nvoted: true snapshotting: false\n"
+  },
+  {
+   "id": "012",
+   "slug": "012_arrays_slices",
+   "dir": "exercises/012_arrays_slices",
+   "title": "Arrays vs slices",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "make([]T, length, capacity) takes two numbers here.",
+    "append is a built-in function, not a method: s = append(s, values...)"
+   ],
+   "expected": "n1 CHANGED\n0 4\n[n1 n2] 2 4\n[2 3 4] [0 1 2] [5 6 7]\nlen=1 cap>=len:true\nlen=2 cap>=len:true\nlen=3 cap>=len:true\nlen=4 cap>=len:true\nlen=5 cap>=len:true\ntrue 0 [9]\n"
+  },
+  {
+   "id": "013",
+   "slug": "013_slice_aliasing",
+   "dir": "exercises/013_slice_aliasing",
+   "title": "The slice aliasing trap",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "pending[0:2] has len 2 but cap 4, so append writes into pending[2].",
+    "Use a three-index slice: pending[0:2:2] caps the capacity at 2. In withExtra, cap s at its own length before appending."
+   ],
+   "expected": "batch:   [put a put b commit]\npending: [put a put b put c put d]\n[0 0 0 7] [0 0 0 8]\n"
+  },
+  {
+   "id": "014",
+   "slug": "014_slices_package",
+   "dir": "exercises/014_slices_package",
+   "title": "The slices package and copy",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "There is a function in slices that removes every element for which a func returns true.",
+    "After sorting and deleting, control-1 is at index 0, so insert at index 1. copy copies at most len(dst) elements, so backup needs len(nodes)."
+   ],
+   "expected": "[control-1 spot-9 worker-1 worker-2 worker-3]\ntrue 2\n[control-1 worker-1 worker-2 worker-3]\n[control-1 control-2 worker-1 worker-2 worker-3]\n5 true\n10250\n"
+  },
+  {
+   "id": "015",
+   "slug": "015_maps",
+   "dir": "exercises/015_maps",
+   "title": "Maps and comma-ok",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A map must be created before you write to it: make(map[KeyType]ValueType).",
+    "The second value of a map lookup is true when the key exists. We want the branch when it does NOT. len works on maps too."
+   ],
+   "expected": "/metrics never requested 0\n/keys/a 3\n/keys/b 1\ndistinct paths: 2\n"
+  },
+  {
+   "id": "016",
+   "slug": "016_map_values",
+   "dir": "exercises/016_map_values",
+   "title": "Maps hold copies",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "You changed a copy. Store it back into the map.",
+    "append to the slice already stored for that node (nil if none yet) and store the result."
+   ],
+   "expected": "3 5\nnode-a [api-1 api-2]\nnode-b [db-0]\n"
+  },
+  {
+   "id": "017",
+   "slug": "017_strings_runes",
+   "dir": "exercises/017_strings_runes",
+   "title": "Bytes, runes and UTF-8",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Indexing and len on a string work on bytes. Convert to []rune to work on characters.",
+    "utf8.RuneCountInString counts characters. The third character of name is ë, get it from []rune(name)[2]."
+   ],
+   "expected": "16 13\nZoë-üb…\n4f1b2c3d4e5f…\n0:a 1:é 3:😀 \n90 Z ë\n"
+  },
+  {
+   "id": "018",
+   "slug": "018_strings_pkg",
+   "dir": "exercises/018_strings_pkg",
+   "title": "Parsing with the strings package",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "strings.Index finds the first match. You need the last colon, because a registry host can contain a port.",
+    "Inside the loop, write the layer name into the builder with WriteString."
+   ],
+   "expected": "nginx                        docker.io/library/nginx:latest\nredis:7                      docker.io/library/redis:7\nghcr.io/pixperk/chocodb:v1   ghcr.io/pixperk/chocodb:v1\nlocalhost:5000/app:dev       localhost:5000/app:dev\nbase -> deps -> app\n[RUN go build ./...] a,b\n"
+  },
+  {
+   "id": "019",
+   "slug": "019_raft_log",
+   "dir": "exercises/019_raft_log",
+   "title": "The Raft log",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "The dummy entry is a LogEntry with term 0. A composite literal for it looks like {Term: 0}.",
+    "With a dummy at index 0, the last real index is the length minus one.",
+    "Different last terms: the higher term is more up to date."
+   ],
+   "expected": "empty: 0 0\nappended at 3 last term 2 term at 2: 1 term at 9: -1\ntrue\nfalse\ntrue\nfalse\n"
+  },
+  {
+   "id": "020",
+   "slug": "020_raft_append_entries",
+   "dir": "exercises/020_raft_append_entries",
+   "title": "AppendEntries log reconciliation",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "On a conflict at idx, keep only the entries before idx: a slice expression ending at idx.",
+    "Append every remaining new entry from position i onward. Spread a slice into append with ..."
+   ],
+   "expected": "true 1:1a 2:1b 3:2c 4:2d 5:3e \nfalse 1:1a 2:1b 3:2c \ntrue 1:1a 2:1b 3:4z \ntrue 1:1a 2:1b 3:2c \n"
+  },
+  {
+   "id": "021",
+   "slug": "021_raft_votes",
+   "dir": "exercises/021_raft_votes",
+   "title": "Counting votes with a set",
+   "chapter": "02",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "The value of type struct{} is written struct{}{} (the type, then an empty literal).",
+    "Skip votes whose sender is NOT in the cluster. A majority means strictly more than half of the members."
+   ],
+   "expected": "true\nfalse\nfalse\ntrue\n"
+  },
+  {
+   "id": "022",
+   "slug": "022_structs_pointers",
+   "dir": "exercises/022_structs_pointers",
+   "title": "Structs and pointers",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "promote gets a copy of the struct, so its change is lost. Make it take a pointer, and pass the address with &.",
+    "Positional struct literals list the values in field order: {\"chocodb\", 3}."
+   ],
+   "expected": "{ID:n4 Addr:10.0.0.4:2380 Learner:false}\nn5 true false\nchocodb 3\ntrue false\n"
+  },
+  {
+   "id": "023",
+   "slug": "023_methods_receivers",
+   "dir": "exercises/023_methods_receivers",
+   "title": "Value vs pointer receivers",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Hit and Reset change the counter, but with a value receiver they change a copy.",
+    "Make both receivers *RateCounter."
+   ],
+   "expected": "attempt 1 allowed: true\nattempt 2 allowed: true\nattempt 3 allowed: true\nattempt 4 allowed: false\nattempt 5 allowed: false\nlogin: 3/3\nlogin: 0/3\nlogin: 2/3\n"
+  },
+  {
+   "id": "024",
+   "slug": "024_functional_options",
+   "dir": "exercises/024_functional_options",
+   "title": "Functional options (grpc style)",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "An Option is a function that takes a *Server and returns nothing.",
+    "NewServer takes a variadic list of options. Apply each one by calling it with s."
+   ],
+   "expected": "{addr::2380 heartbeatInterval:100000000 electionTimeout:1000000000 maxEntriesPerMsg:64}\n{addr::2381 heartbeatInterval:50000000 electionTimeout:1000000000 maxEntriesPerMsg:512}\n3s 100ms\n"
+  },
+  {
+   "id": "025",
+   "slug": "025_interfaces",
+   "dir": "exercises/025_interfaces",
+   "title": "Interfaces are satisfied implicitly",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "upperStore needs a Put(k, v string) method to be a Store. It should upper-case the value and pass it to inner.",
+    "For the compile-time check, a zero value of upperStore works: upperStore{}."
+   ],
+   "expected": "hello false\nHELLO false\n"
+  },
+  {
+   "id": "026",
+   "slug": "026_fmt_stringer",
+   "dir": "exercises/026_fmt_stringer",
+   "title": "fmt verbs and Stringer",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "To satisfy fmt.Stringer a type needs a method String() string.",
+    "The fmt function that returns a string instead of printing is Sprintf."
+   ],
+   "expected": "{42 17 StateLeader}\n{ID:42 Match:17 State:StateLeader}\nmain.Peer\n\"node\" 2a\n[   42] [left    ] [3.14]\nStateCandidate\npeer 42 is StateLeader\n"
+  },
+  {
+   "id": "027",
+   "slug": "027_type_switch",
+   "dir": "exercises/027_type_switch",
+   "title": "Type assertions and type switches",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A type switch uses the special form v.(type).",
+    "The tombstone wraps another object: describe it recursively. To test for an int, assert v.(int)."
+   ],
+   "expected": "pod api-7f9 on node-a\nservice chocodb:2379\ntombstone(pod db-0 on node-b)\nnothing\nunknown int\nnot an int, got zero value 0\n"
+  },
+  {
+   "id": "028",
+   "slug": "028_embedding",
+   "dir": "exercises/028_embedding",
+   "title": "Embedding and decorators",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "To embed, write just the type name as a field, with no field name.",
+    "Reach the embedded value by its type name: s.Store.Put(k, v). Plain s.Put would call itself forever."
+   ],
+   "expected": "false 2 true puts: 2 gets: 2\n"
+  },
+  {
+   "id": "029",
+   "slug": "029_nil_interface",
+   "dir": "exercises/029_nil_interface",
+   "title": "The nil interface gotcha",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "validate returns an error interface holding a typed nil pointer. That interface is not nil.",
+    "Declare verr as the interface type error instead of *ValidationError."
+   ],
+   "expected": "\"chocodb\" accepted\n\"\" rejected: invalid field name\ntrue false\n"
+  },
+  {
+   "id": "030",
+   "slug": "030_io_composition",
+   "dir": "exercises/030_io_composition",
+   "title": "io.Reader and io.Writer composition",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A Write must report how many bytes it consumed, and nil when nothing went wrong.",
+    "The io function that stops after n bytes is LimitReader. countingWriter has a pointer receiver, so pass &counter."
+   ],
+   "expected": "head=\"chocolate chips \"\nbytes: 4096\nsha256:c1b548887002\n"
+  },
+  {
+   "id": "031",
+   "slug": "031_raft_state_machine",
+   "dir": "exercises/031_raft_state_machine",
+   "title": "The replicated state machine",
+   "chapter": "03",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Removing a key from a map is the built-in delete(map, key).",
+    "incr should return the new value as a string, which is what you just stored. The compile-time check converts nil to a *KV: (*KV)(nil)."
+   ],
+   "expected": "1 set a 1      => OK\n2 incr hits    => 1\n3 incr hits    => 2\n3 incr hits    => dup\n4 del a        => OK\n5 flip table   => ERR unknown command\nmap[hits:2] 5\n"
+  },
+  {
+   "id": "032",
+   "slug": "032_build_netsim",
+   "dir": "exercises/032_build_netsim",
+   "title": "Build: a simulated network",
+   "chapter": "03",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Start with the types so the tests compile: Message with From, To, Payload strings, and a Network struct holding map[string][]Message for inboxes plus map[string]bool for disconnected nodes.",
+    "A node is registered if it has a key in the inbox map, even if its slice is nil. Use v, ok := m[k] to tell them apart.",
+    "Inbox must return the slice AND reset the map entry to nil. Send should check four things before appending: both ends known, neither end disconnected."
+   ],
+   "expected": ""
+  }
+ ]
+}

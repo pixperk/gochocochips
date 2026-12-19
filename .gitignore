@@ -1,0 +1,4 @@
+_choco_verify/
+_choco_gen/
+*.tmp
+.DS_Store
