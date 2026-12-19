@@ -3,7 +3,7 @@
 **Learn Go by fixing tiny broken programs, one chip at a time. Build a real Raft along the way.**
 
 Like [ziglings](https://codeberg.org/ziglings/exercises) and rustlings, but for Go:
-150 small exercises that go from `Hello, gopher` to a linearizable key-value
+165 small exercises that go from `Hello, gopher` to a linearizable key-value
 store replicated with Raft, served over HTTP and gRPC, packaged in a container
 and deployed as a Kubernetes StatefulSet.
 
@@ -17,14 +17,14 @@ parallel vote requests in chapter 9... until the capstone puts it all together.
   ┌─ Chapter 08: Channels
   │ Don't communicate by sharing memory; share memory by communicating.
   └─
-  ✓ 073_close_broadcast  Crunchy. Next one.
+  ✓ 077_close_broadcast  Crunchy. Next one.
   ────────────────────────────────────────────────────────────────
-  ✗ 074_raft_election_timer  The election timer loop [raft]
+  ✗ 078_raft_election_timer  The election timer loop [raft]
     chapter 08 · Channels ·  fill in the blanks
-    edit: exercises/074_raft_election_timer/
+    edit: exercises/078_raft_election_timer/
 
   It does not compile yet:
-    exercises/074_raft_election_timer/main.go:42:5: illegal character U+003F '?'
+    exercises/078_raft_election_timer/main.go:42:5: illegal character U+003F '?'
 
   score this run: 0/100   best: 0/100   attempts: 1
   → go run ./cmd/choco hint  (2 of 2 hints left, free, no penalty)
@@ -48,17 +48,17 @@ Prefer a binary? `go build -o choco ./cmd/choco && ./choco watch`.
 
 ## Two kinds of exercises
 
-**Fill in the blanks** (132 of them). The code has `???` where something is
+**Fill in the blanks** (146 of them). The code has `???` where something is
 missing, or compiles but behaves wrong (a data race, a deadlock, a leaked
 goroutine, a security hole). The comments at the top of each file teach the
 concept, then the code makes you use it. Most print something and are graded
 against the expected output.
 
-**Build it** (18 of them, marked `[build]`). No code at all, just a
+**Build it** (19 of them, marked `[build]`). No code at all, just a
 `README.md` with a goal and step by step instructions, and a test file that
 grades you. You write the package from scratch: an LRU cache, a sharded map,
 Docker's errdefs, a batcher, ParallelMap, a supervisor, PagedAttention's block
-manager, a JWT-style token signer, auth middleware, Raft itself, a Dockerfile
+manager, a JWT-style token signer, auth middleware, a mutation-tested test suite, Raft itself, a Dockerfile
 and Kubernetes manifests.
 
 ## Hints, attempts, grades
@@ -98,44 +98,38 @@ Set `NO_COLOR=1` to disable colors.
 | Ch | Exercises | Topic | Highlights |
 |---|---|---|---|
 | 01 | 001-011 | Warm-up: the basics | variables, iota byte sizes, conversions, `for` in all its forms, closures, `defer`'s two rules, Raft roles and quorums, xorshift election timeouts with bit tricks |
-| 02 | 012-021 | Collections | slices vs arrays, **the slice aliasing trap**, `slices`/`maps` packages, UTF-8 runes, parsing Docker image refs, the Raft log, AppendEntries reconciliation, vote counting |
-| 03 | 022-032 | Structs, methods, interfaces | pointer receivers, functional options (grpc style), implicit interfaces, `Stringer`, Kubernetes watch events with type switches, embedding as decoration, **the nil interface gotcha**, `io` composition, a replicated state machine, *build: a simulated network* |
+| 02 | 012-021 | Collections: arrays, slices, maps, strings | slices vs arrays, **the slice aliasing trap**, `slices`/`maps` packages, UTF-8 runes, parsing Docker image refs, the Raft log, AppendEntries reconciliation, vote counting |
+| 03 | 022-032 | Structs, methods and interfaces | pointer receivers, functional options (grpc style), implicit interfaces, `Stringer`, Kubernetes watch events with type switches, embedding as decoration, **the nil interface gotcha**, `io` composition, a replicated state machine, *build: a simulated network* |
 | 04 | 033-042 | Errors done right | sentinels (etcd's `ErrProposalDropped`), `%w` wrapping, `errors.As`, behavior-based errors, `errors.Join` validation, panic/recover boundaries, never losing a `Close` error, *build: Docker's errdefs*, `NotLeaderError` redirects |
 | 05 | 043-048 | Generics | constraints and `~`, a Kubernetes-style `Set[T]`, a generic priority queue, *build: generic LRU*, commit index by quorum (etcd's algorithm) |
-| 06 | 049-054 | Iterators and stdlib | range-over-func, hiding Kubernetes pagination behind `iter.Seq2`, multi-key sorting, `time` layouts, strict JSON, kubectl-style `tabwriter` tables |
-| 07 | 055-063 | Goroutines and `sync` | WaitGroup, data races and the race detector, RWMutex and **copied locks**, `OnceValues`, CAS loops, `sync.Cond` appliers, the leaky `sync.Pool` buffer, never holding a lock across a call, *build: sharded map* |
-| 08 | 064-075 | Channels | unbuffered rendezvous, semaphores, close/range, directional types, `select` event loops, non-blocking ops, reusable timers, tickers, **nil channels**, close as broadcast, the Raft election timer, `applyCh` |
-| 09 | 076-086 | Concurrency patterns from the classics | Pike's generators, the Go blog's pipelines with cancellation, fan-in, bounded parallelism, errgroup from scratch, token bucket, a pub/sub broker, hedged requests ("The Tail at Scale"), parallel RequestVote, *build: size-or-time batcher* |
-| 10 | 087-093 | Context | cancellation trees, deadlines that only shrink, safe values, causes, `AfterFunc`, RPC deadlines and node shutdown, *build: ParallelMap* |
-| 11 | 094-102 | Advanced concurrency in real systems | deadlocks and lock ordering, singleflight, circuit breakers with an injected clock, **the Kubernetes workqueue**, etcd's wait registry, lock-free config reloads, the memory model, etcd's single-owner propose loop, *build: a supervisor with backoff* |
-| 12 | 103-112 | AI systems in Go | stable softmax, scaled dot-product attention, multi-head attention with goroutines, **online softmax (FlashAttention)**, *build: PagedAttention's KV block manager (vLLM)*, continuous batching (Orca), temperature/top-k/nucleus sampling, BPE training, mixture-of-experts routing, speculative decoding |
-| 13 | 113-119 | HTTP services | Go 1.22 routing patterns, careful JSON endpoints, middleware, clients that do not hang, graceful shutdown, *build: versioned KV API with optimistic concurrency*, 307 redirects to the Raft leader |
-| 14 | 120-128 | Security and authentication | timing-safe compares, `crypto/rand`, path traversal, shell and argument injection, hardened servers and cookies, slog secret redaction, TLS without `InsecureSkipVerify`, *build: HMAC tokens*, *build: auth + RBAC + per-key rate limits* |
-| 15 | 129-132 | **Raft: the capstone** | *build:* Figure 2 receiver rules, elections and replication on an unreliable simulated network, persistence across crashes, a linearizable KV store with duplicate detection. Tested like the MIT 6.5840 labs. |
-| 16 | 133-137 | gRPC | unary services and status codes, deadline propagation, interceptors and metadata, server streaming (etcd Watch), Raft RPCs over gRPC |
-| 17 | 138-142 | Redis | go-redis basics, cache-aside with singleflight, atomic pipelines, distributed locks done carefully (and Kleppmann's warning), *build: sliding-window limiter on sorted sets* |
-| 18 | 143-145 | Postgres | pgx and SQL injection, transactions with row locks in a consistent order, a `FOR UPDATE SKIP LOCKED` job queue |
-| 19 | 146-150 | Shipping it | twelve-factor config, liveness vs readiness and SIGTERM, StatefulSet identity, *build: a production Dockerfile*, *build: Kubernetes manifests for a Raft cluster* |
+| 06 | 049-058 | Iterators and the standard library | range-over-func, hiding Kubernetes pagination behind `iter.Seq2`, multi-key sorting, `time` layouts, strict JSON, kubectl-style `tabwriter` tables, `bufio` and the 64 KiB line trap, crash-safe atomic file writes, `embed`, checksummed WAL records with torn-write detection |
+| 07 | 059-067 | Goroutines and the sync package | WaitGroup, data races and the race detector, RWMutex and **copied locks**, `OnceValues`, CAS loops, `sync.Cond` appliers, the leaky `sync.Pool` buffer, never holding a lock across a call, *build: sharded map* |
+| 08 | 068-079 | Channels | unbuffered rendezvous, semaphores, close/range, directional types, `select` event loops, non-blocking ops, reusable timers, tickers, **nil channels**, close as broadcast, the Raft election timer, `applyCh` |
+| 09 | 080-090 | Concurrency patterns from the classics | Pike's generators, the Go blog's pipelines with cancellation, fan-in, bounded parallelism, errgroup from scratch, token bucket, a pub/sub broker, hedged requests ("The Tail at Scale"), parallel RequestVote, *build: size-or-time batcher* |
+| 10 | 091-097 | Context, cancellation and deadlines | cancellation trees, deadlines that only shrink, safe values, causes, `AfterFunc`, RPC deadlines and node shutdown, *build: ParallelMap* |
+| 11 | 098-106 | Advanced concurrency in real systems | deadlocks and lock ordering, singleflight, circuit breakers with an injected clock, **the Kubernetes workqueue**, etcd's wait registry, lock-free config reloads, the memory model, etcd's single-owner propose loop, *build: a supervisor with backoff* |
+| 12 | 107-116 | AI systems in Go | stable softmax, scaled dot-product attention, multi-head attention with goroutines, **online softmax (FlashAttention)**, *build: PagedAttention's KV block manager (vLLM)*, continuous batching (Orca), temperature/top-k/nucleus sampling, BPE training, mixture-of-experts routing, speculative decoding |
+| 13 | 117-123 | HTTP services | Go 1.22 routing patterns, careful JSON endpoints, middleware, clients that do not hang, graceful shutdown, *build: versioned KV API with optimistic concurrency*, 307 redirects to the Raft leader |
+| 14 | 124-132 | Security and authentication | timing-safe compares, `crypto/rand`, path traversal, shell and argument injection, hardened servers and cookies, slog secret redaction, TLS without `InsecureSkipVerify`, *build: HMAC tokens*, *build: auth + RBAC + per-key rate limits* |
+| 15 | 133-140 | Testing, fuzzing and performance | table-driven tests, `t.Helper`/`TempDir`/`Setenv`/`Cleanup`, allocation budgets with `AllocsPerRun`, escape analysis (`-gcflags=-m`), struct padding and false sharing, fuzzing a wire format, `pprof` on an admin port, *build: a test suite graded by mutation testing* |
+| 16 | 141-144 | **Raft: the capstone** | *build:* Figure 2 receiver rules, elections and replication on an unreliable simulated network, persistence across crashes, a linearizable KV store with duplicate detection. Tested like the MIT 6.5840 labs. |
+| 17 | 145-149 | gRPC | unary services and status codes, deadline propagation, interceptors and metadata, server streaming (etcd Watch), Raft RPCs over gRPC |
+| 18 | 150-154 | Redis | go-redis basics, cache-aside with singleflight, atomic pipelines, distributed locks done carefully (and Kleppmann's warning), *build: sliding-window limiter on sorted sets* |
+| 19 | 155-160 | Postgres | pgx and SQL injection, transactions with row locks in a consistent order, a `FOR UPDATE SKIP LOCKED` job queue, migrations with advisory locks, `LISTEN/NOTIFY`, batches and `COPY` |
+| 20 | 161-165 | Shipping it: Docker and Kubernetes | twelve-factor config, liveness vs readiness and SIGTERM, StatefulSet identity, *build: a production Dockerfile*, *build: Kubernetes manifests for a Raft cluster* |
 
 ### The Raft thread
 
-23 exercises tagged `[raft]` build chocodb step by step:
+24 exercises tagged `[raft]` build chocodb step by step:
 
-roles and quorums (010) → randomized timeouts (011) → the log (019) →
-AppendEntries reconciliation (020) → counting votes (021) → the state machine
-(031) → a simulated network (032) → `NotLeaderError` (042) → commit index by
-quorum (048) → the `sync.Cond` applier (060) → never locking across calls (062)
-→ the election timer (074) → `applyCh` (075) → parallel RequestVote (085) →
-RPC deadlines and shutdown (092) → the single-owner propose loop (101) → HTTP
-leader redirects (119) → **the capstone (129-132)** → Raft over gRPC (137) →
-Kubernetes manifests (150).
+Raft roles and quorums (010) → Randomized timeouts with bit tricks (011) → The Raft log (019) → AppendEntries log reconciliation (020) → Counting votes with a set (021) → The replicated state machine (031) → Build: a simulated network (032) → NotLeaderError and redirects (042) → Commit index by quorum (generic) (048) → WAL records: length, CRC, torn writes (058) → The applier loop with sync.Cond (064) → Never hold a lock across a call (066) → The election timer loop (078) → applyCh: Raft talks to the service (079) → Parallel RequestVote, decide early (089) → RPC deadlines and node shutdown (096) → Single-owner node loop and Propose (105) → Redirect writes to the leader (307!) (123) → Raft capstone 1: Figure 2 receiver rules (141) → Raft capstone 2: elections and replication (142) → Raft capstone 3: persistence (143) → Raft capstone 4: linearizable KV (144) → Raft RPCs over gRPC (149) → Build: Kubernetes manifests for Raft (165).
 
-## Ecosystem chapters (16 to 18)
+## Ecosystem chapters (17 to 19)
 
 These use third-party packages and live in a separate module,
 `exercises/eco`, so the rest of the course needs nothing but the standard
 library. The first eco exercise downloads the dependencies automatically.
-Redis runs in-process (miniredis), so only chapter 18 needs anything running:
+Redis runs in-process (miniredis), so only chapter 19 needs anything running:
 
 ```sh
 docker compose up -d postgres
@@ -148,10 +142,10 @@ See [exercises/eco/README.md](exercises/eco/README.md).
 - **Race detector.** Concurrency exercises run with `-race` when your machine
   supports it (cgo plus a C compiler; standard on macOS with Xcode tools and
   on Linux with gcc). Without it they still run, just without that safety net.
-- **Windows.** Everything works except exercise 147, which sends itself an
+- **Windows.** Everything works except exercise 162, which sends itself an
   interrupt signal; use WSL for that one.
 - **Stuck on a build exercise?** Run its tests directly while you work:
-  `go test ./exercises/130_build_raft_cluster/ -run TestInitialElection -v`.
+  `go test ./exercises/142_build_raft_cluster/ -run TestInitialElection -v`.
 
 ## Sources and further reading
 
@@ -192,8 +186,9 @@ the generated manifest. To check that every starter fails and every solution
 passes:
 
 ```sh
-CHOCO_VERIFY_SERVICES=1 go run ./cmd/choco verify        # all (needs postgres for ch 18)
-go run ./cmd/choco verify 74 130                          # just these
+CHOCO_VERIFY_SERVICES=1 go run ./cmd/choco verify        # all (needs postgres for ch 19)
+go run ./cmd/choco verify 78 142                          # just these
+go test ./internal/...                                    # the runner's own tests
 ```
 
 CI runs this on every push. The exercise sources (with blanks marked) and the

@@ -328,8 +328,9 @@ func lineScore(got, want string) int {
 		}
 	}
 	matched := dp[len(g)][len(w)]
-	// Extra junk lines cost a little too.
-	extra := len(g) - matched
+	// Lines beyond the expected count cost a little too (a wrong line
+	// already costs its missing match, so it is not punished twice).
+	extra := max(0, len(g)-len(w))
 	s := (matched*100 - extra*25) / len(w)
 	return max(0, min(100, s))
 }

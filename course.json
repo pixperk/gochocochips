@@ -73,26 +73,31 @@
   },
   {
    "id": "15",
+   "title": "Testing, fuzzing and performance",
+   "blurb": "Table tests, helpers, allocation budgets, escape analysis, memory layout,\nfuzzing and pprof. Then the tables turn: your tests get graded by\nmutation testing."
+  },
+  {
+   "id": "16",
    "title": "Raft: the capstone",
    "blurb": "Everything comes together. Leader election, log replication,\ncommitment, persistence and a linearizable KV store, tested against\nan unreliable simulated network."
   },
   {
-   "id": "16",
+   "id": "17",
    "title": "gRPC",
    "blurb": "Protobuf services, deadlines, status codes, interceptors, streaming.\nRaft RPCs over the wire, the way etcd does it. (ecosystem module)"
   },
   {
-   "id": "17",
+   "id": "18",
    "title": "Redis",
    "blurb": "go-redis against an in-memory Redis: caching, TTLs, pipelines,\nrate limiters, distributed locks done carefully. (ecosystem module)"
   },
   {
-   "id": "18",
+   "id": "19",
    "title": "Postgres",
    "blurb": "pgx, connection pools, transactions, and a SKIP LOCKED job queue.\nNeeds `docker compose up -d postgres`. (ecosystem module)"
   },
   {
-   "id": "19",
+   "id": "20",
    "title": "Shipping it: Docker and Kubernetes",
    "blurb": "Twelve-factor config, health probes, graceful SIGTERM, peer discovery\nin a StatefulSet, a multi-stage Dockerfile and k8s manifests for chocodb."
   }
@@ -1134,8 +1139,84 @@
   },
   {
    "id": "055",
-   "slug": "055_goroutines_waitgroup",
-   "dir": "exercises/055_goroutines_waitgroup",
+   "slug": "055_bufio",
+   "dir": "exercises/055_bufio",
+   "title": "bufio and the 64 KiB line trap",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Scanner stops at the huge line. Give it a bigger buffer with sc.Buffer(initial, max) before the first Scan.",
+    "Return sc.Err() so failures are not silent, and Flush the bufio.Writer or nothing is printed."
+   ],
+   "expected": "lines=5 err=<nil>\ninfo: 2\nwarn: 1\nerror: 2\n"
+  },
+  {
+   "id": "056",
+   "slug": "056_atomic_files",
+   "dir": "exercises/056_atomic_files",
+   "title": "Crash-safe file writes",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "CreateTemp with an empty dir uses the system temp directory, which may be another filesystem. Pass dir so the rename stays atomic.",
+    "Flush to disk with f.Sync(), then move the temp file into place with os.Rename(tmp, path)."
+   ],
+   "expected": "snap/0000000000000100.snap -> a=1\nsnap/0000000000000200.snap -> a=1 b=2\nsnap/0000000000000300.snap -> a=1 b=2 c=3\ntemp files left behind: 0\n"
+  },
+  {
+   "id": "057",
+   "slug": "057_embed",
+   "dir": "exercises/057_embed",
+   "title": "Shipping files inside the binary with embed",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The first directive names the single file to embed into the string: banner.txt.",
+    "The second uses a glob for every SQL file, *.sql. Read each one with fs.ReadFile(migrations, name)."
+   ],
+   "expected": "chocodb v0.1.0 (migrations embedded)\n001_init.sql: CREATE TABLE kv (key TEXT PRIMARY KEY, value TEXT NOT NULL, version BIGINT NOT NULL);\n002_index.sql: CREATE INDEX kv_version_idx ON kv (version);\n"
+  },
+  {
+   "id": "058",
+   "slug": "058_raft_wal_records",
+   "dir": "exercises/058_raft_wal_records",
+   "title": "WAL records: length, CRC, torn writes",
+   "chapter": "06",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "The header's second field is the CRC of the payload: crc32.Checksum(payload, table).",
+    "A payload shorter than its declared length is a torn write. After a good record, skip its header and payload: 8 + n bytes."
+   ],
+   "expected": "[term=1 set a 1 term=1 set b 2 term=2 del a] <nil>\n[term=1 set a 1 term=1 set b 2] torn write at end of log\n[] record 1: checksum mismatch true\n"
+  },
+  {
+   "id": "059",
+   "slug": "059_goroutines_waitgroup",
+   "dir": "exercises/059_goroutines_waitgroup",
    "title": "Goroutines and WaitGroup",
    "chapter": "07",
    "kind": "fix",
@@ -1152,9 +1233,9 @@
    "expected": "10.0.0.1:2379 healthy\n10.0.0.22:2379 healthy\n10.0.0.3:2379 healthy\n10.0.0.144:2379 healthy\nparallel: true\n"
   },
   {
-   "id": "056",
-   "slug": "056_mutex_race",
-   "dir": "exercises/056_mutex_race",
+   "id": "060",
+   "slug": "060_mutex_race",
+   "dir": "exercises/060_mutex_race",
    "title": "Data races and sync.Mutex",
    "chapter": "07",
    "kind": "fix",
@@ -1171,9 +1252,9 @@
    "expected": "bytes: 300000 messages: 100000\n"
   },
   {
-   "id": "057",
-   "slug": "057_rwmutex_copy",
-   "dir": "exercises/057_rwmutex_copy",
+   "id": "061",
+   "slug": "061_rwmutex_copy",
+   "dir": "exercises/061_rwmutex_copy",
    "title": "RWMutex and the copied-lock bug",
    "chapter": "07",
    "kind": "fix",
@@ -1190,9 +1271,9 @@
    "expected": "[n0 n1 n2 n3 n4]\n10.0.0.3:2380\n"
   },
   {
-   "id": "058",
-   "slug": "058_once",
-   "dir": "exercises/058_once",
+   "id": "062",
+   "slug": "062_once",
+   "dir": "exercises/062_once",
    "title": "sync.Once and OnceValues",
    "chapter": "07",
    "kind": "fix",
@@ -1209,9 +1290,9 @@
    "expected": "dials: 1\ntrue false\n"
   },
   {
-   "id": "059",
-   "slug": "059_atomics",
-   "dir": "exercises/059_atomics",
+   "id": "063",
+   "slug": "063_atomics",
+   "dir": "exercises/063_atomics",
    "title": "Atomics and CompareAndSwap",
    "chapter": "07",
    "kind": "fix",
@@ -1228,9 +1309,9 @@
    "expected": "final term: 1000\nbumps between 1 and 8000: true\nlower term ignored: true\ntrue\n"
   },
   {
-   "id": "060",
-   "slug": "060_raft_cond_applier",
-   "dir": "exercises/060_raft_cond_applier",
+   "id": "064",
+   "slug": "064_raft_cond_applier",
+   "dir": "exercises/064_raft_cond_applier",
    "title": "The applier loop with sync.Cond",
    "chapter": "07",
    "kind": "fix",
@@ -1247,9 +1328,9 @@
    "expected": "[1:set a 1 2:set b 2 3:incr a 4:del b 5:set c 3]\nlastApplied: 5\n"
   },
   {
-   "id": "061",
-   "slug": "061_sync_pool",
-   "dir": "exercises/061_sync_pool",
+   "id": "065",
+   "slug": "065_sync_pool",
+   "dir": "exercises/065_sync_pool",
    "title": "sync.Pool and the leaky buffer",
    "chapter": "07",
    "kind": "fix",
@@ -1266,9 +1347,9 @@
    "expected": "$token=s3cr3t-abc\n$user=aswi\n$k=v\nall clean: true\n"
   },
   {
-   "id": "062",
-   "slug": "062_raft_lock_across_call",
-   "dir": "exercises/062_raft_lock_across_call",
+   "id": "066",
+   "slug": "066_raft_lock_across_call",
+   "dir": "exercises/066_raft_lock_across_call",
    "title": "Never hold a lock across a call",
    "chapter": "07",
    "kind": "fix",
@@ -1285,9 +1366,9 @@
    "expected": "leader 3 acks: 2\nfollower 5 acks: 4\n"
   },
   {
-   "id": "063",
-   "slug": "063_build_sharded_map",
-   "dir": "exercises/063_build_sharded_map",
+   "id": "067",
+   "slug": "067_build_sharded_map",
+   "dir": "exercises/067_build_sharded_map",
    "title": "Build: a sharded concurrent map",
    "chapter": "07",
    "kind": "build",
@@ -1305,9 +1386,9 @@
    "expected": ""
   },
   {
-   "id": "064",
-   "slug": "064_channels_unbuffered",
-   "dir": "exercises/064_channels_unbuffered",
+   "id": "068",
+   "slug": "068_channels_unbuffered",
+   "dir": "exercises/068_channels_unbuffered",
    "title": "Unbuffered channels: ping pong",
    "chapter": "08",
    "kind": "fix",
@@ -1324,9 +1405,9 @@
    "expected": "ping 1\npong 2\nping 3\npong 4\nping 5\npong 6\ngame over\n"
   },
   {
-   "id": "065",
-   "slug": "065_channels_buffered",
-   "dir": "exercises/065_channels_buffered",
+   "id": "069",
+   "slug": "069_channels_buffered",
+   "dir": "exercises/069_channels_buffered",
    "title": "Buffered channels as semaphores",
    "chapter": "08",
    "kind": "fix",
@@ -1343,9 +1424,9 @@
    "expected": "2 3\ne1 1\nmax concurrent uploads: 2\n"
   },
   {
-   "id": "066",
-   "slug": "066_close_range",
-   "dir": "exercises/066_close_range",
+   "id": "070",
+   "slug": "070_close_range",
+   "dir": "exercises/070_close_range",
    "title": "close, range and comma-ok",
    "chapter": "08",
    "kind": "fix",
@@ -1362,9 +1443,9 @@
    "expected": "RAFT TERM 7 LEADER N3 ELECTED | 6 words\n42 true\n0 false\n"
   },
   {
-   "id": "067",
-   "slug": "067_directional",
-   "dir": "exercises/067_directional",
+   "id": "071",
+   "slug": "071_directional",
+   "dir": "exercises/071_directional",
    "title": "Directional channels",
    "chapter": "08",
    "kind": "fix",
@@ -1381,9 +1462,9 @@
    "expected": "PUT a\nPUT b\nPUT c\nDELETE b\n"
   },
   {
-   "id": "068",
-   "slug": "068_select",
-   "dir": "exercises/068_select",
+   "id": "072",
+   "slug": "072_select",
+   "dir": "exercises/072_select",
    "title": "select: the event loop",
    "chapter": "08",
    "kind": "fix",
@@ -1400,9 +1481,9 @@
    "expected": "propose set a 1\nrecv heartbeat from n2\npropose set b 2\nstopped\n"
   },
   {
-   "id": "069",
-   "slug": "069_select_default",
-   "dir": "exercises/069_select_default",
+   "id": "073",
+   "slug": "073_select_default",
+   "dir": "exercises/073_select_default",
    "title": "Non-blocking ops with select default",
    "chapter": "08",
    "kind": "fix",
@@ -1419,9 +1500,9 @@
    "expected": "set a 1 -> <nil>\nset b 2 -> <nil>\nset c 3 -> proposal dropped: queue full\nset d 4 -> proposal dropped: queue full\ndropped: 2\ndrained set a 1\ndrained set b 2\n"
   },
   {
-   "id": "070",
-   "slug": "070_timeouts_timers",
-   "dir": "exercises/070_timeouts_timers",
+   "id": "074",
+   "slug": "074_timeouts_timers",
+   "dir": "exercises/074_timeouts_timers",
    "title": "Timeouts and reusable timers",
    "chapter": "08",
    "kind": "fix",
@@ -1438,9 +1519,9 @@
    "expected": "done in 5ms <nil>\n request timed out\nevent after 10ms\nevent after 10ms\nidle for 60ms!\nevent after 120ms\nevent after 10ms\nstream closed\n"
   },
   {
-   "id": "071",
-   "slug": "071_ticker_heartbeat",
-   "dir": "exercises/071_ticker_heartbeat",
+   "id": "075",
+   "slug": "075_ticker_heartbeat",
+   "dir": "exercises/075_ticker_heartbeat",
    "title": "Heartbeats with time.Ticker",
    "chapter": "08",
    "kind": "fix",
@@ -1457,9 +1538,9 @@
    "expected": "about 10 heartbeats: true\nstopped ticking: true\n"
   },
   {
-   "id": "072",
-   "slug": "072_nil_channels",
-   "dir": "exercises/072_nil_channels",
+   "id": "076",
+   "slug": "076_nil_channels",
+   "dir": "exercises/076_nil_channels",
    "title": "nil channels disable select cases",
    "chapter": "08",
    "kind": "fix",
@@ -1476,9 +1557,9 @@
    "expected": "[1 2 3 4 5 7] 6\nnil channel case skipped\n"
   },
   {
-   "id": "073",
-   "slug": "073_close_broadcast",
-   "dir": "exercises/073_close_broadcast",
+   "id": "077",
+   "slug": "077_close_broadcast",
+   "dir": "exercises/077_close_broadcast",
    "title": "close as a broadcast",
    "chapter": "08",
    "kind": "fix",
@@ -1495,9 +1576,9 @@
    "expected": "worker 1 stopping\nworker 2 stopping\nworker 3 stopping\nworker 4 stopping\n"
   },
   {
-   "id": "074",
-   "slug": "074_raft_election_timer",
-   "dir": "exercises/074_raft_election_timer",
+   "id": "078",
+   "slug": "078_raft_election_timer",
+   "dir": "exercises/078_raft_election_timer",
    "title": "The election timer loop",
    "chapter": "08",
    "kind": "fix",
@@ -1514,9 +1595,9 @@
    "expected": "heartbeat term 1: timer reset\nheartbeat term 1: timer reset\nheartbeat term 1: timer reset\nelection timeout: candidate for term 2\nstopped\n"
   },
   {
-   "id": "075",
-   "slug": "075_raft_apply_ch",
-   "dir": "exercises/075_raft_apply_ch",
+   "id": "079",
+   "slug": "079_raft_apply_ch",
+   "dir": "exercises/079_raft_apply_ch",
    "title": "applyCh: Raft talks to the service",
    "chapter": "08",
    "kind": "fix",
@@ -1533,9 +1614,9 @@
    "expected": "applied #1 set a 1\napplied #2 set b 2\napplied #3 del a\napplied #4 set c 3\nmap[b:2 c:3]\n"
   },
   {
-   "id": "076",
-   "slug": "076_generator",
-   "dir": "exercises/076_generator",
+   "id": "080",
+   "slug": "080_generator",
+   "dir": "exercises/080_generator",
    "title": "Generators (Pike, 2012)",
    "chapter": "09",
    "kind": "fix",
@@ -1552,9 +1633,9 @@
    "expected": "100 101 102 103 \n1 10\n2 11\n3 12\n"
   },
   {
-   "id": "077",
-   "slug": "077_pipeline",
-   "dir": "exercises/077_pipeline",
+   "id": "081",
+   "slug": "081_pipeline",
+   "dir": "exercises/081_pipeline",
    "title": "Pipelines (Go blog, 2014)",
    "chapter": "09",
    "kind": "fix",
@@ -1571,9 +1652,9 @@
    "expected": "error in wal\nerror in raft\nerror in mvcc\n"
   },
   {
-   "id": "078",
-   "slug": "078_fan_in",
-   "dir": "exercises/078_fan_in",
+   "id": "082",
+   "slug": "082_fan_in",
+   "dir": "exercises/082_fan_in",
    "title": "Fan-out and fan-in",
    "chapter": "09",
    "kind": "fix",
@@ -1590,9 +1671,9 @@
    "expected": "wal-0001:f2c90fdd\nwal-0002:6bc05e67\nwal-0003:1cc76ef1\nwal-0004:82a3fb52\nwal-0005:f5a4cbc4\n"
   },
   {
-   "id": "079",
-   "slug": "079_cancellation_leaks",
-   "dir": "exercises/079_cancellation_leaks",
+   "id": "083",
+   "slug": "083_cancellation_leaks",
+   "dir": "exercises/083_cancellation_leaks",
    "title": "Explicit cancellation, no leaks",
    "chapter": "09",
    "kind": "fix",
@@ -1609,9 +1690,9 @@
    "expected": "first square over 50: 64\nleaked goroutines: 0\n"
   },
   {
-   "id": "080",
-   "slug": "080_bounded_parallelism",
-   "dir": "exercises/080_bounded_parallelism",
+   "id": "084",
+   "slug": "084_bounded_parallelism",
+   "dir": "exercises/084_bounded_parallelism",
    "title": "Bounded parallelism",
    "chapter": "09",
    "kind": "fix",
@@ -1628,9 +1709,9 @@
    "expected": "layer-01.tar a47a91bc\nlayer-02.tar 3f70013c\nlayer-03.tar 70d23a59\nlayer-04.tar e8bc5f19\nlayer-05.tar 8c1d92f5\nlayer-06.tar 42d89ac7\nlayer-07.tar 92524efe\nlayer-08.tar c9c4f121\nlayer-09.tar 05073e67\nlayer-10.tar 313a6ced\nlayer-11.tar 9bc5c2b7\nlayer-12.tar e0cc7e73\nnever more than 3 at once: true\n"
   },
   {
-   "id": "081",
-   "slug": "081_errgroup",
-   "dir": "exercises/081_errgroup",
+   "id": "085",
+   "slug": "085_errgroup",
+   "dir": "exercises/085_errgroup",
    "title": "Build errgroup's core yourself",
    "chapter": "09",
    "kind": "fix",
@@ -1647,9 +1728,9 @@
    "expected": "err: replicate to n3: connection refused\ncanceled the slow peers early: true\nall good: <nil>\n"
   },
   {
-   "id": "082",
-   "slug": "082_rate_limit",
-   "dir": "exercises/082_rate_limit",
+   "id": "086",
+   "slug": "086_rate_limit",
+   "dir": "exercises/086_rate_limit",
    "title": "A token bucket rate limiter",
    "chapter": "09",
    "kind": "fix",
@@ -1666,9 +1747,9 @@
    "expected": "burst allowed: 3\nafter 50ms, 1 to 3 more allowed: true\n"
   },
   {
-   "id": "083",
-   "slug": "083_pubsub",
-   "dir": "exercises/083_pubsub",
+   "id": "087",
+   "slug": "087_pubsub",
+   "dir": "exercises/087_pubsub",
    "title": "A pub/sub broker that owns its state",
    "chapter": "09",
    "kind": "fix",
@@ -1685,9 +1766,9 @@
    "expected": "fast: [PUT /a PUT /b DELETE /a]\nslow: [PUT /a]\nquitter: [PUT /a]\ndrops: 2\n"
   },
   {
-   "id": "084",
-   "slug": "084_first_response",
-   "dir": "exercises/084_first_response",
+   "id": "088",
+   "slug": "088_first_response",
+   "dir": "exercises/088_first_response",
    "title": "First response wins (hedged requests)",
    "chapter": "09",
    "kind": "fix",
@@ -1704,9 +1785,9 @@
    "expected": "n2 answered get /keys/a true\ntimed out: true\nleaked: 0\n"
   },
   {
-   "id": "085",
-   "slug": "085_raft_request_votes",
-   "dir": "exercises/085_raft_request_votes",
+   "id": "089",
+   "slug": "089_raft_request_votes",
+   "dir": "exercises/089_raft_request_votes",
    "title": "Parallel RequestVote, decide early",
    "chapter": "09",
    "kind": "fix",
@@ -1723,9 +1804,9 @@
    "expected": "leader for term 5 with 3 votes\ndid not wait for dead peers: true\nstep down: n2 is in term 9\nlost election, will retry\n"
   },
   {
-   "id": "086",
-   "slug": "086_build_batcher",
-   "dir": "exercises/086_build_batcher",
+   "id": "090",
+   "slug": "090_build_batcher",
+   "dir": "exercises/090_build_batcher",
    "title": "Build: a size-or-time batcher",
    "chapter": "09",
    "kind": "build",
@@ -1743,9 +1824,9 @@
    "expected": ""
   },
   {
-   "id": "087",
-   "slug": "087_context_cancel",
-   "dir": "exercises/087_context_cancel",
+   "id": "091",
+   "slug": "091_context_cancel",
+   "dir": "exercises/091_context_cancel",
    "title": "Cancellation trees with context",
    "chapter": "10",
    "kind": "fix",
@@ -1762,9 +1843,9 @@
    "expected": "leader election still running: true\nleader-election stopped: context canceled\nnode-informer stopped: context canceled\npod-informer stopped: context canceled\ntrue\n"
   },
   {
-   "id": "088",
-   "slug": "088_context_timeout",
-   "dir": "exercises/088_context_timeout",
+   "id": "092",
+   "slug": "092_context_timeout",
+   "dir": "exercises/092_context_timeout",
    "title": "Deadlines and ctx.Err",
    "chapter": "10",
    "kind": "fix",
@@ -1781,9 +1862,9 @@
    "expected": "ok\ntimeout: query: context deadline exceeded\nhas deadline: true in the past now: true\ncanceled: query: context canceled\n"
   },
   {
-   "id": "089",
-   "slug": "089_context_values",
-   "dir": "exercises/089_context_values",
+   "id": "093",
+   "slug": "093_context_values",
+   "dir": "exercises/093_context_values",
    "title": "Context values, the safe way",
    "chapter": "10",
    "kind": "fix",
@@ -1800,9 +1881,9 @@
    "expected": "[req=7f3a user=anonymous] GET /v1/keys/a\n[req=7f3a user=aswi] authorized\n[req=- user=anonymous] background job\ntrue\n"
   },
   {
-   "id": "090",
-   "slug": "090_context_cause",
-   "dir": "exercises/090_context_cause",
+   "id": "094",
+   "slug": "094_context_cause",
+   "dir": "exercises/094_context_cause",
    "title": "Cancellation causes",
    "chapter": "10",
    "kind": "fix",
@@ -1819,9 +1900,9 @@
    "expected": "reconcile stopped: lost leader lease\nlost lease? true | ctx.Err(): context canceled\nreconcile stopped: fsync exceeded 100ms budget\ntrue\n"
   },
   {
-   "id": "091",
-   "slug": "091_context_afterfunc",
-   "dir": "exercises/091_context_afterfunc",
+   "id": "095",
+   "slug": "095_context_afterfunc",
+   "dir": "exercises/095_context_afterfunc",
    "title": "context.AfterFunc to unblock the unblockable",
    "chapter": "10",
    "kind": "fix",
@@ -1838,9 +1919,9 @@
    "expected": "read: context deadline exceeded\ntimed out: true quickly: true\ncallback ran: false\n"
   },
   {
-   "id": "092",
-   "slug": "092_raft_rpc_context",
-   "dir": "exercises/092_raft_rpc_context",
+   "id": "096",
+   "slug": "096_raft_rpc_context",
+   "dir": "exercises/096_raft_rpc_context",
    "title": "RPC deadlines and node shutdown",
    "chapter": "10",
    "kind": "fix",
@@ -1857,9 +1938,9 @@
    "expected": "[n2: ok n3: timeout n4: context canceled]\nstopped quickly: true\n"
   },
   {
-   "id": "093",
-   "slug": "093_build_parallel_map",
-   "dir": "exercises/093_build_parallel_map",
+   "id": "097",
+   "slug": "097_build_parallel_map",
+   "dir": "exercises/097_build_parallel_map",
    "title": "Build: ParallelMap with context",
    "chapter": "10",
    "kind": "build",
@@ -1877,9 +1958,9 @@
    "expected": ""
   },
   {
-   "id": "094",
-   "slug": "094_deadlock_ordering",
-   "dir": "exercises/094_deadlock_ordering",
+   "id": "098",
+   "slug": "098_deadlock_ordering",
+   "dir": "exercises/098_deadlock_ordering",
    "title": "Deadlock and lock ordering",
    "chapter": "11",
    "kind": "fix",
@@ -1896,9 +1977,9 @@
    "expected": "total keys still 4: true\n"
   },
   {
-   "id": "095",
-   "slug": "095_singleflight",
-   "dir": "exercises/095_singleflight",
+   "id": "099",
+   "slug": "099_singleflight",
+   "dir": "exercises/099_singleflight",
    "title": "singleflight against thundering herds",
    "chapter": "11",
    "kind": "fix",
@@ -1915,9 +1996,9 @@
    "expected": "database hits: 1\ncallers sharing a result: true\ndatabase hits: 2\n"
   },
   {
-   "id": "096",
-   "slug": "096_circuit_breaker",
-   "dir": "exercises/096_circuit_breaker",
+   "id": "100",
+   "slug": "100_circuit_breaker",
+   "dir": "exercises/100_circuit_breaker",
    "title": "A circuit breaker with an injected clock",
    "chapter": "11",
    "kind": "fix",
@@ -1934,9 +2015,9 @@
    "expected": "call 1: connection refused (state closed)\ncall 2: connection refused (state closed)\ncall 3: connection refused (state open)\ncall 4: circuit open: failing fast (state open)\ncall 5: circuit open: failing fast (state open)\ntrial: connection refused state open\ntoo soon: circuit open: failing fast state open\ntrial: <nil> state closed\n"
   },
   {
-   "id": "097",
-   "slug": "097_workqueue",
-   "dir": "exercises/097_workqueue",
+   "id": "101",
+   "slug": "101_workqueue",
+   "dir": "exercises/101_workqueue",
    "title": "The Kubernetes workqueue",
    "chapter": "11",
    "kind": "fix",
@@ -1953,9 +2034,9 @@
    "expected": "queued: 2\nwhile processing default/web queued: 1\nafter Done: 2\nviolations: 0 processed at least 12: true\n"
   },
   {
-   "id": "098",
-   "slug": "098_wait_registry",
-   "dir": "exercises/098_wait_registry",
+   "id": "102",
+   "slug": "102_wait_registry",
+   "dir": "exercises/102_wait_registry",
    "title": "etcd's wait registry",
    "chapter": "11",
    "kind": "fix",
@@ -1972,9 +2053,9 @@
    "expected": "1 applied #1 <nil> false\n2 applied #2 <nil> false\n3 <nil> context deadline exceeded true\nregistry clean: true\n"
   },
   {
-   "id": "099",
-   "slug": "099_atomic_config",
-   "dir": "exercises/099_atomic_config",
+   "id": "103",
+   "slug": "103_atomic_config",
+   "dir": "exercises/103_atomic_config",
    "title": "Lock-free config reload with atomic.Pointer",
    "chapter": "11",
    "kind": "fix",
@@ -1991,9 +2072,9 @@
    "expected": "400 4\nfirst config untouched: true\n"
   },
   {
-   "id": "100",
-   "slug": "100_memory_model",
-   "dir": "exercises/100_memory_model",
+   "id": "104",
+   "slug": "104_memory_model",
+   "dir": "exercises/104_memory_model",
    "title": "Happens-before and the memory model",
    "chapter": "11",
    "kind": "fix",
@@ -2010,9 +2091,9 @@
    "expected": "saw: leader=n3 term=7\nsnapshot: [3 1 4 1 5]\n"
   },
   {
-   "id": "101",
-   "slug": "101_raft_propose_loop",
-   "dir": "exercises/101_raft_propose_loop",
+   "id": "105",
+   "slug": "105_raft_propose_loop",
+   "dir": "exercises/105_raft_propose_loop",
    "title": "Single-owner node loop and Propose",
    "chapter": "11",
    "kind": "fix",
@@ -2029,9 +2110,9 @@
    "expected": "[set a 1 set b 2 set c 3]\ntrue\nraft: stopped\n"
   },
   {
-   "id": "102",
-   "slug": "102_build_supervisor",
-   "dir": "exercises/102_build_supervisor",
+   "id": "106",
+   "slug": "106_build_supervisor",
+   "dir": "exercises/106_build_supervisor",
    "title": "Build: a supervisor with backoff",
    "chapter": "11",
    "kind": "build",
@@ -2049,9 +2130,9 @@
    "expected": ""
   },
   {
-   "id": "103",
-   "slug": "103_softmax_stable",
-   "dir": "exercises/103_softmax_stable",
+   "id": "107",
+   "slug": "107_softmax_stable",
+   "dir": "exercises/107_softmax_stable",
    "title": "Numerically stable softmax",
    "chapter": "12",
    "kind": "fix",
@@ -2068,9 +2149,9 @@
    "expected": "naive small: [0.090 0.245 0.665]\nnaive big:   [NaN NaN NaN]\nstable small: [0.090 0.245 0.665]\nstable big:   [0.090 0.245 0.665]\nsums to one: 1.000000\n"
   },
   {
-   "id": "104",
-   "slug": "104_attention",
-   "dir": "exercises/104_attention",
+   "id": "108",
+   "slug": "108_attention",
+   "dir": "exercises/108_attention",
    "title": "Scaled dot-product attention",
    "chapter": "12",
    "kind": "fix",
@@ -2087,9 +2168,9 @@
    "expected": "causal attention weights:\n 1.000  0.000  0.000  0.000 \n 0.330  0.670  0.000  0.000 \n 0.248  0.248  0.503  0.000 \n 0.429  0.148  0.211  0.211 \noutputs:\n 1.000  0.000 \n 0.330  1.340 \n 1.759  2.007 \n 0.852  1.143 \n"
   },
   {
-   "id": "105",
-   "slug": "105_multihead_parallel",
-   "dir": "exercises/105_multihead_parallel",
+   "id": "109",
+   "slug": "109_multihead_parallel",
+   "dir": "exercises/109_multihead_parallel",
    "title": "Multi-head attention with goroutines",
    "chapter": "12",
    "kind": "fix",
@@ -2106,9 +2187,9 @@
    "expected": " 1.000  0.000  0.500 -1.000 \n 0.330  0.670  0.794 -0.413 \n 0.752  0.752 -0.440  1.904 \n"
   },
   {
-   "id": "106",
-   "slug": "106_online_softmax",
-   "dir": "exercises/106_online_softmax",
+   "id": "110",
+   "slug": "110_online_softmax",
+   "dir": "exercises/110_online_softmax",
    "title": "Online softmax (the FlashAttention trick)",
    "chapter": "12",
    "kind": "fix",
@@ -2125,9 +2206,9 @@
    "expected": "naive:          1.8853368735\nonline block=1: 1.8853368735 equal=true\nonline block=2: 1.8853368735 equal=true\nonline block=4: 1.8853368735 equal=true\nonline block=9: 1.8853368735 equal=true\n"
   },
   {
-   "id": "107",
-   "slug": "107_build_paged_attention",
-   "dir": "exercises/107_build_paged_attention",
+   "id": "111",
+   "slug": "111_build_paged_attention",
+   "dir": "exercises/111_build_paged_attention",
    "title": "Build: PagedAttention block manager (vLLM)",
    "chapter": "12",
    "kind": "build",
@@ -2145,9 +2226,9 @@
    "expected": ""
   },
   {
-   "id": "108",
-   "slug": "108_continuous_batching",
-   "dir": "exercises/108_continuous_batching",
+   "id": "112",
+   "slug": "112_continuous_batching",
+   "dir": "exercises/112_continuous_batching",
    "title": "Continuous batching (Orca, vLLM)",
    "chapter": "12",
    "kind": "fix",
@@ -2164,9 +2245,9 @@
    "expected": "step  0: [ABC]\nstep  1: [ABC]\nstep  2: [ACD]\nstep  3: [ADE]\nstep  4: [AEF]\nstep  5: [AE ]\nstep  6: [AE ]\nstep  7: [A  ]\ncontinuous batching steps: 8\nstatic batching steps:     12\n"
   },
   {
-   "id": "109",
-   "slug": "109_sampling",
-   "dir": "exercises/109_sampling",
+   "id": "113",
+   "slug": "113_sampling",
+   "dir": "exercises/113_sampling",
    "title": "Temperature, top-k and nucleus sampling",
    "chapter": "12",
    "kind": "fix",
@@ -2183,9 +2264,9 @@
    "expected": "T=1.0  leader:0.59 follower:0.22 candidate:0.13 term:0.05 banana:0.01 \nT=0.5  leader:0.84 follower:0.11 candidate:0.04 term:0.01 banana:0.00 \nT=2.0  leader:0.40 follower:0.24 candidate:0.19 term:0.11 banana:0.05 \ntop-2:    leader:0.59 follower:0.22 \ntop-p 0.9: leader:0.59 follower:0.22 candidate:0.13 \nu=0.10 greedy-ish top-2 -> leader | nucleus -> leader\nu=0.70 greedy-ish top-2 -> leader | nucleus -> follower\nu=0.95 greedy-ish top-2 -> follower | nucleus -> candidate\n"
   },
   {
-   "id": "110",
-   "slug": "110_bpe",
-   "dir": "exercises/110_bpe",
+   "id": "114",
+   "slug": "114_bpe",
+   "dir": "exercises/114_bpe",
    "title": "Training a BPE tokenizer",
    "chapter": "12",
    "kind": "fix",
@@ -2202,9 +2283,9 @@
    "expected": "merge 1: l + o\nmerge 2: lo + w\nmerge 3: e + s\nmerge 4: es + t\nmerge 5: e + w\nmerge 6: ew + est\nlowest -> low | est\nnewer -> n | ew | e | r\nslow -> s | low\n"
   },
   {
-   "id": "111",
-   "slug": "111_moe_router",
-   "dir": "exercises/111_moe_router",
+   "id": "115",
+   "slug": "115_moe_router",
+   "dir": "exercises/115_moe_router",
    "title": "Mixture-of-experts routing",
    "chapter": "12",
    "kind": "fix",
@@ -2221,9 +2302,9 @@
    "expected": "token 0 ->    34.205\ntoken 1 ->   879.573\ntoken 2 ->    15.145\ntoken 3 ->  3523.188\ntoken 4 ->     0.000\ntoken 5 ->    -5.869\nexpert 0 load: 2\nexpert 1 load: 2\nexpert 2 load: 2\nexpert 3 load: 2\ndropped assignments: 4\n"
   },
   {
-   "id": "112",
-   "slug": "112_speculative_decoding",
-   "dir": "exercises/112_speculative_decoding",
+   "id": "116",
+   "slug": "116_speculative_decoding",
+   "dir": "exercises/116_speculative_decoding",
    "title": "Speculative decoding (greedy verify)",
    "chapter": "12",
    "kind": "fix",
@@ -2240,9 +2321,9 @@
    "expected": "round 1: accepted 4/4 -> raft keeps a replicated\nround 2: accepted 2/4 -> log consistent across\nround 3: accepted 0/4 -> a\nround 4: accepted 3/3 -> cluster of servers\nraft keeps a replicated log consistent across a cluster of servers\n11 tokens in 4 target passes (plain decoding needs 11)\n"
   },
   {
-   "id": "113",
-   "slug": "113_http_mux",
-   "dir": "exercises/113_http_mux",
+   "id": "117",
+   "slug": "117_http_mux",
+   "dir": "exercises/117_http_mux",
    "title": "Routing with the Go 1.22 ServeMux",
    "chapter": "13",
    "kind": "fix",
@@ -2259,9 +2340,9 @@
    "expected": "GET    /healthz         -> 200 \"ok\" allow=\"\"\nGET    /v1/keys/a       -> 404 \"key not found\" allow=\"\"\nPUT    /v1/keys/a       -> 204 \"\" allow=\"\"\nGET    /v1/keys/a       -> 200 \"chocolate\" allow=\"\"\nDELETE /v1/keys/a       -> 405 \"Method Not Allowed\" allow=\"GET, HEAD, PUT\"\nGET    /v1/nope         -> 404 \"404 page not found\" allow=\"\"\n"
   },
   {
-   "id": "114",
-   "slug": "114_json_api",
-   "dir": "exercises/114_json_api",
+   "id": "118",
+   "slug": "118_json_api",
+   "dir": "exercises/118_json_api",
    "title": "A careful JSON endpoint",
    "chapter": "13",
    "kind": "fix",
@@ -2278,9 +2359,9 @@
    "expected": "201 application/json {\"learner\":true,\"member\":{\"id\":\"n4\",\"addr\":\"10.0.0.4:2380\"}}\n400 application/json {\"code\":400,\"message\":\"invalid body: json: unknown field \\\"adr\\\"\"}\n422 application/json {\"code\":422,\"message\":\"id is required and addr must be host:port\"}\n400 application/json {\"code\":400,\"message\":\"invalid body: http: request body too large\"}\n"
   },
   {
-   "id": "115",
-   "slug": "115_middleware",
-   "dir": "exercises/115_middleware",
+   "id": "119",
+   "slug": "119_middleware",
+   "dir": "exercises/119_middleware",
    "title": "Middleware chains",
    "chapter": "13",
    "kind": "fix",
@@ -2297,9 +2378,9 @@
    "expected": "log: GET /ok -> 200 (req req-1)\nclient got 200\nlog: GET /boom -> 500 (req req-2)\nclient got 500\nlog: GET /missing -> 404 (req req-3)\nclient got 404\n"
   },
   {
-   "id": "116",
-   "slug": "116_http_client",
-   "dir": "exercises/116_http_client",
+   "id": "120",
+   "slug": "120_http_client",
+   "dir": "exercises/120_http_client",
    "title": "HTTP clients that do not hang",
    "chapter": "13",
    "kind": "fix",
@@ -2316,9 +2397,9 @@
    "expected": "leader=n3 <nil>\nget /missing: unexpected status 404 Not Found\ndeadline hit: true fast: true\n"
   },
   {
-   "id": "117",
-   "slug": "117_graceful_shutdown",
-   "dir": "exercises/117_graceful_shutdown",
+   "id": "121",
+   "slug": "121_graceful_shutdown",
+   "dir": "exercises/121_graceful_shutdown",
    "title": "Graceful shutdown",
    "chapter": "13",
    "kind": "fix",
@@ -2335,9 +2416,9 @@
    "expected": "SIGTERM received, shutting down...\nin-flight request got: snapshot complete\nServe returned ErrServerClosed: true\nnew connections refused: true\n"
   },
   {
-   "id": "118",
-   "slug": "118_build_kv_http",
-   "dir": "exercises/118_build_kv_http",
+   "id": "122",
+   "slug": "122_build_kv_http",
+   "dir": "exercises/122_build_kv_http",
    "title": "Build: versioned KV over HTTP",
    "chapter": "13",
    "kind": "build",
@@ -2355,9 +2436,9 @@
    "expected": ""
   },
   {
-   "id": "119",
-   "slug": "119_raft_http_redirect",
-   "dir": "exercises/119_raft_http_redirect",
+   "id": "123",
+   "slug": "123_raft_http_redirect",
+   "dir": "exercises/123_raft_http_redirect",
    "title": "Redirect writes to the leader (307!)",
    "chapter": "13",
    "kind": "fix",
@@ -2374,9 +2455,9 @@
    "expected": "200 stored a=chocolate on leader\n200 chocolate\n"
   },
   {
-   "id": "120",
-   "slug": "120_constant_time",
-   "dir": "exercises/120_constant_time",
+   "id": "124",
+   "slug": "124_constant_time",
+   "dir": "exercises/124_constant_time",
    "title": "Timing-safe secret comparison",
    "chapter": "14",
    "kind": "fix",
@@ -2393,9 +2474,9 @@
    "expected": "x                      naive compare inspected  1 bytes, accepted=false\nchoco-live-0           naive compare inspected 12 bytes, accepted=false\nchoco-live-7f3a9c2     naive compare inspected 18 bytes, accepted=false\nchoco-live-7f3a9c2e    naive compare inspected 19 bytes, accepted=true\n"
   },
   {
-   "id": "121",
-   "slug": "121_crypto_rand",
-   "dir": "exercises/121_crypto_rand",
+   "id": "125",
+   "slug": "125_crypto_rand",
+   "dir": "exercises/125_crypto_rand",
    "title": "crypto/rand for anything secret",
    "chapter": "14",
    "kind": "fix",
@@ -2412,9 +2493,9 @@
    "expected": "token length: 43\nall unique: true\nurl safe: -_8\n"
   },
   {
-   "id": "122",
-   "slug": "122_path_traversal",
-   "dir": "exercises/122_path_traversal",
+   "id": "126",
+   "slug": "126_path_traversal",
+   "dir": "exercises/126_path_traversal",
    "title": "Path traversal and filepath.IsLocal",
    "chapter": "14",
    "kind": "fix",
@@ -2431,9 +2512,9 @@
    "expected": "ALLOW  /var/lib/chocodb/snapshots/0007.snap\nALLOW  /var/lib/chocodb/snapshots/2026/12/0008.snap\nREJECT invalid snapshot path: \"../../../etc/passwd\"\nREJECT invalid snapshot path: \"/etc/shadow\"\nREJECT invalid snapshot path: \"ok/../../escape.snap\"\nREJECT invalid snapshot path: \"\"\n"
   },
   {
-   "id": "123",
-   "slug": "123_arg_injection",
-   "dir": "exercises/123_arg_injection",
+   "id": "127",
+   "slug": "127_arg_injection",
+   "dir": "exercises/127_arg_injection",
    "title": "Shell and argument injection",
    "chapter": "14",
    "kind": "fix",
@@ -2450,9 +2531,9 @@
    "expected": "RUN    [\"git\" \"clone\" \"--\" \"https://github.com/pixperk/gochocochips\" \"chips\"]\nRUN    [\"git\" \"clone\" \"--\" \"https://github.com/x/y; rm -rf ~\" \"y\"]\nREJECT refusing unsafe argument: \"--upload-pack=touch /tmp/pwned\"\nREJECT refusing unsafe argument: \"-oProxyCommand=evil\"\nREJECT refusing unsafe argument: only https or ssh urls: \"file:///etc\"\n"
   },
   {
-   "id": "124",
-   "slug": "124_secure_http",
-   "dir": "exercises/124_secure_http",
+   "id": "128",
+   "slug": "128_secure_http",
+   "dir": "exercises/128_secure_http",
    "title": "Hardened servers and cookies",
    "chapter": "14",
    "kind": "fix",
@@ -2469,9 +2550,9 @@
    "expected": "Set-Cookie: session=opaque-random-token; Path=/; Max-Age=3600; HttpOnly; Secure; SameSite=Lax\nnosniff: nosniff\nframes: DENY\nslowloris protected: true\n"
   },
   {
-   "id": "125",
-   "slug": "125_slog_redaction",
-   "dir": "exercises/125_slog_redaction",
+   "id": "129",
+   "slug": "129_slog_redaction",
+   "dir": "exercises/129_slog_redaction",
    "title": "Redacting secrets with slog.LogValuer",
    "chapter": "14",
    "kind": "fix",
@@ -2488,9 +2569,9 @@
    "expected": "{\"level\":\"INFO\",\"msg\":\"connecting\",\"host\":\"db.internal:5432\",\"user\":\"choco\",\"password\":\"[REDACTED]\"}\n{\"level\":\"WARN\",\"msg\":\"auth failed\",\"token\":\"[REDACTED]\"}\n{Host:db.internal:5432 User:choco Password:[REDACTED]}\nactual length: 7\n"
   },
   {
-   "id": "126",
-   "slug": "126_tls_config",
-   "dir": "exercises/126_tls_config",
+   "id": "130",
+   "slug": "130_tls_config",
+   "dir": "exercises/130_tls_config",
    "title": "TLS without InsecureSkipVerify",
    "chapter": "14",
    "kind": "fix",
@@ -2507,9 +2588,9 @@
    "expected": "default client rejects unknown CA: true\nhello over TLS 1.3\nverifies certificates: true | TLS 1.0/1.1 refused: true\n"
   },
   {
-   "id": "127",
-   "slug": "127_build_signed_tokens",
-   "dir": "exercises/127_build_signed_tokens",
+   "id": "131",
+   "slug": "131_build_signed_tokens",
+   "dir": "exercises/131_build_signed_tokens",
    "title": "Build: HMAC-signed tokens",
    "chapter": "14",
    "kind": "build",
@@ -2527,9 +2608,9 @@
    "expected": ""
   },
   {
-   "id": "128",
-   "slug": "128_build_auth_middleware",
-   "dir": "exercises/128_build_auth_middleware",
+   "id": "132",
+   "slug": "132_build_auth_middleware",
+   "dir": "exercises/132_build_auth_middleware",
    "title": "Build: auth, RBAC and per-key rate limits",
    "chapter": "14",
    "kind": "build",
@@ -2547,11 +2628,164 @@
    "expected": ""
   },
   {
-   "id": "129",
-   "slug": "129_build_raft_handlers",
-   "dir": "exercises/129_build_raft_handlers",
-   "title": "Raft capstone 1: Figure 2 receiver rules",
+   "id": "133",
+   "slug": "133_table_tests",
+   "dir": "exercises/133_table_tests",
+   "title": "Table-driven tests and subtests",
    "chapter": "15",
+   "kind": "fix",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "3GB is decimal: 3 * 1000 * 1000 * 1000. A row that expects an error sets wantErr: true. Subtests are started with t.Run(name, func).",
+    "t.Errorf reports and continues, t.Fatalf reports and stops. Once the table compiles, the gigabytes row fails: look at the GB multiplier in size.go."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "134",
+   "slug": "134_test_helpers",
+   "dir": "exercises/134_test_helpers",
+   "title": "Test helpers: Helper, TempDir, Setenv, Cleanup",
+   "chapter": "15",
+   "kind": "fix",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Four methods on t, in order: Helper(), TempDir(), Setenv(key, value), Cleanup(func).",
+    "Setenv points CHOCO_CONFIG at path. Cleanup should append path to cleanedUp so the test can see it ran."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "135",
+   "slug": "135_alloc_budget",
+   "dir": "exercises/135_alloc_budget",
+   "title": "Allocation budgets",
+   "chapter": "15",
+   "kind": "fix",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Run go test -bench . -benchmem on this directory to see allocs/op before and after.",
+    "RevisionKey: a strings.Builder, Grow it to the final length, WriteString the parts, and add the number with strconv.AppendInt into a small stack array. Prefixed: make([]string, 0, len(names)) before the loop."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "136",
+   "slug": "136_escape_analysis",
+   "dir": "exercises/136_escape_analysis",
+   "title": "Escape analysis and hidden allocations",
+   "chapter": "15",
+   "kind": "fix",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Run go build -gcflags=-m on this directory: the compiler reports that i and term escape to the heap at the debugf call.",
+    "The arguments are boxed before debugf even checks the flag. Check debugEnabled at the call site, and only call debugf inside that if."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "137",
+   "slug": "137_struct_layout",
+   "dir": "exercises/137_struct_layout",
+   "title": "Struct padding and false sharing",
+   "chapter": "15",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "This compiles; compare sizes. Every bool before an int64 forces 7 bytes of padding. Put both int64 fields first, then the three bools.",
+    "An int64 is 8 bytes; pad shardCounter with 56 more to fill a 64-byte cache line."
+   ],
+   "expected": "Entry: 24 bytes\none million entries: 24 MB\nshardCounter: 64 bytes\ndistance between counters: 64\n"
+  },
+  {
+   "id": "138",
+   "slug": "138_fuzzing",
+   "dir": "exercises/138_fuzzing",
+   "title": "Fuzzing a wire format",
+   "chapter": "15",
+   "kind": "fix",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "binary.Uvarint returns k <= 0 when the varint is truncated (0) or overflows (negative). Reject both.",
+    "Before slicing b[:n], make sure n is not larger than what is left in b, and not above MaxFrame. Try go test -fuzz=FuzzDecodeFrames afterwards."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "139",
+   "slug": "139_pprof_admin",
+   "dir": "exercises/139_pprof_admin",
+   "title": "pprof on an admin port, never in public",
+   "chapter": "15",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Importing net/http/pprof registers its handlers on http.DefaultServeMux. The public handler must use its own http.NewServeMux().",
+    "The admin index handler is pprof.Index. From code, start profiling with runtimepprof.StartCPUProfile(&buf)."
+   ],
+   "expected": "public  /v1/keys/a     200\npublic  /debug/pprof/  404\nadmin   /debug/pprof/  200\nadmin   heap profile   200\ncaptured a CPU profile: true\n"
+  },
+  {
+   "id": "140",
+   "slug": "140_build_mutation_tests",
+   "dir": "exercises/140_build_mutation_tests",
+   "title": "Build: tests graded by mutation testing",
+   "chapter": "15",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Declare T exactly as in the README. Then two loops: a map of valid inputs to expected sizes, and a list of invalid inputs that must return 0 and an error satisfying errors.Is(err, ErrSyntax).",
+    "Cover every unit separately (each has its own mutant), lowercase variants like 5mib and 5kb, signs, spaces, fractions, missing digits, missing unit, and errors returning a nonzero size.",
+    "For overflow, the largest valid input is 8589934591GiB (and 9223372036854775807B); 8589934592GiB must be rejected."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "141",
+   "slug": "141_build_raft_handlers",
+   "dir": "exercises/141_build_raft_handlers",
+   "title": "Raft capstone 1: Figure 2 receiver rules",
+   "chapter": "16",
    "kind": "build",
    "mode": "test",
    "race": false,
@@ -2567,11 +2801,11 @@
    "expected": ""
   },
   {
-   "id": "130",
-   "slug": "130_build_raft_cluster",
-   "dir": "exercises/130_build_raft_cluster",
+   "id": "142",
+   "slug": "142_build_raft_cluster",
+   "dir": "exercises/142_build_raft_cluster",
    "title": "Raft capstone 2: elections and replication",
-   "chapter": "15",
+   "chapter": "16",
    "kind": "build",
    "mode": "test",
    "race": true,
@@ -2587,11 +2821,11 @@
    "expected": ""
   },
   {
-   "id": "131",
-   "slug": "131_build_raft_persist",
-   "dir": "exercises/131_build_raft_persist",
+   "id": "143",
+   "slug": "143_build_raft_persist",
+   "dir": "exercises/143_build_raft_persist",
    "title": "Raft capstone 3: persistence",
-   "chapter": "15",
+   "chapter": "16",
    "kind": "build",
    "mode": "test",
    "race": true,
@@ -2606,11 +2840,11 @@
    "expected": ""
   },
   {
-   "id": "132",
-   "slug": "132_build_kv_service",
-   "dir": "exercises/132_build_kv_service",
+   "id": "144",
+   "slug": "144_build_kv_service",
+   "dir": "exercises/144_build_kv_service",
    "title": "Raft capstone 4: linearizable KV",
-   "chapter": "15",
+   "chapter": "16",
    "kind": "build",
    "mode": "test",
    "race": true,
@@ -2626,11 +2860,11 @@
    "expected": ""
   },
   {
-   "id": "133",
-   "slug": "133_grpc_unary",
-   "dir": "exercises/eco/133_grpc_unary",
+   "id": "145",
+   "slug": "145_grpc_unary",
+   "dir": "exercises/eco/145_grpc_unary",
    "title": "gRPC: a unary service with status codes",
-   "chapter": "16",
+   "chapter": "17",
    "kind": "fix",
    "mode": "run",
    "race": false,
@@ -2645,11 +2879,11 @@
    "expected": "put version 1 <nil>\nput version 2\nget chips 2 <nil>\nmissing: NotFound key \"zzz\" not found\nempty key: InvalidArgument\n"
   },
   {
-   "id": "134",
-   "slug": "134_grpc_deadlines",
-   "dir": "exercises/eco/134_grpc_deadlines",
+   "id": "146",
+   "slug": "146_grpc_deadlines",
+   "dir": "exercises/eco/146_grpc_deadlines",
    "title": "gRPC deadlines propagate",
-   "chapter": "16",
+   "chapter": "17",
    "kind": "fix",
    "mode": "run",
    "race": true,
@@ -2664,11 +2898,11 @@
    "expected": "fast: value of fast <nil>\nslow: deadline exceeded after ~100ms: true\nserver stopped work it no longer needed: 1\n"
   },
   {
-   "id": "135",
-   "slug": "135_grpc_interceptors",
-   "dir": "exercises/eco/135_grpc_interceptors",
+   "id": "147",
+   "slug": "147_grpc_interceptors",
+   "dir": "exercises/eco/147_grpc_interceptors",
    "title": "gRPC interceptors and metadata",
-   "chapter": "16",
+   "chapter": "17",
    "kind": "fix",
    "mode": "run",
    "race": false,
@@ -2683,11 +2917,11 @@
    "expected": "  server log: /chocodb.v1.KV/Get code=Unauthenticated\nno token: Unauthenticated\n  server log: /chocodb.v1.KV/Get code=Unauthenticated\nwrong token: Unauthenticated\n  server log: /chocodb.v1.KV/Get code=OK\ngood token: v-a OK\n"
   },
   {
-   "id": "136",
-   "slug": "136_grpc_streaming",
-   "dir": "exercises/eco/136_grpc_streaming",
+   "id": "148",
+   "slug": "148_grpc_streaming",
+   "dir": "exercises/eco/148_grpc_streaming",
    "title": "gRPC server streaming (etcd Watch)",
-   "chapter": "16",
+   "chapter": "17",
    "kind": "fix",
    "mode": "run",
    "race": true,
@@ -2702,11 +2936,11 @@
    "expected": "v1 PUT    /pods/web Pending\nv3 PUT    /pods/web Running\nv4 DELETE /pods/web \nstream ended\nclient side: true\nserver noticed the client left\n"
   },
   {
-   "id": "137",
-   "slug": "137_raft_grpc_transport",
-   "dir": "exercises/eco/137_raft_grpc_transport",
+   "id": "149",
+   "slug": "149_raft_grpc_transport",
+   "dir": "exercises/eco/149_raft_grpc_transport",
    "title": "Raft RPCs over gRPC",
-   "chapter": "16",
+   "chapter": "17",
    "kind": "fix",
    "mode": "run",
    "race": true,
@@ -2721,11 +2955,11 @@
    "expected": "peer 2: term=5 granted=true\npeer 3: DeadlineExceeded\npeer 4: term=9 granted=false\ndid not wait on the slow peer: true\n"
   },
   {
-   "id": "138",
-   "slug": "138_redis_basics",
-   "dir": "exercises/eco/138_redis_basics",
+   "id": "150",
+   "slug": "150_redis_basics",
+   "dir": "exercises/eco/150_redis_basics",
    "title": "Redis basics with go-redis",
-   "chapter": "17",
+   "chapter": "18",
    "kind": "fix",
    "mode": "run",
    "race": false,
@@ -2740,11 +2974,11 @@
    "expected": "PONG\nset: <nil>\nget: user=aswi <nil>\nttl: 30m0s\nexpired: session gone\npageviews: 13\n10.0.0.1:2380 leader\n"
   },
   {
-   "id": "139",
-   "slug": "139_redis_cache_aside",
-   "dir": "exercises/eco/139_redis_cache_aside",
+   "id": "151",
+   "slug": "151_redis_cache_aside",
+   "dir": "exercises/eco/151_redis_cache_aside",
    "title": "Cache-aside with singleflight",
-   "chapter": "17",
+   "chapter": "18",
    "kind": "fix",
    "mode": "run",
    "race": true,
@@ -2759,11 +2993,11 @@
    "expected": "db loads for 50 concurrent misses: 1\ncached: user-42 loads: 1\nstored as: {\"id\":42,\"name\":\"user-42\"}\nafter expiry, loads: 2\n"
   },
   {
-   "id": "140",
-   "slug": "140_redis_pipeline_limiter",
-   "dir": "exercises/eco/140_redis_pipeline_limiter",
+   "id": "152",
+   "slug": "152_redis_pipeline_limiter",
+   "dir": "exercises/eco/152_redis_pipeline_limiter",
    "title": "Atomic pipelines: a fixed-window limiter",
-   "chapter": "17",
+   "chapter": "18",
    "kind": "fix",
    "mode": "run",
    "race": false,
@@ -2778,11 +3012,11 @@
    "expected": "req 1 allowed=true remaining=2 err=<nil>\nreq 2 allowed=true remaining=1 err=<nil>\nreq 3 allowed=true remaining=0 err=<nil>\nreq 4 allowed=false remaining=0 err=<nil>\nreq 5 allowed=false remaining=0 err=<nil>\nother client allowed: true\nnext minute: true 2\nkey expires on its own: true\n"
   },
   {
-   "id": "141",
-   "slug": "141_redis_lock",
-   "dir": "exercises/eco/141_redis_lock",
+   "id": "153",
+   "slug": "153_redis_lock",
+   "dir": "exercises/eco/153_redis_lock",
    "title": "Distributed locks without foot-guns",
-   "chapter": "17",
+   "chapter": "18",
    "kind": "fix",
    "mode": "run",
    "race": false,
@@ -2797,11 +3031,11 @@
    "expected": "A acquired: true\nB acquired while A holds it: false\nB acquired after expiry: true\nA release: lock not held\nB still holds it: true\nB release: <nil>\n"
   },
   {
-   "id": "142",
-   "slug": "142_build_redis_sliding_window",
-   "dir": "exercises/eco/142_build_redis_sliding_window",
+   "id": "154",
+   "slug": "154_build_redis_sliding_window",
+   "dir": "exercises/eco/154_build_redis_sliding_window",
    "title": "Build: sliding-window limiter on sorted sets",
-   "chapter": "17",
+   "chapter": "18",
    "kind": "build",
    "mode": "test",
    "race": false,
@@ -2817,11 +3051,11 @@
    "expected": ""
   },
   {
-   "id": "143",
-   "slug": "143_pg_basics",
-   "dir": "exercises/eco/143_pg_basics",
+   "id": "155",
+   "slug": "155_pg_basics",
+   "dir": "exercises/eco/155_pg_basics",
    "title": "pgx basics and SQL injection",
-   "chapter": "18",
+   "chapter": "19",
    "kind": "fix",
    "mode": "test",
    "race": false,
@@ -2838,11 +3072,11 @@
    "expected": ""
   },
   {
-   "id": "144",
-   "slug": "144_pg_transactions",
-   "dir": "exercises/eco/144_pg_transactions",
+   "id": "156",
+   "slug": "156_pg_transactions",
+   "dir": "exercises/eco/156_pg_transactions",
    "title": "Transactions and row locks",
-   "chapter": "18",
+   "chapter": "19",
    "kind": "fix",
    "mode": "test",
    "race": true,
@@ -2859,11 +3093,11 @@
    "expected": ""
   },
   {
-   "id": "145",
-   "slug": "145_pg_job_queue",
-   "dir": "exercises/eco/145_pg_job_queue",
+   "id": "157",
+   "slug": "157_pg_job_queue",
+   "dir": "exercises/eco/157_pg_job_queue",
    "title": "A job queue with SKIP LOCKED",
-   "chapter": "18",
+   "chapter": "19",
    "kind": "fix",
    "mode": "test",
    "race": true,
@@ -2880,11 +3114,74 @@
    "expected": ""
   },
   {
-   "id": "146",
-   "slug": "146_env_config",
-   "dir": "exercises/146_env_config",
-   "title": "Twelve-factor config from the environment",
+   "id": "158",
+   "slug": "158_pg_migrations",
+   "dir": "exercises/eco/158_pg_migrations",
+   "title": "Migrations with an advisory lock",
    "chapter": "19",
+   "kind": "fix",
+   "mode": "test",
+   "race": true,
+   "timeout": 60,
+   "requires": [
+    "postgres"
+   ],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Embed every SQL file with the *.sql pattern. Skip migrations whose version already exists in schema_migrations.",
+    "Serialise instances with SELECT pg_advisory_xact_lock($1), passing lockKey, and finish with tx.Commit(ctx)."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "159",
+   "slug": "159_pg_listen_notify",
+   "dir": "exercises/eco/159_pg_listen_notify",
+   "title": "LISTEN and NOTIFY",
+   "chapter": "19",
+   "kind": "fix",
+   "mode": "test",
+   "race": true,
+   "timeout": 60,
+   "requires": [
+    "postgres"
+   ],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "The listener must keep one connection checked out: pool.Acquire(ctx). Then wait with conn.Conn().WaitForNotification(ctx).",
+    "pg_notify takes the channel name and the payload as its two parameters."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "160",
+   "slug": "160_pg_bulk",
+   "dir": "exercises/eco/160_pg_bulk",
+   "title": "Batches and COPY",
+   "chapter": "19",
+   "kind": "fix",
+   "mode": "test",
+   "race": false,
+   "timeout": 60,
+   "requires": [
+    "postgres"
+   ],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Queue each insert on the batch with b.Queue(q, key, value).",
+    "CopyFrom takes the table identifier, the column names and a row source: pgx.CopyFromRows(rows)."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "161",
+   "slug": "161_env_config",
+   "dir": "exercises/161_env_config",
+   "title": "Twelve-factor config from the environment",
+   "chapter": "20",
    "kind": "fix",
    "mode": "run",
    "race": false,
@@ -2899,11 +3196,11 @@
    "expected": "empty env:\nCHOCO_NODE_ID: required integer\neven peers:\nCHOCO_PEERS: must be an odd number, got \"4\"\nok: {NodeID:2 ListenAddr::2379 DataDir: ElectionTimeout:1.5s Peers:5} err=<nil>\n"
   },
   {
-   "id": "147",
-   "slug": "147_probes_sigterm",
-   "dir": "exercises/147_probes_sigterm",
+   "id": "162",
+   "slug": "162_probes_sigterm",
+   "dir": "exercises/162_probes_sigterm",
    "title": "Health probes and SIGTERM",
-   "chapter": "19",
+   "chapter": "20",
    "kind": "fix",
    "mode": "run",
    "race": false,
@@ -2918,11 +3215,11 @@
    "expected": "booting: live 200 ready 503\njoined:  live 200 ready 200\nsignal received: context canceled\ndraining: live 200 ready 503\nshut down cleanly\n"
   },
   {
-   "id": "148",
-   "slug": "148_statefulset_identity",
-   "dir": "exercises/148_statefulset_identity",
+   "id": "163",
+   "slug": "163_statefulset_identity",
+   "dir": "exercises/163_statefulset_identity",
    "title": "Stable identity in a StatefulSet",
-   "chapter": "19",
+   "chapter": "20",
    "kind": "fix",
    "mode": "run",
    "race": false,
@@ -2937,11 +3234,11 @@
    "expected": "chocodb-2 -> set=chocodb node id=2\nmy-db-cluster-10 -> set=my-db-cluster node id=10\nstandalone -> pod name has no ordinal suffix\nchocodb-x -> pod name has no ordinal suffix: \"chocodb-x\"\nchocodb-0.chocodb-headless.prod.svc.cluster.local:2380\nchocodb-1.chocodb-headless.prod.svc.cluster.local:2380\nchocodb-2.chocodb-headless.prod.svc.cluster.local:2380\n"
   },
   {
-   "id": "149",
-   "slug": "149_build_dockerfile",
-   "dir": "exercises/149_build_dockerfile",
+   "id": "164",
+   "slug": "164_build_dockerfile",
+   "dir": "exercises/164_build_dockerfile",
    "title": "Build: a production Dockerfile",
-   "chapter": "19",
+   "chapter": "20",
    "kind": "build",
    "mode": "test",
    "race": false,
@@ -2957,11 +3254,11 @@
    "expected": ""
   },
   {
-   "id": "150",
-   "slug": "150_build_k8s_manifests",
-   "dir": "exercises/150_build_k8s_manifests",
+   "id": "165",
+   "slug": "165_build_k8s_manifests",
+   "dir": "exercises/165_build_k8s_manifests",
    "title": "Build: Kubernetes manifests for Raft",
-   "chapter": "19",
+   "chapter": "20",
    "kind": "build",
    "mode": "test",
    "race": false,
