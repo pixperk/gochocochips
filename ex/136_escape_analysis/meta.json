@@ -1,0 +1,1 @@
+{"title": "Escape analysis and hidden allocations", "chapter": "15", "mode": "test", "hints": ["Run go build -gcflags=-m on this directory: the compiler reports that i and term escape to the heap at the debugf call.", "The arguments are boxed before debugf even checks the flag. Check debugEnabled at the call site, and only call debugf inside that if."]}

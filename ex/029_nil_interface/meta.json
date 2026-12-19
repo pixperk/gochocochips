@@ -1,1 +1,1 @@
-{"title":"The nil interface gotcha","chapter":"03","hints":["validate returns an error interface holding a typed nil pointer. That interface is not nil.","Declare verr as the interface type error instead of *ValidationError."]}
+{"title": "The nil interface gotcha", "chapter": "03", "hints": ["validate returns an error interface holding a typed nil pointer. That interface is not nil.", "Declare verr as the interface type error instead of *ValidationError."]}

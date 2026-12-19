@@ -1,1 +1,1 @@
-{"title":"Hiding pagination behind an iterator","chapter":"06","hints":["Yield each item with a nil error, and stop if yield says the caller is done.","The last page has an empty continue token."]}
+{"title": "Hiding pagination behind an iterator", "chapter": "06", "hints": ["Yield each item with a nil error, and stop if yield says the caller is done.", "The last page has an empty continue token."]}

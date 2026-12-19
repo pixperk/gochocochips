@@ -1,0 +1,1 @@
+{"title": "LISTEN and NOTIFY", "chapter": "19", "module": "eco", "mode": "test", "race": true, "requires": ["postgres"], "timeout": 60, "hints": ["The listener must keep one connection checked out: pool.Acquire(ctx). Then wait with conn.Conn().WaitForNotification(ctx).", "pg_notify takes the channel name and the payload as its two parameters."]}

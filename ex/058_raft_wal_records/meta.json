@@ -1,0 +1,1 @@
+{"title": "WAL records: length, CRC, torn writes", "chapter": "06", "raft": true, "hints": ["The header's second field is the CRC of the payload: crc32.Checksum(payload, table).", "A payload shorter than its declared length is a torn write. After a good record, skip its header and payload: 8 + n bytes."]}

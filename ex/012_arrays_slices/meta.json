@@ -1,1 +1,1 @@
-{"title":"Arrays vs slices","chapter":"02","hints":["make([]T, length, capacity) takes two numbers here.","append is a built-in function, not a method: s = append(s, values...)"]}
+{"title": "Arrays vs slices", "chapter": "02", "hints": ["make([]T, length, capacity) takes two numbers here.", "append is a built-in function, not a method: s = append(s, values...)"]}

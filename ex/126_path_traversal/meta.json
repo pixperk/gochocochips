@@ -1,0 +1,1 @@
+{"title": "Path traversal and filepath.IsLocal", "chapter": "14", "hints": ["A length check lets ../../../etc/passwd through. The filepath package has a function that reports whether a path stays inside the current directory.", "Reject when filepath.IsLocal(userPath) is false."]}

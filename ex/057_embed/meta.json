@@ -1,0 +1,1 @@
+{"title": "Shipping files inside the binary with embed", "chapter": "06", "hints": ["The first directive names the single file to embed into the string: banner.txt.", "The second uses a glob for every SQL file, *.sql. Read each one with fs.ReadFile(migrations, name)."]}

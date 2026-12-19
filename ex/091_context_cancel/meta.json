@@ -1,0 +1,1 @@
+{"title": "Cancellation trees with context", "chapter": "10", "race": true, "hints": ["By convention the first parameter is ctx context.Context. Inside the select, wait on ctx.Done().", "leader-election runs on root, so it only stops when the root is canceled."]}

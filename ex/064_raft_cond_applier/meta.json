@@ -1,0 +1,1 @@
+{"title": "The applier loop with sync.Cond", "chapter": "07", "raft": true, "race": true, "hints": ["Inside the inner for loop the applier must sleep until someone signals. That is a method on r.cond.", "When commitIndex moves forward, wake every waiter: r.cond.Broadcast()."]}

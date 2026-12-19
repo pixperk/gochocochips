@@ -1,0 +1,1 @@
+{"title": "Bounded parallelism", "chapter": "09", "race": true, "hints": ["Start exactly `workers` goroutines, not one per path.", "The range over results only ends when results is closed, after all workers finish."]}

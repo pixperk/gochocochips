@@ -1,1 +1,1 @@
-{"title":"Error types and errors.As","chapter":"04","hints":["For errors.Is to find ErrQuota inside a StatusError, the type needs a method named Unwrap that returns the inner error.","Declare se as the pointer type *StatusError and pass errors.As its address: &se."]}
+{"title": "Error types and errors.As", "chapter": "04", "hints": ["For errors.Is to find ErrQuota inside a StatusError, the type needs a method named Unwrap that returns the inner error.", "Declare se as the pointer type *StatusError and pass errors.As its address: &se."]}

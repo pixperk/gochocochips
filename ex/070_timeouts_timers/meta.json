@@ -1,1 +1,0 @@
-{"title":"Timeouts and reusable timers","chapter":"08","race":true,"hints":["Give the result channel room for one value so the worker can always finish.","time.After(d) returns a channel that fires once. In the loop, restart the idle timer with idle.Reset(60 * time.Millisecond) after every event."]}

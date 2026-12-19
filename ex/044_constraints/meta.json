@@ -1,1 +1,1 @@
-{"title":"Constraints, ~, comparable, cmp.Ordered","chapter":"05","hints":["Millis has underlying type int64 but is not int64 itself. A tilde in the constraint fixes that.","Max uses >, which any does not allow: use cmp.Ordered. Dedup uses values as map keys: they must be comparable."]}
+{"title": "Constraints, ~, comparable, cmp.Ordered", "chapter": "05", "hints": ["Millis has underlying type int64 but is not int64 itself. A tilde in the constraint fixes that.", "Max uses >, which any does not allow: use cmp.Ordered. Dedup uses values as map keys: they must be comparable."]}

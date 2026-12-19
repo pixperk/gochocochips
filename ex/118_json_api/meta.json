@@ -1,0 +1,1 @@
+{"title": "A careful JSON endpoint", "chapter": "13", "hints": ["Headers are set with w.Header().Set(name, value), before WriteHeader.", "http.MaxBytesReader(w, r.Body, limit) wraps the body. Validation failures use 422, http.StatusUnprocessableEntity."]}

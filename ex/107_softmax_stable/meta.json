@@ -1,0 +1,1 @@
+{"title": "Numerically stable softmax", "chapter": "12", "hints": ["First find the maximum logit m. The built-in max works on float64.", "Exponentiate v - m instead of v, then divide every value by the sum."]}

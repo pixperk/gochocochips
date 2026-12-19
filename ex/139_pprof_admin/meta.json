@@ -1,0 +1,1 @@
+{"title": "pprof on an admin port, never in public", "chapter": "15", "hints": ["Importing net/http/pprof registers its handlers on http.DefaultServeMux. The public handler must use its own http.NewServeMux().", "The admin index handler is pprof.Index. From code, start profiling with runtimepprof.StartCPUProfile(&buf)."]}

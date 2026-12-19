@@ -1,1 +1,0 @@
-{"title":"close as a broadcast","chapter":"08","race":true,"hints":["The worker only receives from stopCh, so its type is receive-only.","A single send wakes only one worker and the others run forever. What wakes everyone at once?"]}

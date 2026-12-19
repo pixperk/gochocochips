@@ -1,0 +1,1 @@
+{"title": "Fan-out and fan-in", "chapter": "09", "race": true, "hints": ["The WaitGroup counter must equal the number of input channels before any goroutine can call Done.", "Close out only after every forwarding goroutine is finished: wait on the group first."]}

@@ -1,1 +1,1 @@
-{"title":"A generic priority queue","chapter":"05","hints":["heap.Interface's Pop removes the LAST element: shrink the slice by one.","heap.Pop returns any; assert it back to T. Higher priority should come out first, so Less uses >."]}
+{"title": "A generic priority queue", "chapter": "05", "hints": ["heap.Interface's Pop removes the LAST element: shrink the slice by one.", "heap.Pop returns any; assert it back to T. Higher priority should come out first, so Less uses >."]}

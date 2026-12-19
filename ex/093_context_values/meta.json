@@ -1,0 +1,1 @@
+{"title": "Context values, the safe way", "chapter": "10", "hints": ["The key is a value of the private key type: requestIDKey{}.", "Read the user back with the same key type you stored it with."]}

@@ -1,0 +1,1 @@
+{"title": "Build errgroup's core yourself", "chapter": "09", "race": true, "hints": ["sync.Once has one method, Do, which takes a func().", "Wait must block until every goroutine started by Go has finished, then return the recorded error."]}

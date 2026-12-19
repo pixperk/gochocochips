@@ -1,1 +1,0 @@
-{"title":"A circuit breaker with an injected clock","chapter":"11","hints":["When the cooldown has passed, the breaker moves to the state that allows one trial call.","When it trips, remember WHEN it opened, using the injected clock, not time.Now()."]}

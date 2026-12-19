@@ -1,1 +1,1 @@
-{"title":"Embedding and decorators","chapter":"03","hints":["To embed, write just the type name as a field, with no field name.","Reach the embedded value by its type name: s.Store.Put(k, v). Plain s.Put would call itself forever."]}
+{"title": "Embedding and decorators", "chapter": "03", "hints": ["To embed, write just the type name as a field, with no field name.", "Reach the embedded value by its type name: s.Store.Put(k, v). Plain s.Put would call itself forever."]}

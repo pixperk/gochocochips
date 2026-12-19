@@ -1,1 +1,1 @@
-{"title":"range-over-func iterators","chapter":"06","hints":["yield returns false when the loop body broke out. Stop iterating in that case.","Two values per step means iter.Seq2[T, T]. The loop in main has to stop itself once total passes 3000."]}
+{"title": "range-over-func iterators", "chapter": "06", "hints": ["yield returns false when the loop body broke out. Stop iterating in that case.", "Two values per step means iter.Seq2[T, T]. The loop in main has to stop itself once total passes 3000."]}

@@ -1,1 +1,1 @@
-{"title":"Sentinel errors (etcd style)","chapter":"04","hints":["Define the sentinel with errors.New and the exact message etcd uses: raft proposal dropped","The second case checks for the dropped proposal sentinel."]}
+{"title": "Sentinel errors (etcd style)", "chapter": "04", "hints": ["Define the sentinel with errors.New and the exact message etcd uses: raft proposal dropped", "The second case checks for the dropped proposal sentinel."]}

@@ -1,1 +1,1 @@
-{"title":"fmt verbs and Stringer","chapter":"03","hints":["To satisfy fmt.Stringer a type needs a method String() string.","The fmt function that returns a string instead of printing is Sprintf."]}
+{"title": "fmt verbs and Stringer", "chapter": "03", "hints": ["To satisfy fmt.Stringer a type needs a method String() string.", "The fmt function that returns a string instead of printing is Sprintf."]}

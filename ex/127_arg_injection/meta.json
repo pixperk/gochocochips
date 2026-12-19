@@ -1,0 +1,1 @@
+{"title": "Shell and argument injection", "chapter": "14", "hints": ["Any value starting with a dash would be read as an option. Reject those.", "Add the end-of-options marker -- before the user-controlled arguments."]}

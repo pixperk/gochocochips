@@ -1,1 +1,1 @@
-{"title":"Never lose a Close error","chapter":"04","hints":["The deferred closure assigns to err, which only works if err is a NAMED result: (err error).","Only report the Close error when there is no earlier error, so the write failure is not hidden."]}
+{"title": "Never lose a Close error", "chapter": "04", "hints": ["The deferred closure assigns to err, which only works if err is a NAMED result: (err error).", "Only report the Close error when there is no earlier error, so the write failure is not hidden."]}

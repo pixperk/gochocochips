@@ -1,0 +1,1 @@
+{"title": "Directional channels", "chapter": "08", "hints": ["The producer only sends, so its parameter is a send-only channel: chan<- Event.", "watcher hands out a receive-only view: <-chan Event."]}

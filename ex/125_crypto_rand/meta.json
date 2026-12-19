@@ -1,0 +1,1 @@
+{"title": "crypto/rand for anything secret", "chapter": "14", "hints": ["Swap the import: the secure generator lives in crypto/rand and also has a Read function.", "8 bytes is only 64 bits. Use 32 bytes (256 bits); base64 of 32 bytes without padding is 43 characters."]}

@@ -1,0 +1,1 @@
+{"title": "Pipelines (Go blog, 2014)", "chapter": "09", "race": true, "hints": ["A stage must close its outbound channel when it is done, or the next stage's range never ends.", "Chain all three stages: lines feeds onlyErrors, which feeds component."]}

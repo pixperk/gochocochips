@@ -1,1 +1,0 @@
-{"title":"gRPC deadlines propagate","chapter":"16","module":"eco","race":true,"hints":["The server must notice the caller's deadline: wait on ctx.Done() in the select.","The client sets the budget with context.WithTimeout(context.Background(), 100*time.Millisecond), and checks status.Code(err) == codes.DeadlineExceeded."]}

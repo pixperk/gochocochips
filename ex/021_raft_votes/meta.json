@@ -1,1 +1,1 @@
-{"title":"Counting votes with a set","chapter":"02","raft":true,"hints":["The value of type struct{} is written struct{}{} (the type, then an empty literal).","Skip votes whose sender is NOT in the cluster. A majority means strictly more than half of the members."]}
+{"title": "Counting votes with a set", "chapter": "02", "raft": true, "hints": ["The value of type struct{} is written struct{}{} (the type, then an empty literal).", "Skip votes whose sender is NOT in the cluster. A majority means strictly more than half of the members."]}

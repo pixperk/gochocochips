@@ -1,1 +1,0 @@
-{"title":"Data races and sync.Mutex","chapter":"07","race":true,"hints":["snapshot already uses s.mu, but the struct has no mu field yet. Add one of type sync.Mutex.","In record, Lock at the top and defer the Unlock, exactly like snapshot does."]}

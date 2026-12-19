@@ -1,1 +1,0 @@
-{"title":"The Kubernetes workqueue","chapter":"11","race":true,"hints":["Add: an item being processed right now must not be queued again; it is only marked dirty. Get: sleep on the cond while the queue is empty.","Done re-queues the item if it became dirty while processing. ShutDown must wake EVERY sleeping worker, not just one."]}

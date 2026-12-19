@@ -1,0 +1,1 @@
+{"title": "Fuzzing a wire format", "chapter": "15", "mode": "test", "hints": ["binary.Uvarint returns k <= 0 when the varint is truncated (0) or overflows (negative). Reject both.", "Before slicing b[:n], make sure n is not larger than what is left in b, and not above MaxFrame. Try go test -fuzz=FuzzDecodeFrames afterwards."]}

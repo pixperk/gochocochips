@@ -1,1 +1,1 @@
-{"title":"kubectl-style tables with tabwriter","chapter":"06","hints":["Ages of 48 hours or more are shown in whole days.","The last column is the human readable age. tabwriter buffers everything until you call Flush on it."]}
+{"title": "kubectl-style tables with tabwriter", "chapter": "06", "hints": ["Ages of 48 hours or more are shown in whole days.", "The last column is the human readable age. tabwriter buffers everything until you call Flush on it."]}

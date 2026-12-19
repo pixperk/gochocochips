@@ -1,0 +1,1 @@
+{"title": "Training a BPE tokenizer", "chapter": "12", "hints": ["Each adjacent pair adds one to its count.", "A merged symbol is the two halves glued together. After choosing a merge, apply it to every word in the corpus."]}

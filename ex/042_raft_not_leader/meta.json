@@ -1,1 +1,1 @@
-{"title":"NotLeaderError and redirects","chapter":"04","raft":true,"hints":["When the leader is unknown, Unwrap should expose the ErrNoLeader sentinel.","Use errors.As(err, &nle) to pull the *NotLeaderError (and its Leader field) out of the wrapped chain."]}
+{"title": "NotLeaderError and redirects", "chapter": "04", "raft": true, "hints": ["When the leader is unknown, Unwrap should expose the ErrNoLeader sentinel.", "Use errors.As(err, &nle) to pull the *NotLeaderError (and its Leader field) out of the wrapped chain."]}

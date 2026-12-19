@@ -1,1 +1,1 @@
-{"title":"The replicated state machine","chapter":"03","raft":true,"hints":["Removing a key from a map is the built-in delete(map, key).","incr should return the new value as a string, which is what you just stored. The compile-time check converts nil to a *KV: (*KV)(nil)."]}
+{"title": "The replicated state machine", "chapter": "03", "raft": true, "hints": ["Removing a key from a map is the built-in delete(map, key).", "incr should return the new value as a string, which is what you just stored. The compile-time check converts nil to a *KV: (*KV)(nil)."]}

@@ -1,0 +1,1 @@
+{"title": "Crash-safe file writes", "chapter": "06", "hints": ["CreateTemp with an empty dir uses the system temp directory, which may be another filesystem. Pass dir so the rename stays atomic.", "Flush to disk with f.Sync(), then move the temp file into place with os.Rename(tmp, path)."]}

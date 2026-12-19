@@ -1,1 +1,1 @@
-{"title":"Wrapping errors with %w","chapter":"04","hints":["errors.Is reports false, so the chain is broken somewhere. Which verb flattens an error into plain text?","Use %w in restore. To walk the chain, errors.Unwrap(e) returns the next inner error or nil."]}
+{"title": "Wrapping errors with %w", "chapter": "04", "hints": ["errors.Is reports false, so the chain is broken somewhere. Which verb flattens an error into plain text?", "Use %w in restore. To walk the chain, errors.Unwrap(e) returns the next inner error or nil."]}

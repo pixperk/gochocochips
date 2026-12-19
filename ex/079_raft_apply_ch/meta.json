@@ -1,0 +1,1 @@
+{"title": "applyCh: Raft talks to the service", "chapter": "08", "raft": true, "race": true, "hints": ["The KV loop ranges over applyCh and only ends when the channel is closed. Who owns the channel?", "run only receives, so its parameter is <-chan ApplyMsg. main must wait for the KV loop to finish: receive from s.done."]}

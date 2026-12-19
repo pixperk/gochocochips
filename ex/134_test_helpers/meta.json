@@ -1,0 +1,1 @@
+{"title": "Test helpers: Helper, TempDir, Setenv, Cleanup", "chapter": "15", "mode": "test", "hints": ["Four methods on t, in order: Helper(), TempDir(), Setenv(key, value), Cleanup(func).", "Setenv points CHOCO_CONFIG at path. Cleanup should append path to cleanedUp so the test can see it ran."]}

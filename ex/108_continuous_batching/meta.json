@@ -1,1 +1,0 @@
-{"title":"Continuous batching (Orca, vLLM)","chapter":"12","hints":["A waiting request may only join if the batch still has a free slot.","Keep a sequence only while it still needs more tokens: done < need."]}

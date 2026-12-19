@@ -1,1 +1,0 @@
-{"title":"singleflight against thundering herds","chapter":"11","race":true,"hints":["A duplicate caller must block until the in-flight call finishes. Its call has a WaitGroup for exactly that.","The first caller must release the mutex before running fn, or everyone else waits on the lock instead of on the call."]}

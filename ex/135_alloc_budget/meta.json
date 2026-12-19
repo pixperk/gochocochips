@@ -1,0 +1,1 @@
+{"title": "Allocation budgets", "chapter": "15", "mode": "test", "hints": ["Run go test -bench . -benchmem on this directory to see allocs/op before and after.", "RevisionKey: a strings.Builder, Grow it to the final length, WriteString the parts, and add the number with strconv.AppendInt into a small stack array. Prefixed: make([]string, 0, len(names)) before the loop."]}

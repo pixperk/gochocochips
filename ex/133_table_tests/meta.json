@@ -1,0 +1,1 @@
+{"title": "Table-driven tests and subtests", "chapter": "15", "mode": "test", "hints": ["3GB is decimal: 3 * 1000 * 1000 * 1000. A row that expects an error sets wantErr: true. Subtests are started with t.Run(name, func).", "t.Errorf reports and continues, t.Fatalf reports and stops. Once the table compiles, the gigabytes row fails: look at the GB multiplier in size.go."]}

@@ -1,1 +1,0 @@
-{"title":"select: the event loop","chapter":"08","race":true,"hints":["The keyword that waits on several channel operations is select.","The second case receives from recvc. At the end, main must wait until the node closes done before reading log."]}

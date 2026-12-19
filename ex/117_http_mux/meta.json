@@ -1,0 +1,1 @@
+{"title": "Routing with the Go 1.22 ServeMux", "chapter": "13", "hints": ["Path wildcards are read with r.PathValue(name).", "The route pattern is METHOD, space, path with {key}. 204 is http.StatusNoContent."]}

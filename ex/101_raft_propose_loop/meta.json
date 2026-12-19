@@ -1,1 +1,0 @@
-{"title":"Single-owner node loop and Propose","chapter":"11","raft":true,"race":true,"hints":["The hand-off select needs a case for the caller giving up: receive from ctx.Done().","When the node is stopped, return the ErrStopped sentinel."]}

@@ -1,1 +1,0 @@
-{"title":"Health probes and SIGTERM","chapter":"19","hints":["Read the atomic flag with Load(). Not ready is 503, http.StatusServiceUnavailable.","signal.NotifyContext(parent, signals...) returns a ctx canceled on the signal. After it fires, stop advertising readiness before draining."]}

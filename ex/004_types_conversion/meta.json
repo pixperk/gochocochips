@@ -1,1 +1,1 @@
-{"title":"Types and conversions","chapter":"01","hints":["Go will not divide a float64 by an int64. Both sides of an operator need the same type.","Wrap values with float64(...) to convert. For number to text, strconv.Itoa(n)."]}
+{"title": "Types and conversions", "chapter": "01", "hints": ["Go will not divide a float64 by an int64. Both sides of an operator need the same type.", "Wrap values with float64(...) to convert. For number to text, strconv.Itoa(n)."]}

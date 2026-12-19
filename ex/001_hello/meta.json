@@ -1,1 +1,1 @@
-{"title":"Hello, gopher","chapter":"01","hints":["The program uses fmt.Println. What does Go need before you can use fmt?","Imports are strings: import \"name\". The package you want is called fmt."]}
+{"title": "Hello, gopher", "chapter": "01", "hints": ["The program uses fmt.Println. What does Go need before you can use fmt?", "Imports are strings: import \"name\". The package you want is called fmt."]}

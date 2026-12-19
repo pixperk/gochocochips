@@ -1,0 +1,1 @@
+{"title": "bufio and the 64 KiB line trap", "chapter": "06", "hints": ["Scanner stops at the huge line. Give it a bigger buffer with sc.Buffer(initial, max) before the first Scan.", "Return sc.Err() so failures are not silent, and Flush the bufio.Writer or nothing is printed."]}

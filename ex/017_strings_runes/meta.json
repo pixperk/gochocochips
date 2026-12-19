@@ -1,1 +1,1 @@
-{"title":"Bytes, runes and UTF-8","chapter":"02","hints":["Indexing and len on a string work on bytes. Convert to []rune to work on characters.","utf8.RuneCountInString counts characters. The third character of name is ë, get it from []rune(name)[2]."]}
+{"title": "Bytes, runes and UTF-8", "chapter": "02", "hints": ["Indexing and len on a string work on bytes. Convert to []rune to work on characters.", "utf8.RuneCountInString counts characters. The third character of name is ë, get it from []rune(name)[2]."]}

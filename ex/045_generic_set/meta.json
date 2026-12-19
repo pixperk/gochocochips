@@ -1,1 +1,1 @@
-{"title":"A generic Set like Kubernetes","chapter":"05","hints":["Methods on a generic type must name the type parameter in the receiver: (s Set[T]).","Intersection keeps items present in both sets. Nodes to delete are the ones that exist but are not desired."]}
+{"title": "A generic Set like Kubernetes", "chapter": "05", "hints": ["Methods on a generic type must name the type parameter in the receiver: (s Set[T]).", "Intersection keeps items present in both sets. Nodes to delete are the ones that exist but are not desired."]}

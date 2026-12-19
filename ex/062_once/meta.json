@@ -1,0 +1,1 @@
+{"title": "sync.Once and OnceValues", "chapter": "07", "race": true, "hints": ["dial returns two values, so you want the Once helper that wraps a func returning (T, error).", "sync.Once has a single method that takes a func."]}

@@ -1,0 +1,1 @@
+{"title": "context.AfterFunc to unblock the unblockable", "chapter": "10", "race": true, "hints": ["context.AfterFunc(ctx, f) arranges for f to run when ctx is done. Here f should close the connection.", "Call stop() before cancel2() so the callback is unregistered and never runs."]}

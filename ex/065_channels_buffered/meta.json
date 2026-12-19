@@ -1,1 +1,0 @@
-{"title":"Buffered channels as semaphores","chapter":"08","race":true,"hints":["The semaphore's capacity is the number of uploads allowed at once.","Acquire by sending struct{}{} into sem, release by receiving from it."]}

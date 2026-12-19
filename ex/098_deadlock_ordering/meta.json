@@ -1,0 +1,1 @@
+{"title": "Deadlock and lock ordering", "chapter": "11", "race": true, "timeout": 20, "hints": ["Two moves in opposite directions lock the same two shards in opposite orders. That is the cycle.", "Before locking, swap first and second if second has the smaller id, so the lower id is always locked first."]}

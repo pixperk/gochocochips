@@ -1,1 +1,1 @@
-{"title":"Constants and iota","chapter":"01","hints":["Inside a const block, a line with only a name repeats the previous expression with the next iota value.","The missing size after MB is GB. For the log levels, the first one should start counting at 0."]}
+{"title": "Constants and iota", "chapter": "01", "hints": ["Inside a const block, a line with only a name repeats the previous expression with the next iota value.", "The missing size after MB is GB. For the log levels, the first one should start counting at 0."]}

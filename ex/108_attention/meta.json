@@ -1,0 +1,1 @@
+{"title": "Scaled dot-product attention", "chapter": "12", "hints": ["The causal mask hides keys from the future: key positions after the query position i.", "score = dot(Q[i], K[j]) times 1/sqrt(d). The output accumulates weight times value, per column c."]}
