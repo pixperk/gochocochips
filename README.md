@@ -30,8 +30,9 @@ hints.
 Ecosystem exercises (`"module": "eco"`) run inside `exercises/eco`. With
 normal internet access nothing special is needed. `eco-local.mod` is only
 for build environments where the Go module proxy is blocked: it maps the
-dependencies to their GitHub mirrors; point gen.py at it with
-`GOFLAGS=-modfile=...` (gen.py does this automatically if the file exists).
+dependencies to their GitHub mirrors. Set `CHOCO_USE_LOCAL_MOD=1` to make
+gen.py use it, and `CHOCO_ECO_GOFLAGS=-modfile=$PWD/eco-local.mod` for
+`choco verify`.
 
 Style rules for exercise text: friendly, concrete, open with the problem,
 use real systems (etcd, Kubernetes, Docker, vLLM...) as examples, credit

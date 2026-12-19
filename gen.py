@@ -57,8 +57,11 @@ def main():
         old = {e["id"]: e for e in json.load(open(cj))["exercises"]}
 
     root_env = dict(os.environ, GOTOOLCHAIN="local", GOFLAGS="")
-    eco_env = dict(root_env, GOFLAGS="-modfile=" + os.path.join(HERE, "eco-local.mod"),
-                   GOPROXY="direct", GOSUMDB="off")
+    eco_env = dict(root_env)
+    local_mod = os.path.join(HERE, "eco-local.mod")
+    if os.path.exists(local_mod) and os.environ.get("CHOCO_USE_LOCAL_MOD"):
+        # Only for sandboxes where the module proxy is blocked.
+        eco_env.update(GOFLAGS="-modfile=" + local_mod, GOPROXY="direct", GOSUMDB="off")
     exercises = []
     slugs = sorted(s for s in os.listdir(os.path.join(HERE, "ex")) if re.match(r"^\d{3}_", s))
     seen = set()
