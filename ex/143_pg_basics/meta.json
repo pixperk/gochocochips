@@ -1,0 +1,1 @@
+{"title":"pgx basics and SQL injection","chapter":"18","module":"eco","mode":"test","requires":["postgres"],"hints":["Use placeholders $1 and $2 in the SQL and pass email, name as extra arguments to QueryRow.","No row is reported as pgx.ErrNoRows. pgx.RowToStructByName[User] maps columns to struct fields via the db tags."]}

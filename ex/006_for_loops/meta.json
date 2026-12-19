@@ -1,0 +1,1 @@
+{"title":"One loop to rule them all","chapter":"01","hints":["for i := range n loops n times with i from 0 to n-1.","A while-style loop is just for followed by a condition. Keep halving while d is still 300ms or more.","Odd numbers only: when i is even, skip to the next iteration with continue."]}

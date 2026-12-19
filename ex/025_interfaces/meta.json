@@ -1,0 +1,1 @@
+{"title":"Interfaces are satisfied implicitly","chapter":"03","hints":["upperStore needs a Put(k, v string) method to be a Store. It should upper-case the value and pass it to inner.","For the compile-time check, a zero value of upperStore works: upperStore{}."]}

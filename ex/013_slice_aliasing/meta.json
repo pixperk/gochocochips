@@ -1,0 +1,1 @@
+{"title":"The slice aliasing trap","chapter":"02","hints":["pending[0:2] has len 2 but cap 4, so append writes into pending[2].","Use a three-index slice: pending[0:2:2] caps the capacity at 2. In withExtra, cap s at its own length before appending."]}

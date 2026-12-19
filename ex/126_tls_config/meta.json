@@ -1,0 +1,1 @@
+{"title":"TLS without InsecureSkipVerify","chapter":"14","hints":["Do not skip verification: give the config the pool containing the server's CA, in the RootCAs field.","TLS 1.0 and 1.1 are deprecated. Require at least tls.VersionTLS12."]}

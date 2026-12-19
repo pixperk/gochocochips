@@ -1,0 +1,1 @@
+{"title":"io.Reader and io.Writer composition","chapter":"03","hints":["A Write must report how many bytes it consumed, and nil when nothing went wrong.","The io function that stops after n bytes is LimitReader. countingWriter has a pointer receiver, so pass &counter."]}

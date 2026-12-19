@@ -1,0 +1,1 @@
+{"title":"Commit index by quorum (generic)","chapter":"05","raft":true,"hints":["SortFunc wants a comparison returning negative, zero or positive. cmp.Compare(a, b) sorts ascending, so swap the arguments for descending.","With the slice sorted high to low, the value at position len/2 is on a majority. Only commit if that entry's term equals the current term."]}

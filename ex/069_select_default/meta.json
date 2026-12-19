@@ -1,0 +1,1 @@
+{"title":"Non-blocking ops with select default","chapter":"08","hints":["Without a default case the fourth Propose blocks forever. Add the case that runs when the send cannot proceed.","TryRecv reports whether it got something. In the default branch it did not."]}

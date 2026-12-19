@@ -1,0 +1,1 @@
+{"title":"Unbuffered channels: ping pong","chapter":"08","race":true,"hints":["Receiving from a channel is written <-ch, sending is ch <- v. Each player receives from in and sends to out.","done is a channel of bool: make(chan bool)."]}

@@ -1,0 +1,1 @@
+{"title":"panic, recover and survival","chapter":"04","hints":["The deferred func assigns to err, so err must be a named result of type error.","The built-in that catches a panic is recover(). It returns nil when there is no panic."]}

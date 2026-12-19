@@ -1,0 +1,1 @@
+{"title":"First response wins (hedged requests)","chapter":"09","race":true,"hints":["The losing replicas still send their answer. Make room for every one of them so none blocks forever.","Return the first value received from c."]}

@@ -1,0 +1,1 @@
+{"title":"Type assertions and type switches","chapter":"03","hints":["A type switch uses the special form v.(type).","The tombstone wraps another object: describe it recursively. To test for an int, assert v.(int)."]}

@@ -1,0 +1,1 @@
+{"title":"Multi-key sorting and binary search","chapter":"06","hints":["The middle key is restarts, descending. For descending, compare b with a instead of a with b.","The slices function for O(log n) lookup returns (position, found)."]}

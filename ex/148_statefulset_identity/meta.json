@@ -1,0 +1,1 @@
+{"title":"Stable identity in a StatefulSet","chapter":"19","hints":["Set names can contain dashes too (my-db-cluster-10), so split at the LAST dash.","Each peer is <set>-<i>.<service>.<namespace>.svc.cluster.local:<port>."]}

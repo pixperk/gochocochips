@@ -1,0 +1,1 @@
+{"title":"Redacting secrets with slog.LogValuer","chapter":"14","hints":["slog.LogValuer requires a method LogValue() slog.Value.","String() must not return the real value, or fmt prints it. Return the redacted text instead."]}

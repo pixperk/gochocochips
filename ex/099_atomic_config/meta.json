@@ -1,0 +1,1 @@
+{"title":"Lock-free config reload with atomic.Pointer","chapter":"11","race":true,"hints":["atomic.Pointer has Load and Store methods.","The new config shares the old map, so writing to it mutates a published value (and races with readers). Copy it with maps.Clone."]}

@@ -1,0 +1,1 @@
+{"title":"Twelve-factor config from the environment","chapter":"19","hints":["os.LookupEnv returns (value, ok), which distinguishes unset from empty.","time.ParseDuration parses strings like 1500ms. Return every collected error at once with errors.Join(errs...)."]}

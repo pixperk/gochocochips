@@ -1,0 +1,1 @@
+{"title":"Raft RPCs over gRPC","chapter":"16","module":"eco","raft":true,"race":true,"hints":["Protobuf int64 fields need int64 values: convert with int64(term). Register the adapter with kvpb.RegisterRaftServer.","A peer RPC must not wait an hour. Give each call a deadline shorter than an election timeout, like 50ms."]}

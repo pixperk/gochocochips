@@ -1,0 +1,1 @@
+{"title":"defer and its two rules","chapter":"01","hints":["handle() is already correct, LIFO order means close file runs before unlock. The bug is in counter().","defer fmt.Println(..., n) captures n = 1 right away. Wrap the print in a func literal: defer func() { ... }()"]}

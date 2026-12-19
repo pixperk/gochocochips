@@ -1,0 +1,1 @@
+{"title":"Never hold a lock across a call","chapter":"07","raft":true,"hints":["broadcastHeartbeat holds l.mu for the whole function because of the defer, and handleReply tries to lock it again.","Lock, copy term, id and the peers slice into locals, then Unlock explicitly before the loop. Remove the defer."]}

@@ -1,0 +1,1 @@
+{"title":"gRPC: a unary service with status codes","chapter":"16","module":"eco","hints":["Bad input is codes.InvalidArgument. A missing key is codes.NotFound, built with status.Errorf.","The generated package has RegisterKVServer(server, impl). On the client, status.Code(err) extracts the code."]}

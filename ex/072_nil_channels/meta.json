@@ -1,0 +1,1 @@
+{"title":"nil channels disable select cases","chapter":"08","race":true,"hints":["When a is closed, set it to nil so select stops choosing that case.","Mirror the logic for b: a receive with ok == false means closed."]}

@@ -1,0 +1,1 @@
+{"title":"Structs and pointers","chapter":"03","hints":["promote gets a copy of the struct, so its change is lost. Make it take a pointer, and pass the address with &.","Positional struct literals list the values in field order: {\"chocodb\", 3}."]}

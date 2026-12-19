@@ -1,0 +1,1 @@
+{"title":"Parsing with the strings package","chapter":"02","hints":["strings.Index finds the first match. You need the last colon, because a registry host can contain a port.","Inside the loop, write the layer name into the builder with WriteString."]}

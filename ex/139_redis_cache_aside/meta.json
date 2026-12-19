@@ -1,0 +1,1 @@
+{"title":"Cache-aside with singleflight","chapter":"17","module":"eco","race":true,"hints":["singleflight.Group has a Do(key, fn) method returning (value, err, shared).","Store the JSON bytes b, not the struct: go-redis cannot encode an arbitrary struct (try it and read the error)."]}

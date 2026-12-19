@@ -1,0 +1,1 @@
+{"title":"The Raft log","chapter":"02","raft":true,"hints":["The dummy entry is a LogEntry with term 0. A composite literal for it looks like {Term: 0}.","With a dummy at index 0, the last real index is the length minus one.","Different last terms: the higher term is more up to date."]}

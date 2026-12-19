@@ -1,0 +1,1 @@
+{"title":"Graceful shutdown","chapter":"13","race":true,"hints":["Close() kills active connections immediately. There is a method that waits for in-flight requests and takes a context.","After Shutdown, Serve returns a specific sentinel error from the http package."]}

@@ -1,0 +1,1 @@
+{"title":"Cancellation causes","chapter":"10","race":true,"hints":["cancel(ErrLostLease) does not compile with a plain WithCancel: its cancel func takes no arguments. Which constructor takes a cause?","reconcile should report the reason, not just Canceled: context.Cause(ctx)."]}

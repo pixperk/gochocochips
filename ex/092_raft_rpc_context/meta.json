@@ -1,0 +1,1 @@
+{"title":"RPC deadlines and node shutdown","chapter":"10","raft":true,"race":true,"hints":["Stop must cancel the node's lifetime context, otherwise Wait blocks on in-flight calls.","The per-call deadline must be a CHILD of the node context, so stopping the node also cancels in-flight RPCs."]}

@@ -1,0 +1,1 @@
+{"title":"Behavioral errors (Docker errdefs)","chapter":"04","hints":["nameInUse needs a marker method so it satisfies conflictError.","errors.As can target an interface. Declare e with the interface type conflictError."]}

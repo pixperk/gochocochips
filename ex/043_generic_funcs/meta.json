@@ -1,0 +1,1 @@
+{"title":"Generic functions","chapter":"05","hints":["Filter needs a type parameter list in square brackets after its name, like Map has.","Reduce folds: each step replaces acc with f(acc, x). Explicit type args go in square brackets: Reduce[string, string](...)"]}

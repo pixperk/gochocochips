@@ -1,0 +1,1 @@
+{"title":"Deadlines and ctx.Err","chapter":"10","race":true,"hints":["Wrap the context's own error so callers can tell timeouts from cancellations.","context.WithTimeout(parent, d) returns a ctx and a cancel func. Always defer cancel()."]}

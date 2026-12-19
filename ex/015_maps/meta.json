@@ -1,0 +1,1 @@
+{"title":"Maps and comma-ok","chapter":"02","hints":["A map must be created before you write to it: make(map[KeyType]ValueType).","The second value of a map lookup is true when the key exists. We want the branch when it does NOT. len works on maps too."]}

@@ -1,0 +1,1 @@
+{"title":"Redirect writes to the leader (307!)","chapter":"13","raft":true,"race":true,"hints":["The body is a reader over the string chocolate.","With 302 the Go client follows the redirect as a GET with no body. You need the status that preserves method and body."]}

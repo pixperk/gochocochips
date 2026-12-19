@@ -1,0 +1,1 @@
+{"title":"Online softmax (the FlashAttention trick)","chapter":"12","hints":["alpha rescales the old statistics from the old max to the new max: exp(old - new).","Both l AND acc must be rescaled by alpha before adding the new block. Then remember the new max."]}

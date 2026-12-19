@@ -1,0 +1,1 @@
+{"title":"A token bucket rate limiter","chapter":"09","race":true,"hints":["The bucket's capacity is the burst size.","When the bucket is full, the refill must not block: that is the default case. Allow takes a token by receiving from l.tokens."]}

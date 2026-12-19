@@ -1,0 +1,1 @@
+{"title":"Raft roles and quorums","chapter":"01","raft":true,"hints":["The three roles in order are Follower, Candidate, Leader. iota repeats down the block.","More than half of n, with integer division: n/2 + 1.","If q servers must agree, the other n - q may be down."]}

@@ -1,0 +1,1 @@
+{"title":"The slices package and copy","chapter":"02","hints":["There is a function in slices that removes every element for which a func returns true.","After sorting and deleting, control-1 is at index 0, so insert at index 1. copy copies at most len(dst) elements, so backup needs len(nodes)."]}

@@ -1,0 +1,21 @@
+[
+ {"id":"01","title":"Warm-up: the basics","blurb":"Variables, types, loops, functions, defer.\nYou are joining the team behind chocodb, a replicated key-value store.\nUnder the hood it runs Raft, and by the end of this course you will have built it."},
+ {"id":"02","title":"Collections: arrays, slices, maps, strings","blurb":"The data structures you will use every single day,\nand the traps that bite even seasoned Go programmers (slice aliasing!)."},
+ {"id":"03","title":"Structs, methods and interfaces","blurb":"Go's answer to objects: small interfaces, satisfied implicitly.\nThe way etcd, Kubernetes and Docker glue their pieces together."},
+ {"id":"04","title":"Errors done right","blurb":"Errors are values. Wrap them, classify them, never lose them.\nPatterns lifted from etcd, Docker's errdefs and the standard library."},
+ {"id":"05","title":"Generics","blurb":"Type parameters, constraints, and generic containers like the\nsets.Set[T] Kubernetes uses everywhere."},
+ {"id":"06","title":"Iterators and the standard library","blurb":"range-over-func iterators, slices and maps packages, time, JSON,\nand the tabwriter that powers kubectl get."},
+ {"id":"07","title":"Goroutines and the sync package","blurb":"WaitGroup, Mutex, RWMutex, Once, Cond, Pool, atomics.\nShare memory carefully, or better, read the next chapter."},
+ {"id":"08","title":"Channels","blurb":"Don't communicate by sharing memory; share memory by communicating.\nBuffered, unbuffered, closed, nil, select, timers."},
+ {"id":"09","title":"Concurrency patterns from the classics","blurb":"Pipelines, fan-out/fan-in, bounded parallelism, worker pools, errgroup,\nrate limiting, pub/sub. Straight from the Go blog and the best talks."},
+ {"id":"10","title":"Context, cancellation and deadlines","blurb":"How every serious Go server says stop. Cancellation trees,\ntimeouts, causes, AfterFunc, and values (sparingly)."},
+ {"id":"11","title":"Advanced concurrency in real systems","blurb":"Deadlocks, leaks, races, singleflight, the Kubernetes workqueue,\netcd's wait registry, atomic config reloads, the memory model."},
+ {"id":"12","title":"AI systems in Go","blurb":"Ideas from the papers, written in plain Go: attention, online softmax\n(FlashAttention), PagedAttention's KV block tables, continuous batching\n(vLLM), BPE, sampling, mixture-of-experts routing, speculative decoding."},
+ {"id":"13","title":"HTTP services","blurb":"net/http routing with patterns, middleware, JSON APIs, httptest,\ntimeouts and graceful shutdown. chocodb gets a front door."},
+ {"id":"14","title":"Security and authentication","blurb":"Constant-time compares, HMAC tokens, path traversal, SQL injection,\nsecure cookies, secret redaction, rate limiting, TLS settings."},
+ {"id":"15","title":"Raft: the capstone","blurb":"Everything comes together. Leader election, log replication,\ncommitment, persistence and a linearizable KV store, tested against\nan unreliable simulated network."},
+ {"id":"16","title":"gRPC","blurb":"Protobuf services, deadlines, status codes, interceptors, streaming.\nRaft RPCs over the wire, the way etcd does it. (ecosystem module)"},
+ {"id":"17","title":"Redis","blurb":"go-redis against an in-memory Redis: caching, TTLs, pipelines,\nrate limiters, distributed locks done carefully. (ecosystem module)"},
+ {"id":"18","title":"Postgres","blurb":"pgx, connection pools, transactions, and a SKIP LOCKED job queue.\nNeeds `docker compose up -d postgres`. (ecosystem module)"},
+ {"id":"19","title":"Shipping it: Docker and Kubernetes","blurb":"Twelve-factor config, health probes, graceful SIGTERM, peer discovery\nin a StatefulSet, a multi-stage Dockerfile and k8s manifests for chocodb."}
+]

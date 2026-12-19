@@ -1,0 +1,1 @@
+{"title":"etcd's wait registry","chapter":"11","race":true,"hints":["Make the channel buffered with room for exactly one result, so Trigger never blocks.","Trigger must remove the id from the map, or the registry leaks and IsRegistered stays true."]}

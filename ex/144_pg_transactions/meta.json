@@ -1,0 +1,1 @@
+{"title":"Transactions and row locks","chapter":"18","module":"eco","mode":"test","race":true,"requires":["postgres"],"timeout":60,"hints":["Right after Begin succeeds, defer the Rollback. It does nothing once Commit has succeeded.","Lock the rows you read with FOR UPDATE, and finish by returning tx.Commit(ctx)."]}

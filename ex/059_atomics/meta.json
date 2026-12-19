@@ -1,0 +1,1 @@
+{"title":"Atomics and CompareAndSwap","chapter":"07","race":true,"hints":["Read the current value atomically with Load().","CompareAndSwap(old, new): old is what you read (cur), new is the higher term t."]}

@@ -1,0 +1,1 @@
+{"title":"Happens-before and the memory model","chapter":"11","race":true,"hints":["The code calls ready.Store and ready.Load, which a plain bool does not have. Which type from sync/atomic does?","The second goroutine must signal completion AFTER writing snapshot. Closing done creates the happens-before edge."]}

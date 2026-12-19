@@ -1,0 +1,1 @@
+{"title":"Randomized timeouts with bit tricks","chapter":"01","raft":true,"hints":["The middle step of xorshift is the same kind of operation as the other two: XOR-assign.","To squeeze a big random number into [0, base) use the remainder operator. To clear a bit, Go has a special operator made of two characters: &^"]}

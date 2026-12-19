@@ -1,0 +1,1 @@
+{"title":"Parallel RequestVote, decide early","chapter":"09","raft":true,"race":true,"hints":["Peers that answer after we already returned still send. A buffer as large as the number of peers keeps them from blocking forever.","Report how many votes we collected."]}

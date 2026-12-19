@@ -1,0 +1,1 @@
+{"title":"sync.Pool and the leaky buffer","chapter":"07","race":true,"hints":["New must return a fresh object: a pointer to a new bytes.Buffer.","A recycled buffer still contains the previous request's bytes. Clear it before writing."]}

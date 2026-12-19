@@ -1,0 +1,1 @@
+{"title":"The election timer loop","chapter":"08","raft":true,"race":true,"timeout":20,"hints":["A valid heartbeat must push the deadline back: Reset the timer with the full timeout.","The timer delivers its expiry on its channel field: receive from timer.C."]}

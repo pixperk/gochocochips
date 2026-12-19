@@ -1,0 +1,1 @@
+{"title":"Time, durations and layouts","chapter":"06","hints":["The dates are in RFC 3339 format and the time package has a constant for that layout.","The difference between two times is a.Sub(b). Layouts are written with the reference date 2006-01-02."]}

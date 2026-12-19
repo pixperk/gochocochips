@@ -1,0 +1,1 @@
+{"title":"Errors are values","chapter":"04","hints":["The function returns a number and an error, in that order.","Build a plain error with errors.New(\"...\"). On success the error is nil. Check err != nil before using n."]}

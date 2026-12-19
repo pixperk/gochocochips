@@ -1,0 +1,1 @@
+{"title":"Middleware chains","chapter":"13","hints":["The recorder must still pass the status to the real ResponseWriter it embeds.","logging must hand the wrapped recorder to the next handler, or it never sees the status. chain wraps h with each middleware: h = mws[i](h)."]}

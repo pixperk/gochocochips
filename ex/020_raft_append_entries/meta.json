@@ -1,0 +1,1 @@
+{"title":"AppendEntries log reconciliation","chapter":"02","raft":true,"hints":["On a conflict at idx, keep only the entries before idx: a slice expression ending at idx.","Append every remaining new entry from position i onward. Spread a slice into append with ..."]}

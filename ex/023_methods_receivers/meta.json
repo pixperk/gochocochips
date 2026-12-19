@@ -1,0 +1,1 @@
+{"title":"Value vs pointer receivers","chapter":"03","hints":["Hit and Reset change the counter, but with a value receiver they change a copy.","Make both receivers *RateCounter."]}

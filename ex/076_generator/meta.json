@@ -1,0 +1,1 @@
+{"title":"Generators (Pike, 2012)","chapter":"09","race":true,"hints":["Without a goroutine, the unbuffered sends block before indexes can even return the channel.","Start the inner function with go, and return the channel."]}

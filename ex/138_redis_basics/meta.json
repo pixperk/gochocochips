@@ -1,0 +1,1 @@
+{"title":"Redis basics with go-redis","chapter":"17","module":"eco","hints":["The last argument of Set is the expiration, a time.Duration.","A missing key is the redis.Nil error, check it with errors.Is. To add 10 at once there is IncrBy(ctx, key, n)."]}

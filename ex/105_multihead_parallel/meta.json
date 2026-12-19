@@ -1,0 +1,1 @@
+{"title":"Multi-head attention with goroutines","chapter":"12","race":true,"hints":["Each head gets its own column slice of Q, K and V.","The head writes into out[i] columns lo to hi only. Do not return before all heads are done."]}

@@ -1,0 +1,1 @@
+{"title":"close, range and comma-ok","chapter":"08","race":true,"hints":["The range loop never ends because nobody closes the channel. The sender should, after the last word.","for w := range ch receives until close. The last blank receives again from ch."]}

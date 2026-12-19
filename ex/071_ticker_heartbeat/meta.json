@@ -1,0 +1,1 @@
+{"title":"Heartbeats with time.Ticker","chapter":"08","race":true,"hints":["time.NewTicker(d) creates the ticker. Stop it when the function returns.","The ticks arrive on the ticker's channel field, C."]}

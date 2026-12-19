@@ -1,0 +1,1 @@
+{"title":"A pub/sub broker that owns its state","chapter":"09","race":true,"hints":["The second case receives a subscriber to remove from b.unsubscribe.","On stop, close every remaining subscriber channel so their range loops end."]}

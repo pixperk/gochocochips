@@ -1,0 +1,1 @@
+{"title":"Goroutines and WaitGroup","chapter":"07","race":true,"hints":["Without waiting, main prints before the goroutines write anything. You need three WaitGroup calls.","wg.Add(1) before go, defer wg.Done() first thing inside the goroutine, wg.Wait() after the loop."]}

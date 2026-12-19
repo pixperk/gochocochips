@@ -1,0 +1,1 @@
+{"title":"Collecting errors with errors.Join","chapter":"04","hints":["errors.Join takes a variadic list of errors. Spread the slice with ...","errors.Is searches every joined branch. Which sentinel marks a missing required field?"]}

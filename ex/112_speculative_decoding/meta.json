@@ -1,0 +1,1 @@
+{"title":"Speculative decoding (greedy verify)","chapter":"12","hints":["A draft token is accepted only while it matches what the target model would produce at the same position.","Only when the draft was rejected somewhere do we append the target's own token for that position."]}

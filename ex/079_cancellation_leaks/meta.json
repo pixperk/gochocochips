@@ -1,0 +1,1 @@
+{"title":"Explicit cancellation, no leaks","chapter":"09","race":true,"hints":["Every stage must also be able to give up: one select case receives from done.","squares needs the same select around its send, and main must close done after breaking out."]}

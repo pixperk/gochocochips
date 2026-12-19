@@ -1,0 +1,1 @@
+{"title":"Functional options (grpc style)","chapter":"03","hints":["An Option is a function that takes a *Server and returns nothing.","NewServer takes a variadic list of options. Apply each one by calling it with s."]}

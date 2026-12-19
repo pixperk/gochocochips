@@ -1,0 +1,1 @@
+{"title":"Atomic pipelines: a fixed-window limiter","chapter":"17","module":"eco","hints":["A MULTI/EXEC pipeline is created with rdb.TxPipeline(), and sent with Exec(ctx).","Remaining requests is limit minus the count, but never below zero."]}

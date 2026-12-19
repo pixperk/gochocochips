@@ -1,0 +1,1 @@
+{"title":"Temperature, top-k and nucleus sampling","chapter":"12","hints":["Divide each logit by the temperature, and subtract the max for stability, before exponentiating.","top-p keeps everything up to and INCLUDING the token that crossed p. Sampling returns the first token whose cumulative probability exceeds u."]}

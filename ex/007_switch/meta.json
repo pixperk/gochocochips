@@ -1,0 +1,1 @@
+{"title":"switch without surprises","chapter":"01","hints":["A switch with no expression after it behaves like if/else-if. Remove what does not belong.","Cases can be comma separated. 503 Service Unavailable also means retry later. The fallback branch is called default:."]}
