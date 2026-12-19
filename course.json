@@ -2047,6 +2047,197 @@
     "Delay starts at Initial and doubles after each restart, capped with min(delay*2, Max). Wait with a timer in a select that also watches ctx.Done()."
    ],
    "expected": ""
+  },
+  {
+   "id": "103",
+   "slug": "103_softmax_stable",
+   "dir": "exercises/103_softmax_stable",
+   "title": "Numerically stable softmax",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "First find the maximum logit m. The built-in max works on float64.",
+    "Exponentiate v - m instead of v, then divide every value by the sum."
+   ],
+   "expected": "naive small: [0.090 0.245 0.665]\nnaive big:   [NaN NaN NaN]\nstable small: [0.090 0.245 0.665]\nstable big:   [0.090 0.245 0.665]\nsums to one: 1.000000\n"
+  },
+  {
+   "id": "104",
+   "slug": "104_attention",
+   "dir": "exercises/104_attention",
+   "title": "Scaled dot-product attention",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The causal mask hides keys from the future: key positions after the query position i.",
+    "score = dot(Q[i], K[j]) times 1/sqrt(d). The output accumulates weight times value, per column c."
+   ],
+   "expected": "causal attention weights:\n 1.000  0.000  0.000  0.000 \n 0.330  0.670  0.000  0.000 \n 0.248  0.248  0.503  0.000 \n 0.429  0.148  0.211  0.211 \noutputs:\n 1.000  0.000 \n 0.330  1.340 \n 1.759  2.007 \n 0.852  1.143 \n"
+  },
+  {
+   "id": "105",
+   "slug": "105_multihead_parallel",
+   "dir": "exercises/105_multihead_parallel",
+   "title": "Multi-head attention with goroutines",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Each head gets its own column slice of Q, K and V.",
+    "The head writes into out[i] columns lo to hi only. Do not return before all heads are done."
+   ],
+   "expected": " 1.000  0.000  0.500 -1.000 \n 0.330  0.670  0.794 -0.413 \n 0.752  0.752 -0.440  1.904 \n"
+  },
+  {
+   "id": "106",
+   "slug": "106_online_softmax",
+   "dir": "exercises/106_online_softmax",
+   "title": "Online softmax (the FlashAttention trick)",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "alpha rescales the old statistics from the old max to the new max: exp(old - new).",
+    "Both l AND acc must be rescaled by alpha before adding the new block. Then remember the new max."
+   ],
+   "expected": "naive:          1.8853368735\nonline block=1: 1.8853368735 equal=true\nonline block=2: 1.8853368735 equal=true\nonline block=4: 1.8853368735 equal=true\nonline block=9: 1.8853368735 equal=true\n"
+  },
+  {
+   "id": "107",
+   "slug": "107_build_paged_attention",
+   "dir": "exercises/107_build_paged_attention",
+   "title": "Build: PagedAttention block manager (vLLM)",
+   "chapter": "12",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "State: blockSize, refs []int (one counter per physical block, 0 means free), and seqs map[int]*sequence where sequence has blocks []int and tokens int.",
+    "A helper take() scans refs for the first zero, sets it to 1 and returns its index. AppendToken decides between: new block (empty or last full), copy-on-write (last block refcount > 1), or nothing.",
+    "Fork: slices.Clone the parent's table and increment refs for each block. Free: decrement refs for each block and delete the sequence."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "108",
+   "slug": "108_continuous_batching",
+   "dir": "exercises/108_continuous_batching",
+   "title": "Continuous batching (Orca, vLLM)",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A waiting request may only join if the batch still has a free slot.",
+    "Keep a sequence only while it still needs more tokens: done < need."
+   ],
+   "expected": "step  0: [ABC]\nstep  1: [ABC]\nstep  2: [ACD]\nstep  3: [ADE]\nstep  4: [AEF]\nstep  5: [AE ]\nstep  6: [AE ]\nstep  7: [A  ]\ncontinuous batching steps: 8\nstatic batching steps:     12\n"
+  },
+  {
+   "id": "109",
+   "slug": "109_sampling",
+   "dir": "exercises/109_sampling",
+   "title": "Temperature, top-k and nucleus sampling",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Divide each logit by the temperature, and subtract the max for stability, before exponentiating.",
+    "top-p keeps everything up to and INCLUDING the token that crossed p. Sampling returns the first token whose cumulative probability exceeds u."
+   ],
+   "expected": "T=1.0  leader:0.59 follower:0.22 candidate:0.13 term:0.05 banana:0.01 \nT=0.5  leader:0.84 follower:0.11 candidate:0.04 term:0.01 banana:0.00 \nT=2.0  leader:0.40 follower:0.24 candidate:0.19 term:0.11 banana:0.05 \ntop-2:    leader:0.59 follower:0.22 \ntop-p 0.9: leader:0.59 follower:0.22 candidate:0.13 \nu=0.10 greedy-ish top-2 -> leader | nucleus -> leader\nu=0.70 greedy-ish top-2 -> leader | nucleus -> follower\nu=0.95 greedy-ish top-2 -> follower | nucleus -> candidate\n"
+  },
+  {
+   "id": "110",
+   "slug": "110_bpe",
+   "dir": "exercises/110_bpe",
+   "title": "Training a BPE tokenizer",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Each adjacent pair adds one to its count.",
+    "A merged symbol is the two halves glued together. After choosing a merge, apply it to every word in the corpus."
+   ],
+   "expected": "merge 1: l + o\nmerge 2: lo + w\nmerge 3: e + s\nmerge 4: es + t\nmerge 5: e + w\nmerge 6: ew + est\nlowest -> low | est\nnewer -> n | ew | e | r\nslow -> s | low\n"
+  },
+  {
+   "id": "111",
+   "slug": "111_moe_router",
+   "dir": "exercises/111_moe_router",
+   "title": "Mixture-of-experts routing",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The two weights are a softmax over only the two chosen logits, so they must add up to 1.",
+    "An expert that already holds capacity tokens drops the rest. The final output sums every expert's partial result for token t."
+   ],
+   "expected": "token 0 ->    34.205\ntoken 1 ->   879.573\ntoken 2 ->    15.145\ntoken 3 ->  3523.188\ntoken 4 ->     0.000\ntoken 5 ->    -5.869\nexpert 0 load: 2\nexpert 1 load: 2\nexpert 2 load: 2\nexpert 3 load: 2\ndropped assignments: 4\n"
+  },
+  {
+   "id": "112",
+   "slug": "112_speculative_decoding",
+   "dir": "exercises/112_speculative_decoding",
+   "title": "Speculative decoding (greedy verify)",
+   "chapter": "12",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A draft token is accepted only while it matches what the target model would produce at the same position.",
+    "Only when the draft was rejected somewhere do we append the target's own token for that position."
+   ],
+   "expected": "round 1: accepted 4/4 -> raft keeps a replicated\nround 2: accepted 2/4 -> log consistent across\nround 3: accepted 0/4 -> a\nround 4: accepted 3/3 -> cluster of servers\nraft keeps a replicated log consistent across a cluster of servers\n11 tokens in 4 target passes (plain decoding needs 11)\n"
   }
  ]
 }
