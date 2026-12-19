@@ -1875,6 +1875,178 @@
     "Record the first error with sync.Once and call cancel inside it. After wg.Wait(): if firstErr != nil return it; else if ctx.Err() != nil return that."
    ],
    "expected": ""
+  },
+  {
+   "id": "094",
+   "slug": "094_deadlock_ordering",
+   "dir": "exercises/094_deadlock_ordering",
+   "title": "Deadlock and lock ordering",
+   "chapter": "11",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 20,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Two moves in opposite directions lock the same two shards in opposite orders. That is the cycle.",
+    "Before locking, swap first and second if second has the smaller id, so the lower id is always locked first."
+   ],
+   "expected": "total keys still 4: true\n"
+  },
+  {
+   "id": "095",
+   "slug": "095_singleflight",
+   "dir": "exercises/095_singleflight",
+   "title": "singleflight against thundering herds",
+   "chapter": "11",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A duplicate caller must block until the in-flight call finishes. Its call has a WaitGroup for exactly that.",
+    "The first caller must release the mutex before running fn, or everyone else waits on the lock instead of on the call."
+   ],
+   "expected": "database hits: 1\ncallers sharing a result: true\ndatabase hits: 2\n"
+  },
+  {
+   "id": "096",
+   "slug": "096_circuit_breaker",
+   "dir": "exercises/096_circuit_breaker",
+   "title": "A circuit breaker with an injected clock",
+   "chapter": "11",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "When the cooldown has passed, the breaker moves to the state that allows one trial call.",
+    "When it trips, remember WHEN it opened, using the injected clock, not time.Now()."
+   ],
+   "expected": "call 1: connection refused (state closed)\ncall 2: connection refused (state closed)\ncall 3: connection refused (state open)\ncall 4: circuit open: failing fast (state open)\ncall 5: circuit open: failing fast (state open)\ntrial: connection refused state open\ntoo soon: circuit open: failing fast state open\ntrial: <nil> state closed\n"
+  },
+  {
+   "id": "097",
+   "slug": "097_workqueue",
+   "dir": "exercises/097_workqueue",
+   "title": "The Kubernetes workqueue",
+   "chapter": "11",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Add: an item being processed right now must not be queued again; it is only marked dirty. Get: sleep on the cond while the queue is empty.",
+    "Done re-queues the item if it became dirty while processing. ShutDown must wake EVERY sleeping worker, not just one."
+   ],
+   "expected": "queued: 2\nwhile processing default/web queued: 1\nafter Done: 2\nviolations: 0 processed at least 12: true\n"
+  },
+  {
+   "id": "098",
+   "slug": "098_wait_registry",
+   "dir": "exercises/098_wait_registry",
+   "title": "etcd's wait registry",
+   "chapter": "11",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Make the channel buffered with room for exactly one result, so Trigger never blocks.",
+    "Trigger must remove the id from the map, or the registry leaks and IsRegistered stays true."
+   ],
+   "expected": "1 applied #1 <nil> false\n2 applied #2 <nil> false\n3 <nil> context deadline exceeded true\nregistry clean: true\n"
+  },
+  {
+   "id": "099",
+   "slug": "099_atomic_config",
+   "dir": "exercises/099_atomic_config",
+   "title": "Lock-free config reload with atomic.Pointer",
+   "chapter": "11",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "atomic.Pointer has Load and Store methods.",
+    "The new config shares the old map, so writing to it mutates a published value (and races with readers). Copy it with maps.Clone."
+   ],
+   "expected": "400 4\nfirst config untouched: true\n"
+  },
+  {
+   "id": "100",
+   "slug": "100_memory_model",
+   "dir": "exercises/100_memory_model",
+   "title": "Happens-before and the memory model",
+   "chapter": "11",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The code calls ready.Store and ready.Load, which a plain bool does not have. Which type from sync/atomic does?",
+    "The second goroutine must signal completion AFTER writing snapshot. Closing done creates the happens-before edge."
+   ],
+   "expected": "saw: leader=n3 term=7\nsnapshot: [3 1 4 1 5]\n"
+  },
+  {
+   "id": "101",
+   "slug": "101_raft_propose_loop",
+   "dir": "exercises/101_raft_propose_loop",
+   "title": "Single-owner node loop and Propose",
+   "chapter": "11",
+   "kind": "fix",
+   "mode": "run",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "The hand-off select needs a case for the caller giving up: receive from ctx.Done().",
+    "When the node is stopped, return the ErrStopped sentinel."
+   ],
+   "expected": "[set a 1 set b 2 set c 3]\ntrue\nraft: stopped\n"
+  },
+  {
+   "id": "102",
+   "slug": "102_build_supervisor",
+   "dir": "exercises/102_build_supervisor",
+   "title": "Build: a supervisor with backoff",
+   "chapter": "11",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Write attempt(ctx, svc) (err error) with defer func(){ if r := recover(); r != nil { err = fmt.Errorf(\"panic: %v\", r) } }(). Run loops calling it.",
+    "Order matters: nil error -> return nil; ctx.Err() != nil -> return it; restarts >= MaxRestarts -> return fmt.Errorf(\"%w: %w\", ErrTooManyRestarts, err).",
+    "Delay starts at Initial and doubles after each restart, capped with min(delay*2, Max). Wait with a timer in a select that also watches ctx.Done()."
+   ],
+   "expected": ""
   }
  ]
 }
