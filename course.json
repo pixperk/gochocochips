@@ -2372,6 +2372,179 @@
     "With 302 the Go client follows the redirect as a GET with no body. You need the status that preserves method and body."
    ],
    "expected": "200 stored a=chocolate on leader\n200 chocolate\n"
+  },
+  {
+   "id": "120",
+   "slug": "120_constant_time",
+   "dir": "exercises/120_constant_time",
+   "title": "Timing-safe secret comparison",
+   "chapter": "14",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "The subtle package has a function that compares two byte slices in constant time.",
+    "It returns an int: 1 means equal. Compare against 1 to get a bool."
+   ],
+   "expected": "x                      naive compare inspected  1 bytes, accepted=false\nchoco-live-0           naive compare inspected 12 bytes, accepted=false\nchoco-live-7f3a9c2     naive compare inspected 18 bytes, accepted=false\nchoco-live-7f3a9c2e    naive compare inspected 19 bytes, accepted=true\n"
+  },
+  {
+   "id": "121",
+   "slug": "121_crypto_rand",
+   "dir": "exercises/121_crypto_rand",
+   "title": "crypto/rand for anything secret",
+   "chapter": "14",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Swap the import: the secure generator lives in crypto/rand and also has a Read function.",
+    "8 bytes is only 64 bits. Use 32 bytes (256 bits); base64 of 32 bytes without padding is 43 characters."
+   ],
+   "expected": "token length: 43\nall unique: true\nurl safe: -_8\n"
+  },
+  {
+   "id": "122",
+   "slug": "122_path_traversal",
+   "dir": "exercises/122_path_traversal",
+   "title": "Path traversal and filepath.IsLocal",
+   "chapter": "14",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "A length check lets ../../../etc/passwd through. The filepath package has a function that reports whether a path stays inside the current directory.",
+    "Reject when filepath.IsLocal(userPath) is false."
+   ],
+   "expected": "ALLOW  /var/lib/chocodb/snapshots/0007.snap\nALLOW  /var/lib/chocodb/snapshots/2026/12/0008.snap\nREJECT invalid snapshot path: \"../../../etc/passwd\"\nREJECT invalid snapshot path: \"/etc/shadow\"\nREJECT invalid snapshot path: \"ok/../../escape.snap\"\nREJECT invalid snapshot path: \"\"\n"
+  },
+  {
+   "id": "123",
+   "slug": "123_arg_injection",
+   "dir": "exercises/123_arg_injection",
+   "title": "Shell and argument injection",
+   "chapter": "14",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Any value starting with a dash would be read as an option. Reject those.",
+    "Add the end-of-options marker -- before the user-controlled arguments."
+   ],
+   "expected": "RUN    [\"git\" \"clone\" \"--\" \"https://github.com/pixperk/gochocochips\" \"chips\"]\nRUN    [\"git\" \"clone\" \"--\" \"https://github.com/x/y; rm -rf ~\" \"y\"]\nREJECT refusing unsafe argument: \"--upload-pack=touch /tmp/pwned\"\nREJECT refusing unsafe argument: \"-oProxyCommand=evil\"\nREJECT refusing unsafe argument: only https or ssh urls: \"file:///etc\"\n"
+  },
+  {
+   "id": "124",
+   "slug": "124_secure_http",
+   "dir": "exercises/124_secure_http",
+   "title": "Hardened servers and cookies",
+   "chapter": "14",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "This one compiles: look at the expected output. The cookie needs HttpOnly and Secure set to true and SameSite set to Lax.",
+    "A zero ReadHeaderTimeout means no limit. Set it to 5 seconds."
+   ],
+   "expected": "Set-Cookie: session=opaque-random-token; Path=/; Max-Age=3600; HttpOnly; Secure; SameSite=Lax\nnosniff: nosniff\nframes: DENY\nslowloris protected: true\n"
+  },
+  {
+   "id": "125",
+   "slug": "125_slog_redaction",
+   "dir": "exercises/125_slog_redaction",
+   "title": "Redacting secrets with slog.LogValuer",
+   "chapter": "14",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "slog.LogValuer requires a method LogValue() slog.Value.",
+    "String() must not return the real value, or fmt prints it. Return the redacted text instead."
+   ],
+   "expected": "{\"level\":\"INFO\",\"msg\":\"connecting\",\"host\":\"db.internal:5432\",\"user\":\"choco\",\"password\":\"[REDACTED]\"}\n{\"level\":\"WARN\",\"msg\":\"auth failed\",\"token\":\"[REDACTED]\"}\n{Host:db.internal:5432 User:choco Password:[REDACTED]}\nactual length: 7\n"
+  },
+  {
+   "id": "126",
+   "slug": "126_tls_config",
+   "dir": "exercises/126_tls_config",
+   "title": "TLS without InsecureSkipVerify",
+   "chapter": "14",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Do not skip verification: give the config the pool containing the server's CA, in the RootCAs field.",
+    "TLS 1.0 and 1.1 are deprecated. Require at least tls.VersionTLS12."
+   ],
+   "expected": "default client rejects unknown CA: true\nhello over TLS 1.3\nverifies certificates: true | TLS 1.0/1.1 refused: true\n"
+  },
+  {
+   "id": "127",
+   "slug": "127_build_signed_tokens",
+   "dir": "exercises/127_build_signed_tokens",
+   "title": "Build: HMAC-signed tokens",
+   "chapter": "14",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Sign: json.Marshal the claims, encode with base64.RawURLEncoding, then append a dot and the encoded HMAC-SHA256 (hmac.New(sha256.New, secret)) of that encoded string.",
+    "Verify: strings.Split on dot must give 2 non-empty parts. Decode the signature part (failure = ErrMalformed) and compare with hmac.Equal against the HMAC you recompute over parts[0].",
+    "Only after the signature matches: decode parts[0], json.Unmarshal into Claims (failures = ErrMalformed), then check now.Unix() >= ExpiresAt."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "128",
+   "slug": "128_build_auth_middleware",
+   "dir": "exercises/128_build_auth_middleware",
+   "title": "Build: auth, RBAC and per-key rate limits",
+   "chapter": "14",
+   "kind": "build",
+   "mode": "test",
+   "race": true,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Pipeline order: parse Bearer header -> look up key (401) -> check role by method (403) -> take a token (429) -> next.ServeHTTP with the client in the context.",
+    "For the bucket keep tokens float64 and last time.Time per key. On each request: tokens = min(burst, tokens + elapsed.Seconds()*rate), last = now; allow if tokens >= 1 and subtract 1.",
+    "Guard the bucket map with one sync.Mutex. For key lookup loop over every configured key and compare with subtle.ConstantTimeCompare, remembering the match."
+   ],
+   "expected": ""
   }
  ]
 }
