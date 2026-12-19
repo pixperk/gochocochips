@@ -1,0 +1,23 @@
+# Services for the ecosystem chapters.
+#   docker compose up -d postgres     needed by chapter 18
+# Redis exercises (chapter 17) use an in-process miniredis, so no Redis
+# container is required. One is included for poking around with redis-cli.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: choco
+      POSTGRES_PASSWORD: choco
+      POSTGRES_DB: choco
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U choco"]
+      interval: 2s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    profiles: ["extras"]

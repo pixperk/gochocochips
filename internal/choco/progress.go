@@ -76,7 +76,7 @@ func (p *Progress) get(id string) *ExState {
 
 // score is the grade for one exercise, 0..100.
 // Solved on your own: 100. Solved after peeking at the solution: 60.
-// Not solved yet: your best partial score, capped at 90.
+// Not solved yet: your best partial score, capped at 90 (60 after peeking).
 func (s *ExState) score() int {
 	switch {
 	case s == nil:
@@ -85,6 +85,8 @@ func (s *ExState) score() int {
 		return 60
 	case s.Status == "done":
 		return 100
+	case s.SolutionRevealed:
+		return min(s.BestScore, 60)
 	default:
 		return min(s.BestScore, 90)
 	}

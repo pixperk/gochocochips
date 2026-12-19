@@ -1318,10 +1318,10 @@
    "module": "root",
    "raft": false,
    "hints": [
-    "Receiving from a channel is written <-ch, sending is ch <- v.",
+    "Receiving from a channel is written <-ch, sending is ch <- v. Each player receives from in and sends to out.",
     "done is a channel of bool: make(chan bool)."
    ],
-   "expected": "pong 1\nping 2\npong 3\nping 4\npong 5\nping 6\ngame over\n"
+   "expected": "ping 1\npong 2\nping 3\npong 4\nping 5\npong 6\ngame over\n"
   },
   {
    "id": "065",
@@ -2813,6 +2813,166 @@
     "Fields: rdb, limit, window, now, and an atomic counter for unique members. Score = now().UnixMilli().",
     "First pipeline: ZRemRangeByScore(ctx, k, \"-inf\", strconv.FormatInt(now-window, 10)) and ZCard. Exec, then read card.Val().",
     "If count < limit: second pipeline with ZAdd(ctx, k, redis.Z{Score: float64(now), Member: unique}) and PExpire(ctx, k, window)."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "143",
+   "slug": "143_pg_basics",
+   "dir": "exercises/eco/143_pg_basics",
+   "title": "pgx basics and SQL injection",
+   "chapter": "18",
+   "kind": "fix",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [
+    "postgres"
+   ],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Use placeholders $1 and $2 in the SQL and pass email, name as extra arguments to QueryRow.",
+    "No row is reported as pgx.ErrNoRows. pgx.RowToStructByName[User] maps columns to struct fields via the db tags."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "144",
+   "slug": "144_pg_transactions",
+   "dir": "exercises/eco/144_pg_transactions",
+   "title": "Transactions and row locks",
+   "chapter": "18",
+   "kind": "fix",
+   "mode": "test",
+   "race": true,
+   "timeout": 60,
+   "requires": [
+    "postgres"
+   ],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Right after Begin succeeds, defer the Rollback. It does nothing once Commit has succeeded.",
+    "Lock the rows you read with FOR UPDATE, and finish by returning tx.Commit(ctx)."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "145",
+   "slug": "145_pg_job_queue",
+   "dir": "exercises/eco/145_pg_job_queue",
+   "title": "A job queue with SKIP LOCKED",
+   "chapter": "18",
+   "kind": "fix",
+   "mode": "test",
+   "race": true,
+   "timeout": 60,
+   "requires": [
+    "postgres"
+   ],
+   "module": "eco",
+   "raft": false,
+   "hints": [
+    "Workers pick jobs whose status is still queued.",
+    "Without SKIP LOCKED after FOR UPDATE, workers wait on each other's locks. When no row matches, return the ErrEmpty sentinel."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "146",
+   "slug": "146_env_config",
+   "dir": "exercises/146_env_config",
+   "title": "Twelve-factor config from the environment",
+   "chapter": "19",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "os.LookupEnv returns (value, ok), which distinguishes unset from empty.",
+    "time.ParseDuration parses strings like 1500ms. Return every collected error at once with errors.Join(errs...)."
+   ],
+   "expected": "empty env:\nCHOCO_NODE_ID: required integer\neven peers:\nCHOCO_PEERS: must be an odd number, got \"4\"\nok: {NodeID:2 ListenAddr::2379 DataDir: ElectionTimeout:1.5s Peers:5} err=<nil>\n"
+  },
+  {
+   "id": "147",
+   "slug": "147_probes_sigterm",
+   "dir": "exercises/147_probes_sigterm",
+   "title": "Health probes and SIGTERM",
+   "chapter": "19",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Read the atomic flag with Load(). Not ready is 503, http.StatusServiceUnavailable.",
+    "signal.NotifyContext(parent, signals...) returns a ctx canceled on the signal. After it fires, stop advertising readiness before draining."
+   ],
+   "expected": "booting: live 200 ready 503\njoined:  live 200 ready 200\nsignal received: context canceled\ndraining: live 200 ready 503\nshut down cleanly\n"
+  },
+  {
+   "id": "148",
+   "slug": "148_statefulset_identity",
+   "dir": "exercises/148_statefulset_identity",
+   "title": "Stable identity in a StatefulSet",
+   "chapter": "19",
+   "kind": "fix",
+   "mode": "run",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Set names can contain dashes too (my-db-cluster-10), so split at the LAST dash.",
+    "Each peer is <set>-<i>.<service>.<namespace>.svc.cluster.local:<port>."
+   ],
+   "expected": "chocodb-2 -> set=chocodb node id=2\nmy-db-cluster-10 -> set=my-db-cluster node id=10\nstandalone -> pod name has no ordinal suffix\nchocodb-x -> pod name has no ordinal suffix: \"chocodb-x\"\nchocodb-0.chocodb-headless.prod.svc.cluster.local:2380\nchocodb-1.chocodb-headless.prod.svc.cluster.local:2380\nchocodb-2.chocodb-headless.prod.svc.cluster.local:2380\n"
+  },
+  {
+   "id": "149",
+   "slug": "149_build_dockerfile",
+   "dir": "exercises/149_build_dockerfile",
+   "title": "Build: a production Dockerfile",
+   "chapter": "19",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": false,
+   "hints": [
+    "Two stages: FROM golang:1.24-alpine AS build ... then FROM gcr.io/distroless/static-debian12:nonroot. In the first stage: WORKDIR, COPY go.mod ./, RUN go mod download, COPY . ., then the go build.",
+    "RUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/chocod ./exercises/149_build_dockerfile",
+    "Final stage: COPY --from=build /out/chocod /chocod, USER nonroot:nonroot, EXPOSE 2379 2380, ENTRYPOINT [\"/chocod\"]."
+   ],
+   "expected": ""
+  },
+  {
+   "id": "150",
+   "slug": "150_build_k8s_manifests",
+   "dir": "exercises/150_build_k8s_manifests",
+   "title": "Build: Kubernetes manifests for Raft",
+   "chapter": "19",
+   "kind": "build",
+   "mode": "test",
+   "race": false,
+   "timeout": 30,
+   "requires": [],
+   "module": "root",
+   "raft": true,
+   "hints": [
+    "Three documents separated by ---: a Service, a StatefulSet (apps/v1) and a PodDisruptionBudget (policy/v1). Each needs apiVersion, kind, metadata.name and spec.",
+    "Service spec: clusterIP: None, publishNotReadyAddresses: true, selector app: chocodb, ports 2379 and 2380. StatefulSet spec: serviceName, replicas: 3, podManagementPolicy: Parallel, selector.matchLabels and template.metadata.labels app: chocodb.",
+    "Container: pinned image, env POD_NAME via valueFrom.fieldRef.fieldPath: metadata.name, httpGet probes on /readyz and /livez, resources requests and limits, plus pod securityContext runAsNonRoot, terminationGracePeriodSeconds and volumeClaimTemplates."
    ],
    "expected": ""
   }

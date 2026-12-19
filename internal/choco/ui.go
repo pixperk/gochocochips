@@ -58,11 +58,22 @@ var cheers = []string{
 	"Crunchy. Next one.",
 }
 
-var nudges = []string{
-	"Not yet, and that is completely fine. Read the message above slowly, it usually tells you exactly where to look.",
-	"Close enough to taste it. Compare the expected and actual output line by line.",
+var nudgesCompile = []string{
+	"Not yet, and that is completely fine. The compiler message names the file and line: start there.",
 	"Every Go programmer has stared at this exact kind of error. You've got this.",
 	"Take a breath, re-read the comments in the file. The story there is the hint.",
+}
+
+var nudgesOutput = []string{
+	"It compiles! Now compare the expected and actual output line by line; the arrow marks the first difference.",
+	"Close enough to taste it. Which line is the first one that differs, and why?",
+	"Re-read the comments at the top of the file. They describe exactly the behaviour being checked.",
+}
+
+var nudgesTests = []string{
+	"Every passing test is progress, and your score already counts it. Pick the first failing test and read its message.",
+	"Run just one test while you work: go test ./<dir> -run TestName -v",
+	"Re-read the step in the README that the failing test is about. The tests follow the README in order.",
 }
 
 func banner() string {

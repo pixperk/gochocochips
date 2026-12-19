@@ -1,0 +1,33 @@
+name: verify
+
+# Maintainer check: every starter must fail and every sealed solution must pass.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: choco
+          POSTGRES_PASSWORD: choco
+          POSTGRES_DB: choco
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U choco" --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: vet runner
+        run: go vet ./cmd/... ./internal/...
+      - name: verify all exercises
+        env:
+          CHOCO_VERIFY_SERVICES: "1"
+        run: go run ./cmd/choco verify

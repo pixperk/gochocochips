@@ -252,7 +252,14 @@ func (a *app) showFailure(i int, e Exercise, s *ExState, r Result) {
 	fmt.Println()
 	fmt.Printf("  %s %s   %s %s   %s %d\n",
 		dim("score this run:"), scoreColor(r.Score), dim("best:"), scoreColor(s.BestScore), dim("attempts:"), s.Attempts)
-	fmt.Println("  " + dim(pick(nudges)))
+	nudge := nudgesOutput
+	switch {
+	case e.Mode == "test":
+		nudge = nudgesTests
+	case !r.Compiled:
+		nudge = nudgesCompile
+	}
+	fmt.Println("  " + dim(pick(nudge)))
 	left := len(e.Hints) - s.HintsSeen
 	if left > 0 {
 		fmt.Printf("  %s %s  %s\n", cyan("→"), bold("go run ./cmd/choco hint"), dim(fmt.Sprintf("(%d of %d hints left, free, no penalty)", left, len(e.Hints))))
@@ -410,10 +417,13 @@ func (a *app) hint(rest []string) int {
 		}
 		fmt.Println(label + strings.ReplaceAll(e.Hints[k], "\n", "\n             "))
 	}
-	if s.HintsSeen < len(e.Hints) {
+	switch {
+	case s.HintsSeen < len(e.Hints):
 		fmt.Println(dim("\n  Run hint again for a more specific one. Hints are always free."))
-	} else {
-		fmt.Println(dim("\n  That was the most specific hint. If you are still stuck after 3 attempts, `choco solution` unlocks."))
+	case s.Status == "done" || s.Attempts >= AttemptsBeforeSolution:
+		fmt.Println(dim("\n  That was the most specific hint. `choco solution` is unlocked if you need it."))
+	default:
+		fmt.Println(dim(fmt.Sprintf("\n  That was the most specific hint. The solution unlocks after %d more failed attempt(s).", AttemptsBeforeSolution-s.Attempts)))
 	}
 	return 0
 }
@@ -588,6 +598,10 @@ func (a *app) verify(rest []string) int {
 	for _, e := range a.course.Exercises {
 		if len(want) > 0 && !want[e.ID] {
 			continue
+		}
+		if err := ensureEcoDeps(a.root, e, a.say); err != nil {
+			fmt.Println(red("eco deps:"), err)
+			return 1
 		}
 		if len(e.Requires) > 0 && os.Getenv("CHOCO_VERIFY_SERVICES") == "" {
 			fmt.Printf("%s %s (needs %v; set CHOCO_VERIFY_SERVICES=1)\n", yellow("skip"), e.Slug, e.Requires)
