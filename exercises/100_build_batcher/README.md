@@ -1,11 +1,11 @@
-# 090 · Build: a batcher (size OR time)  `[build]`
+# 100 · Build: a batcher (size OR time)  `[build]`
 
 Batching is how systems turn many small writes into a few big ones:
 
 - etcd batches backend transactions and commits every 100ms or 10k writes,
 - Kafka producers wait up to `linger.ms` or `batch.size`,
 - the Raft leader packs many proposals into one AppendEntries,
-- LLM servers like vLLM batch requests onto the GPU (chapter 12).
+- LLM servers like vLLM batch requests onto the GPU (you simulated this in exercise 098).
 
 The rule is always the same: **flush when the batch is full, or when the
 oldest item has waited long enough**, whichever comes first.

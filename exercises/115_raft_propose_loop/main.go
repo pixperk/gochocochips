@@ -14,7 +14,7 @@
 //	    }
 //	}
 //
-// Combine that with the wait registry from exercise 102 and the client
+// Combine that with the wait registry from exercise 112 and the client
 // gets the applied result back. Single-owner state means no mutex around
 // the log at all.
 package main

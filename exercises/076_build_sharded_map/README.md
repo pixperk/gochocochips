@@ -1,4 +1,4 @@
-# 067 · Build: a sharded concurrent map  `[build]`
+# 076 · Build: a sharded concurrent map  `[build]`
 
 One mutex around one big map works, until 64 cores all want it.
 Then every goroutine queues behind the same lock. The classic fix is

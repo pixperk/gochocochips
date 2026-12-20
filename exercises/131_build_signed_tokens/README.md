@@ -56,5 +56,5 @@ key makes every token forgeable by anyone who knows that fact.
 ## Done when
 
 All tests pass. Then go read why you should still prefer a vetted library
-(like `github.com/golang-jwt/jwt/v5`, which chapter 16 uses) in production:
+(like `github.com/golang-jwt/jwt/v5`) in production:
 key rotation, audiences, clock skew, and algorithms you did not think of.

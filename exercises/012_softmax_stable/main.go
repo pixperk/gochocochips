@@ -1,4 +1,5 @@
-// Welcome to AI systems in Go. No frameworks, just slices and math.
+// Loops and functions meet machine learning. Every language model ends
+// with this function, and you can write it with what you know now.
 //
 // softmax turns a vector of scores (logits) into probabilities:
 //

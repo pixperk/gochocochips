@@ -8,7 +8,7 @@
 //
 // Implement the core: a map of in-flight calls, each with a WaitGroup that
 // the waiters block on. The map is guarded by a mutex, but the slow call
-// itself runs WITHOUT holding it (exercise 066 again!).
+// itself runs WITHOUT holding it (exercise 075 again!).
 package main
 
 import (

@@ -6,7 +6,7 @@
 //
 // Built from channels: a buffered channel IS a bucket. A ticker goroutine
 // drops a token in every interval; a select with default drops the token
-// if the bucket is already full (exercise 073!). Requests receive a token
+// if the bucket is already full (exercise 082!). Requests receive a token
 // to proceed.
 package main
 

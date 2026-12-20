@@ -1,4 +1,4 @@
-# 097 · Build: ParallelMap with context  `[build]`
+# 107 · Build: ParallelMap with context  `[build]`
 
 You will write the function every Go codebase eventually grows a copy of:
 apply `f` to every item, with at most `workers` running at once, keep
@@ -16,7 +16,7 @@ func ParallelMap[T, U any](
 ```
 
 Write it in `pmap.go`, package `pmap`. Use only the standard library
-(no `errgroup` import, you built its core in exercise 085).
+(no `errgroup` import, you built its core in exercise 094).
 
 ## Requirements
 

@@ -1,4 +1,4 @@
-# 041 · Build: your own errdefs package  `[build]`
+# 046 · Build: your own errdefs package  `[build]`
 
 Docker, containerd and Moby share a tiny package called `errdefs`.
 Every layer can wrap its errors in a category, and the API layer maps

@@ -6,7 +6,7 @@
 //	timer fires         -> become candidate, start an election, reset timer
 //	stop                -> exit cleanly
 //
-// One reusable time.Timer, one select. Remember from exercise 074 that
+// One reusable time.Timer, one select. Remember from exercise 083 that
 // since Go 1.23 timer.Reset is safe to call at any time.
 //
 // The timings below are generous so the output is reproducible:

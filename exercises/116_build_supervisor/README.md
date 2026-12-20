@@ -1,4 +1,4 @@
-# 106 · Build: a supervisor with backoff  `[build]`
+# 116 · Build: a supervisor with backoff  `[build]`
 
 Long-running services crash. Erlang's answer is supervision trees, and Go
 ports it in libraries like `thejerf/suture`. Kubernetes does it at the

@@ -7,7 +7,7 @@
 //	type ApplyMsg struct { CommandValid bool; Command any; CommandIndex int }
 //
 // This decouples Raft from the application: Raft never waits on KV code
-// while holding its own lock (remember exercise 066).
+// while holding its own lock (remember exercise 075).
 // Ownership rule: Raft owns applyCh, so Raft closes it on shutdown, and
 // the KV loop ends naturally with `for msg := range applyCh`.
 package main

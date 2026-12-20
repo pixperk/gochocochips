@@ -1,11 +1,11 @@
-# 032 · Build: a simulated network  `[raft]` `[build]`
+# 037 · Build: a simulated network  `[raft]` `[build]`
 
 This is a **build exercise**. There are no blanks to fill. You get a goal,
 step by step instructions and a test file that grades you. Every test you
 make pass raises your score, so partial progress counts.
 
 Run it with `go run ./cmd/choco` as usual, or directly with
-`go test ./exercises/032_build_netsim/` while you work.
+`go test ./exercises/037_build_netsim/` while you work.
 
 ## Why
 

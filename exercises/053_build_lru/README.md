@@ -1,4 +1,4 @@
-# 047 · Build: a generic LRU cache  `[build]`
+# 053 · Build: a generic LRU cache  `[build]`
 
 Caches are everywhere: groupcache, hashicorp/golang-lru (used inside
 Consul, Nomad, Vault), the dentry cache in Kubernetes' kubelet, and the

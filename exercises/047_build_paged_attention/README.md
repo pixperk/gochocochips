@@ -1,4 +1,4 @@
-# 111 · Build: PagedAttention's KV block manager  `[build]`
+# 047 · Build: PagedAttention's KV block manager  `[build]`
 
 **Paper:** Kwon et al., *Efficient Memory Management for Large Language
 Model Serving with PagedAttention* (SOSP 2023). This is the idea behind
