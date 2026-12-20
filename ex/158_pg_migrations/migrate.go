@@ -1,7 +1,7 @@
 // Schema migrations, the boring part that takes production down when done
 // wrong. A tiny, safe migrator needs four things:
 //
-//  1. Migrations embedded in the binary (exercise 057): *.sql, applied in
+//  1. Migrations embedded in the binary (exercise 064): *.sql, applied in
 //     name order.
 //  2. A schema_migrations table recording which versions ran.
 //  3. Each migration applied in a TRANSACTION together with its row in

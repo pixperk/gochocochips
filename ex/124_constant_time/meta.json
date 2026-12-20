@@ -1,1 +1,1 @@
-{"title": "Timing-safe secret comparison", "chapter": "14", "hints": ["The subtle package has a function that compares two byte slices in constant time.", "It returns an int: 1 means equal. Compare against 1 to get a bool."]}
+{"title": "Timing-safe secret comparison", "chapter": "13", "hints": ["The subtle package has a function that compares two byte slices in constant time.", "It returns an int: 1 means equal. Compare against 1 to get a bool."]}

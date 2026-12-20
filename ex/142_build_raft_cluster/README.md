@@ -27,7 +27,7 @@ Six functions, stubbed out for you. Golden rules that apply to all of them:
 
 - **Never** hold `rf.mu` during a network call. Copy what you need, then
   send from a new goroutine (`go func() { ... }()`), and re-lock to
-  process the reply. (Exercise 066!)
+  process the reply. (Exercise 075!)
 - When a reply comes back, **re-check that nothing changed**: you are
   still a candidate/leader, and `rf.currentTerm` is still the term you
   sent with. Old replies from previous terms must be ignored.
@@ -39,7 +39,7 @@ Become `Candidate`, increment `currentTerm`, vote for yourself
 Build one `RequestVoteArgs` (your last log index and term) and send it to
 every other peer in its own goroutine. Count granted votes (start at 1).
 As soon as votes > n/2, still a candidate in the same term,
-call `becomeLeader()`. (Exercise 089 is this, with real goroutines.)
+call `becomeLeader()`. (Exercise 099 is this, with real goroutines.)
 
 ### Step 2: `becomeLeader()`
 Role `Leader`. `nextIndex[i] = lastIndex()+1` for every server,
@@ -61,7 +61,7 @@ On the reply:
 ### Step 4: `advanceCommitIndex()`
 Find the highest `N > commitIndex` such that a majority (counting
 yourself) has `matchIndex >= N` **and** `log[N].Term == currentTerm`
-(Figure 8 rule, exercise 048). Set `commitIndex = N` and wake the applier
+(Figure 8 rule, exercise 054). Set `commitIndex = N` and wake the applier
 with `rf.applyCond.Broadcast()`.
 
 ### Step 5: `Start(command)`

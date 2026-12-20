@@ -5,7 +5,7 @@
 // A tiny, dependency-free loader is often all you need. Rules:
 //   * every setting has a sane default, OR is required and fails fast
 //   * parse and VALIDATE at startup, not on first use at 3am
-//   * report ALL problems at once (errors.Join, exercise 038)
+//   * report ALL problems at once (errors.Join, exercise 043)
 //   * never log secret values (exercise 129)
 //
 // os.LookupEnv tells "unset" apart from "set to empty", os.Getenv does not.

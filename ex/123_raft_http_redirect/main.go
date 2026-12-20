@@ -1,6 +1,6 @@
 // [raft] Step 16: followers redirect writes to the leader, over HTTP.
 //
-// Exercise 042 did redirects with errors in one process. Over HTTP the
+// Exercise 048 did redirects with errors in one process. Over HTTP the
 // natural tool is a redirect status. But WHICH one matters:
 //
 //	302 Found / 303 See Other   clients may (and Go's client does) turn

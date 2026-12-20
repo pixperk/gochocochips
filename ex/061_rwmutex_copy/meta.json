@@ -1,1 +1,0 @@
-{"title": "RWMutex and the copied-lock bug", "chapter": "07", "race": true, "hints": ["With value receivers each call locks a copy of the mutex. go vet ./exercises/061_rwmutex_copy would tell you.", "Give Set and Get pointer receivers. Readers take the read lock with RLock."]}

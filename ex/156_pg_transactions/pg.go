@@ -11,7 +11,7 @@
 // locks the rows until the transaction ends, so two concurrent transfers
 // cannot both read the old balance (a lost update).
 //
-// And exercise 098 strikes again: lock rows in a CONSISTENT ORDER (by id),
+// And exercise 108 strikes again: lock rows in a CONSISTENT ORDER (by id),
 // or transfers in opposite directions deadlock. Postgres detects deadlocks
 // and kills one transaction, which is better than hanging, but still an error.
 package pg

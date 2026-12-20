@@ -44,7 +44,7 @@ func (kv *KVServer) Kill()
 
 3. **Waiting for your entry.** A handler builds an `Op`, calls `rf.Start`.
    Not leader: reply `ErrWrongLeader`. Otherwise register a buffered
-   channel for that log **index** (the wait registry from exercise 102),
+   channel for that log **index** (the wait registry from exercise 112),
    and wait for the apply loop to deliver the result for that index, or
    for a timeout (about 600ms), which also means `ErrWrongLeader`.
 

@@ -1,1 +1,1 @@
-{"title": "Hardened servers and cookies", "chapter": "14", "hints": ["This one compiles: look at the expected output. The cookie needs HttpOnly and Secure set to true and SameSite set to Lax.", "A zero ReadHeaderTimeout means no limit. Set it to 5 seconds."]}
+{"title": "Hardened servers and cookies", "chapter": "13", "hints": ["This one compiles: look at the expected output. The cookie needs HttpOnly and Secure set to true and SameSite set to Lax.", "A zero ReadHeaderTimeout means no limit. Set it to 5 seconds."]}

@@ -1,1 +1,1 @@
-{"title": "gRPC server streaming (etcd Watch)", "chapter": "17", "module": "eco", "race": true, "hints": ["Push one event to the client with stream.Send(ev). Returning nil ends the stream cleanly.", "The end of a stream shows up on the client as io.EOF from Recv."]}
+{"title": "gRPC server streaming (etcd Watch)", "chapter": "16", "module": "eco", "race": true, "hints": ["Push one event to the client with stream.Send(ev). Returning nil ends the stream cleanly.", "The end of a stream shows up on the client as io.EOF from Recv."]}

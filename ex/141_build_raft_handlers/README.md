@@ -10,7 +10,7 @@ https://raft.github.io/raft.pdf. Everything here is a line of that figure.
 We start with the part you can test without any concurrency: what a
 server does when it RECEIVES `RequestVote` and `AppendEntries`. Pure
 functions on a state struct. You have already written pieces of this in
-exercises 019, 020 and 021.
+exercises 024, 025 and 026.
 
 ## What to build (in `fig2.go`, package `fig2`)
 

@@ -5,7 +5,7 @@
 // Each one does something before and/or after calling next.ServeHTTP.
 // Chain them and you get request IDs, logging, panic recovery, auth,
 // metrics, without touching the handlers. Every Go web stack (chi, echo,
-// gRPC interceptors in chapter 16) is built on this shape.
+// gRPC interceptors in the gRPC chapter) is built on this shape.
 //
 // To log the status code you must WRAP the ResponseWriter, because
 // http.ResponseWriter does not tell you what was written.

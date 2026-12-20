@@ -6,7 +6,7 @@
 //
 // Two production details:
 //   * TTL jitter so thousands of keys do not expire in the same second
-//   * singleflight (exercise 099, now the real golang.org/x/sync package)
+//   * singleflight (exercise 109, now the real golang.org/x/sync package)
 //     so a hot key's miss triggers ONE load, not one per request
 //
 // Values are JSON in this example. Redis strings are just bytes.

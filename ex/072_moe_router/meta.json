@@ -1,0 +1,1 @@
+{"title": "Mixture-of-experts routing", "chapter": "07", "race": true, "hints": ["The two weights are a softmax over only the two chosen logits, so they must add up to 1.", "An expert that already holds capacity tokens drops the rest. The final output sums every expert's partial result for token t."]}
